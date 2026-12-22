@@ -6,6 +6,8 @@ Websites and app interfaces you can click through, in English and Persian.
 
 | Project | Live | Code |
 |---|---|---|
+| Shop, accounting and marketplace stock sync (Laravel, React) | [Open](https://adelehshafi.github.io/ecommerce-erp-sync-demo/) | [Repository](https://github.com/Adelehshafi/ecommerce-erp-sync-demo) |
+| Villa booking (Laravel, Next.js) | [Open](https://adelehshafi.github.io/villa-booking-demo/) | [Repository](https://github.com/Adelehshafi/villa-booking-demo) |
 | Music streaming platform | [Open](https://adelehshafi.github.io/music-platform-demo/) | [Repository](https://github.com/Adelehshafi/music-platform-demo) |
 | Farshid, local business guide | [Open](https://adelehshafi.github.io/farshid/) | [Repository](https://github.com/Adelehshafi/farshid) |
 | Mediterranean property site (concept) | [Open](https://adelehshafi.github.io/cyprus-property-concept/) | [Folder](cyprus-property-concept) |
@@ -19,6 +21,6 @@ Websites and app interfaces you can click through, in English and Persian.
 ![Interactive map of the island](docs/cyprus-map.jpg)
 ![US plumbing concept](docs/plumbing-home.jpg)
 
-These are interactive front-end prototypes and concept designs with sample data. The property and plumbing brands are fictional.
+The first two include a tested Laravel back end; their live pages simulate the server in the browser. The others are interactive front-end prototypes and concept designs. All of them use sample data. The property and plumbing brands are fictional.
 
 Photos in the property concept: Pixabay and Wikimedia Commons (Michal Klajban, CC BY-SA 4.0; A.Savin, FAL; Julian Nyča, CC BY-SA 3.0).

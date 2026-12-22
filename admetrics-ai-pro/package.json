@@ -1,0 +1,15 @@
+{
+  "name": "admetrics-ai-pro",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@fontsource-variable/vazirmatn": "^5.3.1",
+    "chart.js": "^4.6.3",
+    "lucide-static": "^1.95.0"
+  }
+}

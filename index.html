@@ -1,5 +1,148 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>Website Previews</title>
-<style>body{font-family:Arial,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;background:#F6F9FD;color:#0B2545;text-align:center}p{color:#51607A}</style>
-</head><body><div><h1>Website Previews</h1><p>Custom website designs for local service businesses.</p></div></body></html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selected web work</title>
+<meta name="description" content="Interactive front-end prototypes and website concepts in English and Persian.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F4F1EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D3B2F'/%3E%3Cpath d='M9 11h14M9 16h9M9 21h12' stroke='%23F4F1EA' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Vazirmatn;src:url(cyprus-property-concept/assets/vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--bg:#F4F1EA;--ink:#16211C;--soft:#55625B;--line:#D9D4C7;--card:#FFFDF8;--accent:#1D5B43}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 "Segoe UI",system-ui,-apple-system,Vazirmatn,sans-serif;-webkit-font-smoothing:antialiased}
+[lang=fa] body{font-family:Vazirmatn,sans-serif;line-height:1.85}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:24px}
+header{padding-top:28px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.bar>span{font-weight:650}
+button{font:600 15px/1 Vazirmatn,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;padding:12px 16px;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+h1{font-size:clamp(34px,5.6vw,66px);line-height:1.08;letter-spacing:-.025em;font-weight:680;max-width:17ch;margin:64px 0 20px;text-wrap:balance}
+[lang=fa] h1{letter-spacing:0;line-height:1.35;font-weight:800;font-size:clamp(30px,4.8vw,56px)}
+.lead{font-size:19px;color:var(--soft);max-width:62ch;margin-bottom:52px}
+main{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;padding-bottom:72px}
+.card{grid-column:span 2;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card.wide{grid-column:span 3}
+.shot{display:block;overflow:hidden;border-bottom:1px solid var(--line);aspect-ratio:16/10}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover .shot img{transform:scale(1.025)}
+.body{padding:22px 22px 20px;display:flex;flex-direction:column;flex:1}
+h2{font-size:21px;line-height:1.35;font-weight:650;margin-bottom:8px}
+.body>p{color:var(--soft);font-size:16px}
+ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;margin:14px 0 18px;font-size:14px;color:var(--soft)}
+li{direction:ltr}
+.go{margin-top:auto;display:flex;gap:20px;align-items:center}
+.go a{color:var(--accent);font-weight:620;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding:10px 0}
+.go a:hover{text-decoration-thickness:2px}
+.go a+a{color:var(--soft);font-weight:500}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+footer{border-top:1px solid var(--line);padding-block:28px 44px;color:var(--soft);font-size:15px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:980px){.card,.card.wide{grid-column:span 3}}
+@media(max-width:660px){.card,.card.wide{grid-column:1/-1}h1{margin-top:44px}.lead{font-size:17px;margin-bottom:36px}}
+@media(prefers-reduced-motion:reduce){.shot img{transition:none}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="bar"><span data-fa="طراحی سایت و فرانت‌اند">Web design and front-end</span><button type="button" id="lang" lang="fa">فارسی</button></div>
+  <h1 data-fa="سایت و اپلیکیشن‌هایی که می‌شود با آن‌ها کار کرد">Websites and apps you can click through</h1>
+  <p class="lead" data-fa="همه‌ی این کارها همین‌جا در مرورگر اجرا می‌شوند. نمونه‌های تعاملی رابط کاربری و طرح‌های مفهومی هستند، با داده‌ی نمونه و بدون سرور.">Every piece here runs in the browser. They are interactive front-end prototypes and concept designs, with sample data and no server behind them.</p>
+</header>
+<main class="wrap">
+    <article class="card wide">
+      <a class="shot" href="/music-platform-demo/" data-fa-href="/music-platform-demo/?lang=fa" tabindex="-1" aria-hidden="true"><img src="portfolio/music.jpg" alt="" width="1200" height="750" decoding="async"></a>
+      <div class="body">
+        <h2 data-fa="پلتفرم موسیقی آنلاین">Music streaming platform</h2>
+        <p data-fa="پخش‌کننده با صف و متن ترانه، فیلتر سبک و حال‌وهوا و قالب، پلن‌های اشتراک، تیکت پشتیبانی و پنل مدیریت کامل. دوزبانه.">Player with queue and lyrics, a genre, mood and format filter, subscription plans, support tickets and a full admin panel. English and Persian.</p>
+        <ul><li>Tailwind CSS</li><li>JavaScript</li><li>Admin panel</li><li>RTL</li></ul>
+        <p class="go"><a class="open" href="/music-platform-demo/" data-fa-href="/music-platform-demo/?lang=fa"><span data-fa="دیدن نسخه‌ی زنده">Open the live demo</span><span class="sr"> <span data-fa="پلتفرم موسیقی آنلاین">Music streaming platform</span></span></a><a href="https://github.com/Adelehshafi/music-platform-demo"><span data-fa="کد">Code</span><span class="sr"> <span data-fa="پلتفرم موسیقی آنلاین">Music streaming platform</span></span></a></p>
+      </div>
+    </article>
+    <article class="card wide">
+      <a class="shot" href="/farshid/" data-fa-href="/farshid/" tabindex="-1" aria-hidden="true"><img src="portfolio/farshid.jpg" alt="" width="1200" height="750" decoding="async"></a>
+      <div class="body">
+        <h2 data-fa="فرشید؛ راهنمای کسب‌وکارهای شهر">Farshid, local business guide</h2>
+        <p data-fa="جستجو روی نقشه‌ی شهر، نظر و عکس کاربران، رزرو، صفحه‌ی صاحب کسب‌وکار و پنل مدیریت؛ به سبک سایت‌های بزرگ نقد و بررسی.">Search on a city map, reviews and photos, bookings, business owner pages and an admin area, in the spirit of the big review sites.</p>
+        <ul><li>Interactive map</li><li>Reviews</li><li>Booking</li><li>RTL</li></ul>
+        <p class="go"><a class="open" href="/farshid/" data-fa-href="/farshid/"><span data-fa="دیدن نسخه‌ی زنده">Open the live demo</span><span class="sr"> <span data-fa="فرشید؛ راهنمای کسب‌وکارهای شهر">Farshid, local business guide</span></span></a><a href="https://github.com/Adelehshafi/farshid"><span data-fa="کد">Code</span><span class="sr"> <span data-fa="فرشید؛ راهنمای کسب‌وکارهای شهر">Farshid, local business guide</span></span></a></p>
+      </div>
+    </article>
+    <article class="card ">
+      <a class="shot" href="/cyprus-property-concept/" data-fa-href="/cyprus-property-concept/" tabindex="-1" aria-hidden="true"><img src="portfolio/cyprus.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"></a>
+      <div class="body">
+        <h2 data-fa="سایت املاک و اقامت مدیترانه">Mediterranean property site</h2>
+        <p data-fa="ویدیوی تمام‌صفحه، حرکت‌های نرم اسکرول، نقشه‌ی سه‌بعدی جزیره، کره‌ی زمین چرخان و محاسبه‌گر سود. طرح مفهومی با برند فرضی.">Video hero, scroll motion, an interactive 3D island map, a dotted globe and an investment calculator. Concept for a fictional brand.</p>
+        <ul><li>GSAP</li><li>3D map</li><li>Calculator</li><li>RTL</li></ul>
+        <p class="go"><a class="open" href="/cyprus-property-concept/" data-fa-href="/cyprus-property-concept/"><span data-fa="دیدن نسخه‌ی زنده">Open the live demo</span><span class="sr"> <span data-fa="سایت املاک و اقامت مدیترانه">Mediterranean property site</span></span></a><a href="https://github.com/Adelehshafi/adelehshafi.github.io/tree/main/cyprus-property-concept"><span data-fa="کد">Code</span><span class="sr"> <span data-fa="سایت املاک و اقامت مدیترانه">Mediterranean property site</span></span></a></p>
+      </div>
+    </article>
+    <article class="card ">
+      <a class="shot" href="/ninikolah/" data-fa-href="/ninikolah/" tabindex="-1" aria-hidden="true"><img src="portfolio/ninikolah.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"></a>
+      <div class="body">
+        <h2 data-fa="نی‌نی‌کلاه؛ فروشگاه کلاه کودک">Ninikolah, kids hat shop</h2>
+        <p data-fa="فروشگاه شاد با کلاه سه‌بعدی چرخان، راهنمای سایز بر اساس دور سر، علاقه‌مندی و سبد خرید.">A playful storefront with a 3D hat you can turn, size guidance by head measurement, wishlist and cart.</p>
+        <ul><li>E-commerce</li><li>3D</li><li>Bilingual</li></ul>
+        <p class="go"><a class="open" href="/ninikolah/" data-fa-href="/ninikolah/"><span data-fa="دیدن نسخه‌ی زنده">Open the live demo</span><span class="sr"> <span data-fa="نی‌نی‌کلاه؛ فروشگاه کلاه کودک">Ninikolah, kids hat shop</span></span></a><a href="https://github.com/Adelehshafi/ninikolah"><span data-fa="کد">Code</span><span class="sr"> <span data-fa="نی‌نی‌کلاه؛ فروشگاه کلاه کودک">Ninikolah, kids hat shop</span></span></a></p>
+      </div>
+    </article>
+    <article class="card ">
+      <a class="shot" href="/peyvand-app-demo/" data-fa-href="/peyvand-app-demo/" tabindex="-1" aria-hidden="true"><img src="portfolio/peyvand.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"></a>
+      <div class="body">
+        <h2 data-fa="پیوند؛ اپلیکیشن رشد کانال">Peyvand, channel growth app</h2>
+        <p data-fa="رابط اپلیکیشن موبایل با سکه، سفارش، مأموریت و جایزه، به‌همراه پنل مدیریت با نمودار و هشدار تقلب.">Mobile app interface with coins, orders, missions and rewards, plus a management panel with charts and fraud alerts.</p>
+        <ul><li>Mobile UI</li><li>Dashboard</li><li>RTL</li></ul>
+        <p class="go"><a class="open" href="/peyvand-app-demo/" data-fa-href="/peyvand-app-demo/"><span data-fa="دیدن نسخه‌ی زنده">Open the live demo</span><span class="sr"> <span data-fa="پیوند؛ اپلیکیشن رشد کانال">Peyvand, channel growth app</span></span></a><a href="https://github.com/Adelehshafi/peyvand-app-demo"><span data-fa="کد">Code</span><span class="sr"> <span data-fa="پیوند؛ اپلیکیشن رشد کانال">Peyvand, channel growth app</span></span></a></p>
+      </div>
+    </article>
+    <article class="card ">
+      <a class="shot" href="/plumbing-concept/" data-fa-href="/plumbing-concept/" tabindex="-1" aria-hidden="true"><img src="portfolio/plumbing.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"></a>
+      <div class="body">
+        <h2 data-fa="سایت شرکت خدماتی آمریکایی">US plumbing company site</h2>
+        <p data-fa="صفحه‌ی فرود برای تبدیل بازدید به تماس: فرم قیمت در بالای صفحه، تماس با یک لمس، محدوده‌ی خدمات و پاسخ سؤال‌ها. کسب‌وکار فرضی.">A landing page built to turn visitors into calls: quote form up top, click to call, service area and clear answers. Fictional business.</p>
+        <ul><li>Landing page</li><li>Lead form</li><li>Local business</li></ul>
+        <p class="go"><a class="open" href="/plumbing-concept/" data-fa-href="/plumbing-concept/"><span data-fa="دیدن نسخه‌ی زنده">Open the live demo</span><span class="sr"> <span data-fa="سایت شرکت خدماتی آمریکایی">US plumbing company site</span></span></a><a href="https://github.com/Adelehshafi/adelehshafi.github.io/tree/main/plumbing-concept"><span data-fa="کد">Code</span><span class="sr"> <span data-fa="سایت شرکت خدماتی آمریکایی">US plumbing company site</span></span></a></p>
+      </div>
+    </article>
+    <article class="card ">
+      <a class="shot" href="/aram-yad-demo/" data-fa-href="/aram-yad-demo/" tabindex="-1" aria-hidden="true"><img src="portfolio/aramyad.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"></a>
+      <div class="body">
+        <h2 data-fa="آرامِ یاد؛ خدمات مراسم ترحیم">Aram-e Yad, memorial services</h2>
+        <p data-fa="طراحی آرام برای موضوعی حساس: پکیج‌ها، فرم درخواست سریع و ساخت اعلامیه‌ی آنلاین.">Calm design for a sensitive subject: packages, a fast request form and an online announcement maker.</p>
+        <ul><li>Service site</li><li>Form</li><li>RTL</li></ul>
+        <p class="go"><a class="open" href="/aram-yad-demo/" data-fa-href="/aram-yad-demo/"><span data-fa="دیدن نسخه‌ی زنده">Open the live demo</span><span class="sr"> <span data-fa="آرامِ یاد؛ خدمات مراسم ترحیم">Aram-e Yad, memorial services</span></span></a><a href="https://github.com/Adelehshafi/aram-yad-demo"><span data-fa="کد">Code</span><span class="sr"> <span data-fa="آرامِ یاد؛ خدمات مراسم ترحیم">Aram-e Yad, memorial services</span></span></a></p>
+      </div>
+    </article>
+    <article class="card ">
+      <a class="shot" href="/messenger-bot-demo/" data-fa-href="/messenger-bot-demo/" tabindex="-1" aria-hidden="true"><img src="portfolio/bot.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"></a>
+      <div class="body">
+        <h2 data-fa="ربات چندپلتفرمی پیام‌رسان">Multi-platform messenger bot</h2>
+        <p data-fa="مسیر قابل کلیک برای تلگرام، ایتا و روبیکا: ثبت‌نام، احراز هویت، لینک دعوت و پنل کاربران.">Clickable flow for Telegram, Eitaa and Rubika: sign-up, identity check, referral link and a small CRM.</p>
+        <ul><li>Chatbot</li><li>CRM</li><li>RTL</li></ul>
+        <p class="go"><a class="open" href="/messenger-bot-demo/" data-fa-href="/messenger-bot-demo/"><span data-fa="دیدن نسخه‌ی زنده">Open the live demo</span><span class="sr"> <span data-fa="ربات چندپلتفرمی پیام‌رسان">Multi-platform messenger bot</span></span></a><a href="https://github.com/Adelehshafi/adelehshafi.github.io/tree/main/messenger-bot-demo"><span data-fa="کد">Code</span><span class="sr"> <span data-fa="ربات چندپلتفرمی پیام‌رسان">Multi-platform messenger bot</span></span></a></p>
+      </div>
+    </article>
+</main>
+<footer><div class="wrap"><span data-fa="نام‌ها، قیمت‌ها، امتیازها و اطلاعات تماس داخل نمونه‌ها فرضی هستند.">Names, prices, ratings and contact details inside the demos are samples.</span></div></footer>
+<script>
+(() => {
+  const root = document.documentElement, btn = document.getElementById('lang');
+  const texts = [...document.querySelectorAll('[data-fa]')].map(el => [el, el.textContent, el.dataset.fa]);
+  const links = [...document.querySelectorAll('[data-fa-href]')].map(el => [el, el.getAttribute('href'), el.dataset.faHref]);
+  const titles = ['Selected web work', 'نمونه‌کارهای طراحی سایت'];
+  let fa = new URLSearchParams(location.search).get('lang') === 'fa';
+  const apply = () => {
+    root.lang = fa ? 'fa' : 'en'; root.dir = fa ? 'rtl' : 'ltr'; document.title = titles[+fa];
+    texts.forEach(t => t[0].textContent = t[1 + fa]);
+    links.forEach(l => l[0].setAttribute('href', l[1 + fa]));
+    btn.textContent = fa ? 'English' : 'فارسی'; btn.lang = fa ? 'en' : 'fa';
+  };
+  btn.addEventListener('click', () => { fa = !fa; history.replaceState(null, '', fa ? '?lang=fa' : location.pathname); apply(); });
+  apply();
+})();
+</script>
+</body>
+</html>

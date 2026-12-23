@@ -9,19 +9,19 @@
 body{margin:0;height:100vh;overflow:hidden;background:var(--bg,#1D3B2F);position:relative}
 img{position:absolute;display:block;background:#fff}
 #d{height:86vh;left:50%;top:7vh;transform:translateX(-56%);border-radius:1.4vh;box-shadow:0 3vh 7vh rgba(0,0,0,.32)}
-#m{height:74vh;right:calc(50% - 86vh);top:20vh;border-radius:3.4vh;border:1vh solid #101413;box-shadow:0 3vh 7vh rgba(0,0,0,.42)}
+#m{height:74vh;right:max(2.5vw,calc(50% - 86vh));top:20vh;border-radius:3.4vh;border:1vh solid #101413;box-shadow:0 3vh 7vh rgba(0,0,0,.42)}
 .left #d{transform:translateX(-44%)}
-.left #m{right:auto;left:calc(50% - 86vh)}
+.left #m{right:auto;left:max(2.5vw,calc(50% - 86vh))}
 </style>
 </head>
 <body>
 <img id="d" alt=""><img id="m" alt="">
 <script>
-  const tones = { music: '#5A1730', farshid: '#0E5A4E', cyprus: '#C9A768', ninikolah: '#F3B8A9', peyvand: '#5B4BD6', plumbing: '#F0602A', aramyad: '#8A6A3B' };
+  const tones = { music: '#5A1730', farshid: '#0E5A4E', cyprus: '#C9A768', ninikolah: '#F3B8A9', peyvand: '#5B4BD6', plumbing: '#F0602A', aramyad: '#8A6A3B', aurelia: '#1E2C28' };
   const key = new URLSearchParams(location.search).get('p');
   const name = key in tones ? key : 'music';
   document.body.style.setProperty('--bg', tones[name]);
-  document.body.classList.toggle('left', !['music', 'plumbing', 'peyvand'].includes(name));
+  document.body.classList.toggle('left', !['music', 'plumbing', 'peyvand', 'aurelia'].includes(name));
   d.src = `covers/${name}-d.jpg`; m.src = `covers/${name}-m.jpg`;
 </script>
 </body>

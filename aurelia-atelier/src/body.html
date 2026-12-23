@@ -1,0 +1,103 @@
+<a class="skip" href="#main" data-t="skip"></a>
+<p class="concept" data-t="concept"></p>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#home" aria-label="Aurelia Atelier"><svg viewBox="0 0 26 34" fill="none" stroke="#A98653" stroke-width="1.5" aria-hidden="true"><path d="M1 34V13a12 12 0 0 1 24 0v21"/><path d="M6.5 34 13 12l6.5 22M9 25.500h8"/></svg>Aurelia Atelier</a>
+    <nav id="nav" data-ta="navMain">
+      <a href="#treatments" data-t="nTreat"></a><a href="#gallery" data-t="nRes"></a><a href="#specialists" data-t="nTeam"></a><a href="#estimator" data-t="nEst"></a><a href="#concierge" data-t="nFly"></a>
+    </nav>
+    <div class="tools">
+      <select class="sel" id="loc" data-ta="locLabel"></select>
+      <button class="ico" data-act="cmdk" data-ta="cmdOpen" aria-keyshortcuts="Meta+K Control+K"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg></button>
+      <button class="ico" data-act="theme" id="theme" data-ta="themeT"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 11.800A7 7 0 0 1 8.200 3.500a7 7 0 1 0 8.300 8.300Z"/></svg></button>
+      <div class="lang" role="group" data-ta="langLabel"><button data-act="en" lang="en">EN</button><button data-act="fa" lang="fa" aria-label="فارسی">FA</button></div>
+      <button class="mine" id="mine" data-act="mine" hidden></button>
+      <button class="btn sm" data-act="book" data-t="bookShort"></button>
+      <button class="ico burger" data-act="menu" data-ta="menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6.500h16M2 13.500h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="home" aria-labelledby="h1">
+  <div class="txt">
+    <h1 id="h1" data-t="h1"></h1>
+    <p class="lead" data-t="heroLead"></p>
+    <div class="cta"><button class="btn mag" data-act="book" id="heroBook" data-t="bookLong"></button><a class="btn line" href="#finder" data-t="findBtn"></a><button class="link" data-act="tour" data-t="tourBtn" style="margin-inline-start:10px"></button></div>
+    <div class="trust" id="trust"></div>
+  </div>
+  <div class="pic"><div class="im"><img id="heroImg" data-talt="heroAlt" alt="" width="1200" height="1200" fetchpriority="high" src="https://images.unsplash.com/photo-1763873993447-1d0be71a96d9?auto=format&amp;fit=crop&amp;w=1200&amp;h=1200&amp;q=80" srcset="https://images.unsplash.com/photo-1763873993447-1d0be71a96d9?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=78 800w, https://images.unsplash.com/photo-1763873993447-1d0be71a96d9?auto=format&amp;fit=crop&amp;w=1200&amp;h=1200&amp;q=80 1200w, https://images.unsplash.com/photo-1763873993447-1d0be71a96d9?auto=format&amp;fit=crop&amp;w=2000&amp;h=2000&amp;q=80 2000w" sizes="(max-width:820px) 640px, max(50vw, 940px)"></div>
+    <button class="avail" id="avail" data-act="booknext"></button></div>
+</section>
+
+<section class="sec wrap" id="finder" aria-labelledby="hf">
+  <div class="split rv"><h2 id="hf" data-t="fH"></h2><p class="lead" data-t="fL"></p></div>
+  <div class="fnd rv"><form id="fq"></form><div class="plan" id="plan" aria-live="polite"></div></div>
+</section>
+
+<section class="sec wrap" id="treatments" aria-labelledby="ht" style="padding-top:0">
+  <div class="split rv"><h2 id="ht" data-t="tH"></h2><p class="lead" data-t="tL"></p></div>
+  <div class="bar"><div class="pills scroll" id="cats" role="group" data-ta="catLabel"></div>
+    <select class="sel" id="sort" data-ta="sortLabel"></select>
+    <div class="find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg><input type="search" id="q" data-tp="searchP" data-ta="searchP" autocomplete="off"></div></div>
+  <p class="sr" id="count" aria-live="polite"></p>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section class="sec slate" id="gallery" aria-labelledby="hg"><div class="wrap">
+  <div class="split rv"><h2 id="hg" data-t="gH"></h2><p class="lead" data-t="gL"></p></div>
+  <div class="pills scroll" id="gcats" role="group" data-ta="catLabel" style="margin-bottom:26px"></div>
+  <div class="res rv"><div class="ba" id="ba"></div><div class="case" id="case" aria-live="polite"></div></div>
+  <div class="studio rv" id="studio"><div><h3 data-t="sH"></h3><p class="lead" data-t="sL"></p><div id="rngs"></div><div class="row" style="margin-top:22px"><button class="btn gold" data-act="studiobook" data-t="sBtn"></button></div></div><div class="stage" id="stage"></div></div>
+</div></section>
+
+<section class="sec wrap" id="specialists" aria-labelledby="hs">
+  <div class="split rv"><h2 id="hs" data-t="pH"></h2><p class="lead" data-t="pL"></p></div>
+  <div class="bar"><div class="pills scroll" id="dcats" role="group" data-ta="specFilter"></div><div class="pills scroll" id="dlocs" role="group" data-ta="locLabel"></div></div>
+  <div class="team" id="team"></div>
+</section>
+
+<section class="atl" id="concierge" aria-labelledby="hc">
+  <div class="big"><div class="im" id="flyImg"></div></div>
+  <div class="in rv"><h2 id="hc" data-t="cH"></h2><p class="lead" style="margin-top:18px" data-t="cL"></p>
+    <div class="fly" role="tablist" id="fly" data-ta="cH"></div><div class="phase" id="phase" role="tabpanel" aria-labelledby="fly0"></div>
+    <div class="perks" id="perks"></div>
+    <button class="btn" data-act="inquire" data-t="cBtn"></button></div>
+</section>
+
+<section class="sec wrap" id="estimator" aria-labelledby="he">
+  <div class="split rv"><h2 id="he" data-t="eH"></h2><p class="lead" data-t="eL"></p></div>
+  <div class="est rv"><div id="opts"></div><div class="bill" id="bill"></div></div>
+</section>
+
+<section class="sec wrap" id="reviews" aria-labelledby="hr" style="padding-top:0">
+  <div class="split rv"><h2 id="hr" data-t="rH"></h2></div>
+  <div class="sto rv"><div id="score"></div><div class="quotes" id="quotes"></div></div>
+</section>
+
+<section class="sec wrap" id="faq" aria-labelledby="hq" style="padding-top:0">
+  <div class="faq rv"><div><h2 id="hq" data-t="qH"></h2><p class="lead" style="margin-block:18px 22px" data-t="qL"></p><div class="pills" id="fcats" role="group" data-ta="catLabel"></div></div><div class="acc" id="acc"></div></div>
+</section>
+</main>
+
+<footer class="slate foot"><div class="wrap">
+  <div class="hd"><h2 data-t="footH" style="max-width:14ch"></h2><button class="btn gold mag" data-act="book" data-t="bookLong"></button></div>
+  <div class="cols" id="cols"></div>
+  <div class="legal"><p data-t="legal"></p><p data-t="credits"></p><div><button data-act="tour" data-t="tourBtn"></button></div></div>
+</div></footer>
+
+<button class="insp" id="insp" data-act="insp" data-ta="insp"><i>&gt;_</i><span data-t="insp"></span></button>
+<div class="mbar"><button class="btn" data-act="book" data-t="bookMid"></button></div>
+<div id="trayBox"></div>
+
+<dialog class="drawer" id="wiz" aria-modal="true" aria-labelledby="wizT" style="--dw:680px"></dialog>
+<dialog class="drawer" id="proto" aria-modal="true" aria-labelledby="protoT"></dialog>
+<dialog class="drawer" id="appts" aria-modal="true" aria-labelledby="apptsT"></dialog>
+<dialog class="drawer" id="menu" aria-modal="true" aria-labelledby="menuT" style="--dw:420px"></dialog>
+<dialog class="drawer" id="ins" aria-modal="true" aria-labelledby="insT"></dialog>
+<dialog class="modal" id="cmp" aria-modal="true" aria-labelledby="cmpT"></dialog>
+<dialog class="modal" id="doc" aria-modal="true" aria-labelledby="docT"></dialog>
+<dialog class="modal" id="cmdk" aria-modal="true" data-ta="cmdOpen"></dialog>
+<div class="toast" id="toast" popover="manual" role="status"></div>
+<div id="receipt" aria-hidden="true"></div>
+<noscript><p style="padding:40px;text-align:center">This interactive concept needs JavaScript to run.</p></noscript>

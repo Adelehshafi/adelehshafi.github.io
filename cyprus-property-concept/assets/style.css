@@ -194,7 +194,7 @@ section{position:relative}
 .counters{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-top:34px;border-top:1px solid var(--line)}
 .counter b{display:block;font-size:44px;font-weight:800;color:var(--navy);line-height:1}
 .counter b sup{color:var(--gold);font-size:24px;vertical-align:top;margin-inline-start:2px}
-.counter span{font-size:14px;color:var(--muted)}
+.counter>span{font-size:14px;color:var(--muted)}
 
 /* ---------- Services ---------- */
 .services{background:var(--sand)}

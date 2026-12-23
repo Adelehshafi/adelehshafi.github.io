@@ -1,4 +1,4 @@
-EURO = 295_000  # آخرین بار کی عوض شد؟
+EURO = 295_000  # when was this last updated?
 
 
 def cost_in_toman(cost_eur):
@@ -7,5 +7,5 @@ def cost_in_toman(cost_eur):
 
 def should_pause(campaign):
     cpa = cost_in_toman(campaign.spend) / campaign.joins
-    # با نرخ قدیمی، کمپین گران هنوز ارزان دیده می‌شود
+    # at an old rate, an expensive campaign still looks cheap
     return cpa > campaign.target_cpa

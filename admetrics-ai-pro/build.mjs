@@ -1,12 +1,14 @@
 // Puts src/ together into one self-contained index.html.
 // Run: npm install && npm run build
-import { readFileSync as read, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = dirname(fileURLToPath(import.meta.url));
 
+/* Git on Windows may check files out with CRLF line endings. */
+const read = (path, encoding) => (encoding ? readFileSync(path, encoding).replace(/\r\n/g, '\n') : readFileSync(path));
 const src = name => read(join(root, 'src', name), 'utf8');
 const pkg = name => join(root, 'node_modules', name);
 const indent = (text, by) => text.trimEnd().split('\n').map(l => (l ? by + l : l)).join('\n');
@@ -33,14 +35,15 @@ const body = src('body.html').replace(/\{\{icon:([\w-]+)\}\}/g, (_, name) => `<s
 const app = [
   `const ICONS = ${JSON.stringify(ICONS, null, 2)};`,
   `const CODE = ${JSON.stringify(CODE, null, 2)};`,
-  src('engine.js').replace(/^if \(typeof module.*$/m, ''), src('ui.js'), src('console.js'), src('report.js')
+  `const FA = ${JSON.stringify(JSON.parse(src('fa.json')), null, 2)};`,
+  src('lang.js'), src('engine.js').replace(/^if \(typeof module.*$/m, ''), src('ui.js'), src('console.js'), src('report.js')
 ].join('\n').replace(/<\/script/gi, '<\\/script');
 
-const title = 'AdMetrics AI Pro | اتوماسیون تبلیغات تلگرام';
-const about = 'نمونهٔ تعاملی سامانهٔ اتوماسیون تلگرام ادز: تنظیم خودکار قیمت، جلوگیری از کلیک فیک و آزمایش قوانین روی داده‌های گذشته.';
+const title = 'AdMetrics AI Pro | Telegram Ads Automation';
+const about = 'Interactive demo of a Telegram Ads automation desk: automatic bids, fake-click protection, and rules tested on past data.';
 const site = 'https://adelehshafi.github.io/admetrics-ai-pro/';
 writeFileSync(join(root, 'index.html'), `<!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -51,9 +54,12 @@ writeFileSync(join(root, 'index.html'), `<!DOCTYPE html>
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${about}">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fa_IR">
   <meta property="og:url" content="${site}">
   <meta property="og:image" content="${site}docs/cover.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1317'/%3E%3Cpath d='M6 23l7-8 4 4 9-11' fill='none' stroke='%235fd3ea' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>${src('language.js').trim()}</script>
   <style>
 ${indent(src('style.css'), '    ')}
   </style>

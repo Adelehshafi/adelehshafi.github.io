@@ -1,31 +1,32 @@
-<a class="skip" href="#main">رفتن به محتوای اصلی</a>
+<a class="skip" href="#main">Skip to main content</a>
 
 <header class="top">
   <div class="top-row">
-    <a class="brand" href="#dashboard" aria-label="AdMetrics AI Pro، بالای صفحه">
+    <a class="brand" href="#dashboard" aria-label="AdMetrics AI Pro, top of page">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23 11 14l5 5L28 7"/><path d="M4 28h24"/></svg>
       <span dir="ltr">AdMetrics <b>AI Pro</b></span>
     </a>
-    <nav class="nav" aria-label="بخش‌ها">
-      <a href="#dashboard">داشبورد</a>
-      <a href="#campaigns">کمپین‌ها</a>
-      <a href="#rules">قوانین</a>
-      <a href="#calculator">محاسبهٔ هدررفت</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#campaigns">Campaigns</a>
+      <a href="#rules">Rules</a>
+      <a href="#calculator">Waste calculator</a>
     </nav>
-    <button class="btn" type="button" data-open="report">{{icon:file-text}}<span>گزارش هفتگی</span></button>
+    <button class="btn" type="button" id="langBtn" lang="fa">فارسی</button>
+    <button class="btn" type="button" data-open="report">{{icon:file-text}}<span>Weekly report</span></button>
   </div>
-  <div class="clock" role="group" aria-label="ساعت شبیه‌سازی">
-    <div class="clock-time"><b id="simTime">۲۰:۰۰</b><span id="simDate"></span></div>
+  <div class="clock" role="group" aria-label="Simulation clock">
+    <div class="clock-time"><b id="simTime"></b><span id="simDate"></span></div>
     <div class="clock-next">
-      <span>تنظیم بعدی قیمت: <b id="nextRun">۱۵ دقیقه</b></span>
+      <span>Next bid update: <b id="nextRun"></b></span>
       <i class="bar"><i id="nextBar"></i></i>
     </div>
     <div class="clock-ctl">
-      <button class="icon-btn" type="button" id="playBtn" aria-label="توقف ساعت">{{icon:pause}}</button>
-      <button class="mini" type="button" id="speedBtn" aria-pressed="false">سرعت ۵ برابر</button>
-      <button class="mini" type="button" id="nightBtn">{{icon:moon}}<span>برو به نیمه‌شب</span></button>
+      <button class="icon-btn" type="button" id="playBtn" aria-label="Pause the clock">{{icon:pause}}</button>
+      <button class="mini" type="button" id="speedBtn" aria-pressed="false">5× speed</button>
+      <button class="mini" type="button" id="nightBtn">{{icon:moon}}<span>Skip to midnight</span></button>
     </div>
-    <div class="clock-fx">یورو <b id="fxRate"></b> تومان <span class="muted">نرخ نمونه</span></div>
+    <div class="clock-fx"><span>Euro</span> <b id="fxRate"></b> <span data-unit></span> <span class="muted">sample rate</span></div>
   </div>
   <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
 </header>
@@ -34,46 +35,46 @@
   <section id="dashboard" aria-labelledby="h-main">
     <div class="intro">
       <div>
-        <h1 id="h-main">بودجهٔ تبلیغات تلگرام را هر ۱۵ دقیقه تنظیم می‌کند و جلوی هدررفتش را می‌گیرد</h1>
-        <p>قیمت مزایده، کلیک‌های فیک و کانال‌های کم‌بازده زیر نظر ربات است و دلیل هر تصمیم همین‌جا نوشته می‌شود. <span class="sample">نسخهٔ نمایشی با دادهٔ شبیه‌سازی‌شده</span></p>
+        <h1 id="h-main">Adjusts your Telegram Ads bids every 15 minutes and stops wasted spend</h1>
+        <p>The bot watches bids, fake clicks, and weak channels, and explains every decision right here. <span class="sample">Demo with simulated data</span></p>
       </div>
       <div class="intro-act">
-        <button class="btn primary" type="button" id="heroAttack">{{icon:shield-alert}}<span>حملهٔ کلیک فیک را ببینید</span></button>
-        <button class="btn" type="button" id="tourBtn">{{icon:route}}<span>تور یک‌دقیقه‌ای</span></button>
+        <button class="btn primary" type="button" id="heroAttack">{{icon:shield-alert}}<span>See a fake-click attack</span></button>
+        <button class="btn" type="button" id="tourBtn">{{icon:route}}<span>One-minute tour</span></button>
       </div>
     </div>
 
     <div class="filters">
-      <div class="seg" role="group" aria-label="بازهٔ زمانی" id="rangeSeg">
-        <button type="button" data-range="1">امروز</button>
-        <button type="button" data-range="3">۳ روز گذشته</button>
-        <button type="button" data-range="7" aria-pressed="true">این هفته</button>
+      <div class="seg" role="group" aria-label="Time range" id="rangeSeg">
+        <button type="button" data-range="1">Last 24 hours</button>
+        <button type="button" data-range="3">Last 3 days</button>
+        <button type="button" data-range="7" aria-pressed="true">Last 7 days</button>
       </div>
       <span class="muted" id="rangeLabel"></span>
     </div>
 
     <div class="kpis">
       <article class="kpi">
-        <h2>بودجهٔ کل فعال</h2>
-        <p class="kpi-v"><b id="kBudget"></b> <small>تومان</small></p>
+        <h2>Total active budget</h2>
+        <p class="kpi-v"><b id="kBudget"></b> <small data-unit></small></p>
         <div class="meter" id="kMeter"><i></i></div>
         <p class="kpi-n" id="kBudgetNote"></p>
       </article>
       <article class="kpi">
-        <h2>میانگین هزینهٔ هر عضو <abbr title="Cost per Acquisition">CPA</abbr></h2>
-        <p class="kpi-v"><b id="kCpa"></b> <small>تومان</small></p>
+        <h2>Average cost per member <abbr title="Cost per Acquisition">CPA</abbr></h2>
+        <p class="kpi-v"><b id="kCpa"></b> <small data-unit></small></p>
         <svg class="spark" id="sCpa" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"></svg>
         <p class="kpi-n" id="kCpaNote"></p>
       </article>
       <article class="kpi">
-        <h2>بودجهٔ نجات‌یافته از کلیک نامعتبر</h2>
-        <p class="kpi-v"><b id="kSaved"></b> <small>تومان</small></p>
+        <h2>Budget saved from invalid clicks</h2>
+        <p class="kpi-v"><b id="kSaved"></b> <small data-unit></small></p>
         <svg class="spark" id="sSaved" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"></svg>
         <p class="kpi-n" id="kSavedNote"></p>
       </article>
       <article class="kpi">
-        <h2>نرخ کلیک <abbr title="Click-Through Rate">CTR</abbr></h2>
-        <p class="kpi-v"><b id="kCtr"></b><small>٪</small></p>
+        <h2>Click-through rate <abbr title="Click-Through Rate">CTR</abbr></h2>
+        <p class="kpi-v"><b id="kCtr"></b><small>%</small></p>
         <svg class="spark" id="sCtr" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"></svg>
         <p class="kpi-n" id="kCtrNote"></p>
       </article>
@@ -83,30 +84,30 @@
       <article class="panel chart-panel">
         <header>
           <div><h2 id="chartTitle"></h2><p class="muted" id="chartSub"></p></div>
-          <button class="mini" type="button" id="tableBtn" aria-pressed="false">{{icon:table}}<span>جدول</span></button>
+          <button class="mini" type="button" id="tableBtn" aria-pressed="false">{{icon:table}}<span>Table</span></button>
         </header>
-        <div class="seg metric" role="group" aria-label="شاخص نمودار" id="metricSeg">
-          <button type="button" data-metric="views" aria-pressed="true"><i style="--c:var(--cyan)"></i>نمایش</button>
-          <button type="button" data-metric="clicks"><i style="--c:var(--violet)"></i>کلیک</button>
-          <button type="button" data-metric="joins"><i style="--c:var(--green)"></i>عضویت</button>
-          <button type="button" data-metric="cpa"><i style="--c:var(--amber)"></i>هزینهٔ هر عضو</button>
+        <div class="seg metric" role="group" aria-label="Chart metric" id="metricSeg">
+          <button type="button" data-metric="views" aria-pressed="true"><i style="--c:var(--cyan)"></i>Views</button>
+          <button type="button" data-metric="clicks"><i style="--c:var(--violet)"></i>Clicks</button>
+          <button type="button" data-metric="joins"><i style="--c:var(--green)"></i>Joins</button>
+          <button type="button" data-metric="cpa"><i style="--c:var(--amber)"></i>Cost per member</button>
         </div>
-        <div class="canvas" id="mainWrap"><canvas id="mainChart" role="img" aria-label="نمودار روند شاخص انتخاب‌شده"></canvas></div>
+        <div class="canvas" id="mainWrap"><canvas id="mainChart" role="img" aria-label="Trend of the selected metric"></canvas></div>
         <div class="table-view" id="mainTable" hidden tabindex="0"></div>
       </article>
       <article class="panel feed-panel">
-        <header><div><h2>تصمیم‌های ربات</h2><p class="muted">چه کرد و چرا</p></div></header>
-        <ol class="feed" id="feed" tabindex="0" aria-label="آخرین تصمیم‌ها"></ol>
+        <header><div><h2>Bot decisions</h2><p class="muted">What it did and why</p></div></header>
+        <ol class="feed" id="feed" tabindex="0" aria-label="Latest decisions"></ol>
       </article>
     </div>
 
     <div class="split even">
       <article class="panel">
-        <header><div><h2>با ربات و بدون ربات</h2><p class="muted">همان هفته، همان کانال‌ها، همان بازار</p></div></header>
+        <header><div><h2>With and without the bot</h2><p class="muted">Same week, same channels, same market</p></div></header>
         <div id="versus"></div>
       </article>
       <article class="panel">
-        <header><div><h2>چه ساعتی عضو می‌آید؟</h2><p class="muted">عضویت از هر ۱۰۰۰ نمایش، ۷ روز گذشته</p></div></header>
+        <header><div><h2>When do people join?</h2><p class="muted">Joins per 1,000 views, last 7 days</p></div></header>
         <div id="heat"></div>
       </article>
     </div>
@@ -114,25 +115,25 @@
 
   <section id="campaigns" aria-labelledby="h-camp">
     <div class="sec-head">
-      <div><h2 id="h-camp">کمپین‌ها و قیمت هر کانال</h2><p class="muted">روی هر ردیف بزنید تا قیمتش را دستی تغییر دهید و اثرش را قبل از خرج‌کردن ببینید.</p></div>
-      <div class="seg" role="group" aria-label="دستهٔ کانال" id="catSeg">
-        <button type="button" data-cat="all" aria-pressed="true">همه</button>
-        <button type="button" data-cat="finance">مالی</button>
-        <button type="button" data-cat="tech">فناوری</button>
-        <button type="button" data-cat="auto">خودرو</button>
-        <button type="button" data-cat="news">اخبار</button>
+      <div><h2 id="h-camp">Campaigns and channel bids</h2><p class="muted">Select a row to change its bid by hand and see the effect before you spend anything.</p></div>
+      <div class="seg" role="group" aria-label="Channel category" id="catSeg">
+        <button type="button" data-cat="all" aria-pressed="true">All</button>
+        <button type="button" data-cat="finance">Finance</button>
+        <button type="button" data-cat="tech">Tech</button>
+        <button type="button" data-cat="auto">Auto</button>
+        <button type="button" data-cat="news">News</button>
       </div>
     </div>
     <div class="split roster">
       <div class="panel flush">
         <table class="camps">
-          <caption class="sr">فهرست کمپین‌ها</caption>
+          <caption class="sr">Campaign list</caption>
           <thead><tr>
-            <th scope="col">کمپین</th><th scope="col">کانال مقصد</th><th scope="col">وضعیت</th>
+            <th scope="col">Campaign</th><th scope="col">Target channel</th><th scope="col">Status</th>
             <th scope="col" class="n"><button type="button" data-sort="cpm">CPM</button></th>
             <th scope="col" class="n"><button type="button" data-sort="cpa">CPA</button></th>
             <th scope="col" class="n"><button type="button" data-sort="roas">ROAS</button></th>
-            <th scope="col">Auto-Pilot</th>
+            <th scope="col">Autopilot</th>
           </tr></thead>
           <tbody id="campRows"></tbody>
         </table>
@@ -143,28 +144,28 @@
 
   <section id="rules" aria-labelledby="h-rules">
     <div class="sec-head">
-      <div><h2 id="h-rules">قوانین هوشمند ربات</h2><p class="muted">عددها را عوض کنید یا قانون را خاموش کنید. هر تغییر همان لحظه روی ۷ روز گذشته آزمایش می‌شود.</p></div>
+      <div><h2 id="h-rules">Smart bot rules</h2><p class="muted">Change the numbers or turn a rule off. Every change is tested on the past 7 days right away.</p></div>
     </div>
     <div class="split rules-split">
       <div>
         <ul class="rules" id="ruleList"></ul>
         <form class="builder" id="builder">
-          <h3>{{icon:plus}}قانون خودتان را بسازید</h3>
+          <h3>{{icon:plus}}Build your own rule</h3>
           <div class="sentence">
-            <span>اگر</span>
-            <select name="metric" aria-label="شاخص"><option value="cpa">CPA</option><option value="joinRate">نرخ عضویت</option><option value="ctr">CTR</option><option value="cpm">CPM</option><option value="roas">ROAS</option></select>
-            <select name="op" aria-label="شرط"><option value="gt">بیشتر از</option><option value="lt">کمتر از</option></select>
-            <input name="value" inputmode="decimal" aria-label="مقدار" value="۸۰٬۰۰۰"><span id="unit">تومان</span>
-            <span>شد، بعد از</span><input name="views" inputmode="numeric" aria-label="حداقل نمایش" value="۵۰۰"><span>نمایش،</span>
-            <select name="action" aria-label="کار"><option value="lower">CPM را کم کن</option><option value="raise">CPM را زیاد کن</option><option value="budget">بودجهٔ روزانه را زیاد کن</option><option value="pause">کمپین را متوقف کن</option></select>
-            <span id="amountBox"><input name="amount" inputmode="numeric" aria-label="درصد" value="۱۰"><span>درصد</span></span>
+            <span>If</span>
+            <select name="metric" aria-label="Metric"><option value="cpa">CPA</option><option value="joinRate">Join rate</option><option value="ctr">CTR</option><option value="cpm">CPM</option><option value="roas">ROAS</option></select>
+            <select name="op" aria-label="Condition"><option value="gt">is above</option><option value="lt">is below</option></select>
+            <input name="value" inputmode="decimal" aria-label="Value" value="0.30"><span id="unit">USD</span>
+            <span>after</span><input name="views" inputmode="numeric" aria-label="Minimum views" value="500"><span>views,</span>
+            <select name="action" aria-label="Action"><option value="lower">lower the CPM</option><option value="raise">raise the CPM</option><option value="budget">raise the daily budget</option><option value="pause">pause the campaign</option></select>
+            <span id="amountBox"><input name="amount" inputmode="numeric" aria-label="percent" value="10"><span>percent</span></span>
           </div>
-          <div class="builder-act"><button class="btn primary" type="submit">افزودن و آزمایش</button><p class="form-msg" id="builderMsg" role="status"></p></div>
+          <div class="builder-act"><button class="btn primary" type="submit">Add and test</button><p class="form-msg" id="builderMsg" role="status"></p></div>
         </form>
       </div>
       <aside class="panel backtest">
-        <header><div><h2>آزمایش روی ۷ روز گذشته</h2><p class="muted">قوانین فعلی شما در برابر مدیریت دستی</p></div></header>
-        <div class="canvas small"><canvas id="backChart" role="img" aria-label="هزینهٔ هر عضو در هفت روز، با قوانین فعلی و با مدیریت دستی"></canvas></div>
+        <header><div><h2>Backtest on the past 7 days</h2><p class="muted">Your current rules compared with manual management</p></div></header>
+        <div class="canvas small"><canvas id="backChart" role="img" aria-label="Cost per member over seven days, with the current rules and with manual management"></canvas></div>
         <div id="backTable"></div>
       </aside>
     </div>
@@ -173,16 +174,16 @@
   <section id="calculator" aria-labelledby="h-calc">
     <div class="panel calc">
       <div>
-        <h2 id="h-calc">ماهی چقدر از بودجهٔ شما هدر می‌رود؟</h2>
-        <p class="muted">عددهای خودتان را بگذارید. نتیجه یک برآورد ساده است، نه وعده.</p>
-        <label>بودجهٔ ماهانه <output id="cBudgetOut"></output><input type="range" id="cBudget" min="20" max="2000" step="10" value="300"></label>
-        <label>هزینهٔ فعلی هر عضو <output id="cCpaOut"></output><input type="range" id="cCpa" min="20" max="300" step="5" value="95"></label>
-        <label>سهم نمایش و کلیک نامعتبر <output id="cBotOut"></output><input type="range" id="cBot" min="0" max="40" step="1" value="15"></label>
-        <label>سهم خرج در ساعت ۰۰ تا ۰۷ <output id="cNightOut"></output><input type="range" id="cNight" min="0" max="40" step="1" value="12"></label>
+        <h2 id="h-calc">How much of your budget is wasted each month?</h2>
+        <p class="muted">Enter your own numbers. The result is a simple estimate, not a promise.</p>
+        <label>Monthly budget <output id="cBudgetOut"></output><input type="range" id="cBudget" min="20" max="2000" step="10" value="300"></label>
+        <label>Current cost per member <output id="cCpaOut"></output><input type="range" id="cCpa" min="20" max="300" step="5" value="95"></label>
+        <label>Share of invalid views and clicks <output id="cBotOut"></output><input type="range" id="cBot" min="0" max="40" step="1" value="15"></label>
+        <label>Share spent between midnight and 7 AM <output id="cNightOut"></output><input type="range" id="cNight" min="0" max="40" step="1" value="12"></label>
       </div>
       <div class="calc-out" aria-live="polite">
-        <p>برآورد هدررفت ماهانه</p>
-        <p class="big"><b id="cWaste"></b> <small>تومان</small></p>
+        <p>Estimated monthly waste</p>
+        <p class="big"><b id="cWaste"></b> <small data-unit></small></p>
         <p id="cJoins"></p>
         <dl id="cParts"></dl>
       </div>
@@ -191,21 +192,21 @@
 </main>
 
 <footer class="foot">
-  <p>AdMetrics AI Pro یک نمونه‌کار است. نام کمپین‌ها و کانال‌ها، نرخ ارز، آی‌پی‌ها و مسیرهای API ساختگی‌اند و هیچ درخواستی به تلگرام فرستاده نمی‌شود.</p>
-  <p><a href="https://github.com/Adelehshafi/adelehshafi.github.io/tree/main/admetrics-ai-pro">کد پروژه در گیت‌هاب</a><a href="https://adelehshafi.github.io/?lang=fa">نمونه‌کارهای دیگر</a></p>
+  <p>AdMetrics AI Pro is a portfolio piece. Campaign and channel names, exchange rates, IP addresses, and API paths are made up, and nothing is sent to Telegram.</p>
+  <p><a href="https://github.com/Adelehshafi/adelehshafi.github.io/tree/main/admetrics-ai-pro">Source code on GitHub</a><a href="https://adelehshafi.github.io/">More projects</a></p>
 </footer>
 
-<button class="fab" type="button" data-open="console">{{icon:square-terminal}}<span>کنسول شبیه‌ساز ربات اتوماسیون، صف مزایده و لاگ خطاها</span></button>
+<button class="fab" type="button" data-open="console">{{icon:square-terminal}}<span>Automation simulator, bid queue, and error log</span></button>
 
 <dialog class="console" id="console" aria-labelledby="h-console">
   <div class="dlg-head">
-    <h2 id="h-console">کنسول ربات</h2>
-    <div class="tabs" role="tablist" aria-label="بخش‌های کنسول">
-      <button role="tab" type="button" id="tab-sim" aria-controls="pane-sim" aria-selected="true">شبیه‌سازی بحران</button>
-      <button role="tab" type="button" id="tab-log" aria-controls="pane-log" aria-selected="false" tabindex="-1">لاگ زنده</button>
-      <button role="tab" type="button" id="tab-diff" aria-controls="pane-diff" aria-selected="false" tabindex="-1">کد قبل و بعد</button>
+    <h2 id="h-console">Bot console</h2>
+    <div class="tabs" role="tablist" aria-label="Console sections">
+      <button role="tab" type="button" id="tab-sim" aria-controls="pane-sim" aria-selected="true">Crisis simulator</button>
+      <button role="tab" type="button" id="tab-log" aria-controls="pane-log" aria-selected="false" tabindex="-1">Live log</button>
+      <button role="tab" type="button" id="tab-diff" aria-controls="pane-diff" aria-selected="false" tabindex="-1">Code before and after</button>
     </div>
-    <button class="icon-btn" type="button" data-close aria-label="بستن کنسول">{{icon:x}}</button>
+    <button class="icon-btn" type="button" data-close aria-label="Close console">{{icon:x}}</button>
   </div>
   <div class="pane sim" role="tabpanel" id="pane-sim" aria-labelledby="tab-sim">
     <div class="sim-list" id="simList"></div>
@@ -213,33 +214,33 @@
   </div>
   <div class="pane log-pane" role="tabpanel" id="pane-log" aria-labelledby="tab-log" hidden>
     <div class="log-bar">
-      <div class="seg" role="group" aria-label="نوع لاگ" id="logSeg">
-        <button type="button" data-log="all" aria-pressed="true">همه</button>
-        <button type="button" data-log="api">درخواست‌ها</button>
-        <button type="button" data-log="event">قوانین</button>
-        <button type="button" data-log="alert">هشدارها</button>
+      <div class="seg" role="group" aria-label="Log type" id="logSeg">
+        <button type="button" data-log="all" aria-pressed="true">All</button>
+        <button type="button" data-log="api">Requests</button>
+        <button type="button" data-log="event">Rules</button>
+        <button type="button" data-log="alert">Alerts</button>
       </div>
-      <input id="logSearch" type="search" placeholder="جستجو، مثلاً CMP-884" aria-label="جستجو در لاگ">
+      <input id="logSearch" type="search" placeholder="Search, e.g., CMP-884" aria-label="Search the log">
       <span class="log-stats" id="logStats"></span>
-      <button class="mini" type="button" id="logPause" aria-pressed="false">توقف پخش</button>
-      <button class="mini" type="button" id="logSave">{{icon:download}}<span>ذخیرهٔ فایل</span></button>
+      <button class="mini" type="button" id="logPause" aria-pressed="false">Pause log</button>
+      <button class="mini" type="button" id="logSave">{{icon:download}}<span>Save file</span></button>
     </div>
-    <div class="log" id="log" dir="ltr" tabindex="0" role="log" aria-live="off" aria-label="لاگ زندهٔ موتور قیمت"></div>
+    <div class="log" id="log" dir="ltr" tabindex="0" role="log" aria-live="off" aria-label="Live log of the bid engine"></div>
   </div>
   <div class="pane diff-pane" role="tabpanel" id="pane-diff" aria-labelledby="tab-diff" hidden>
-    <div class="seg" role="group" aria-label="موضوع" id="diffSeg"></div>
+    <div class="seg" role="group" aria-label="Topic" id="diffSeg"></div>
     <div id="diff"></div>
   </div>
 </dialog>
 
 <dialog class="report" id="report" aria-labelledby="h-report">
   <div class="dlg-head">
-    <h2 id="h-report">گزارش سلامت کمپین‌ها</h2>
+    <h2 id="h-report">Campaign health report</h2>
     <div class="dlg-act">
-      <button class="btn primary" type="button" id="pdfBtn">{{icon:download}}<span>دانلود PDF</span></button>
-      <button class="btn" type="button" id="printBtn">{{icon:printer}}<span>چاپ</span></button>
-      <button class="btn" type="button" id="csvBtn">{{icon:sheet}}<span>اکسل</span></button>
-      <button class="icon-btn" type="button" data-close aria-label="بستن گزارش">{{icon:x}}</button>
+      <button class="btn primary" type="button" id="pdfBtn">{{icon:download}}<span>Download PDF</span></button>
+      <button class="btn" type="button" id="printBtn">{{icon:printer}}<span>Print</span></button>
+      <button class="btn" type="button" id="csvBtn">{{icon:sheet}}<span>Excel (CSV)</span></button>
+      <button class="icon-btn" type="button" data-close aria-label="Close report">{{icon:x}}</button>
     </div>
   </div>
   <div class="paper-wrap"><div class="paper" id="paper"></div></div>
@@ -247,8 +248,8 @@
 
 <div class="tour" id="tour" role="dialog" aria-labelledby="tourTitle" hidden>
   <p class="muted" id="tourStep"></p><h2 id="tourTitle"></h2><p id="tourText"></p>
-  <div><button class="btn primary" type="button" id="tourNext">بعدی</button><button class="btn" type="button" id="tourEnd">بستن</button></div>
+  <div><button class="btn primary" type="button" id="tourNext">Next</button><button class="btn" type="button" id="tourEnd">Close</button></div>
 </div>
 <div class="tip" id="tip" hidden></div>
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
-<noscript>این نمونه برای اجرا به جاوااسکریپت نیاز دارد.</noscript>
+<noscript>This demo needs JavaScript to run.</noscript>

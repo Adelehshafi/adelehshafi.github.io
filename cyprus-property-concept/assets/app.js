@@ -1,8 +1,29 @@
+/* ---------- language: English text lives in the page, Persian in data-fa ---------- */
+const LANG_KEY = 'nilsahel-lang', TITLES = {"en": "Nilsahel · North Cyprus Real Estate and Residency (Concept Site)", "fa": "نیل‌ساحل | طرح مفهومی سایت املاک و اقامت قبرس شمالی"};
+let lang = document.documentElement.lang === 'fa' ? 'fa' : 'en';
+const T = (en, fa) => (lang === 'fa' ? fa : en);
+const LANG_ATTRS = ['aria-label', 'placeholder', 'title', 'alt'];
+function applyText() {
+  document.documentElement.lang = lang; document.documentElement.dir = T('ltr', 'rtl'); document.title = TITLES[lang];
+  document.querySelectorAll('[data-fa]').forEach(el => { el._en ??= el.textContent; el.textContent = T(el._en, el.dataset.fa); });
+  LANG_ATTRS.forEach(a => document.querySelectorAll(`[data-fa-${a}]`).forEach(el => {
+    const k = '_en_' + a; el[k] ??= el.getAttribute(a); el.setAttribute(a, T(el[k], el.getAttribute('data-fa-' + a))); }));
+  document.querySelector('#i-arrow path').setAttribute('d', T('M5 12h14M13 6l6 6-6 6', 'M19 12H5M11 6l-6 6 6 6'));
+  const b = document.getElementById('langBtn'); b.textContent = T('فارسی', 'English'); b.lang = T('fa', 'en');
+}
+function switchLang() {
+  lang = T('fa', 'en');
+  try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* storage blocked */ }
+  if (location.search) history.replaceState(null, '', location.pathname + location.hash);
+}
+applyText();
+document.getElementById('langBtn').addEventListener('click', () => { switchLang(); location.reload(); });
+
 (() => {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const fa = (n, d = 0) => Number(n).toLocaleString('fa-IR', { maximumFractionDigits: d, minimumFractionDigits: d });
+const fa = (n, d = 0) => Number(n).toLocaleString(T('en-US', 'fa-IR'), { maximumFractionDigits: d, minimumFractionDigits: d });
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(hover:hover) and (pointer:fine)').matches;
 const hasGsap = typeof window.gsap !== 'undefined';
@@ -36,6 +57,7 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
 
 /* ---------------- Hero title split (by words: Persian letters must stay joined) ---------------- */
 const title = $('#heroTitle');
+$$('tr-text', title).forEach(t => t.replaceWith(...t.childNodes));
 $$('.line', title).forEach(line => {
   const frag = document.createDocumentFragment();
   [...line.childNodes].forEach(node => {
@@ -173,14 +195,15 @@ $$('.fav').forEach(b => b.addEventListener('click', e => { e.preventDefault(); b
 $('#searchBtn').addEventListener('click', () => { applyFilter($('#sType').value); scrollToEl($('#properties')); });
 
 /* ---------------- Interactive 3D map ---------------- */
-const REG = {
-  kyrenia:  { fa: 'گیرنه (کیرنیا)', en: 'Kyrenia', img: 'kyrenia', desc: 'شهر بندری و تاریخی با قلعه، کافه‌های کنار اسکله و کوه‌های سبز در پس‌زمینه؛ محبوب‌ترین منطقه برای زندگی خانوادگی.', tags: ['بندر تاریخی', 'زندگی خانوادگی', 'دید کوه و دریا'], lx: 0, ly: -34, a: 'middle' },
-  esentepe: { fa: 'اسنتپه', en: 'Esentepe', img: 'lifestyle-pool', desc: 'منطقه‌ای آرام میان کوه و دریا با ویلاهای مدرن و طبیعت سرسبز؛ انتخابی عالی برای ویلای دوم و آرامش.', tags: ['ویلا', 'طبیعت', 'آرامش'], lx: 0, ly: -34, a: 'middle' },
-  nicosia:  { fa: 'نیکوزیا (لفکوشا)', en: 'Nicosia', img: 'nicosia', desc: 'پایتخت قبرس شمالی؛ مرکز اداری، تجاری و دانشگاهی با بافت تاریخی، بازارهای قدیمی و مسجد سلیمیه.', tags: ['پایتخت', 'تجاری', 'دانشگاهی'], lx: 0, ly: 44, a: 'middle' },
-  famagusta:{ fa: 'فاماگوستا (ماغوسا)', en: 'Famagusta', img: 'famagusta', desc: 'شهری دانشگاهی با دیوارهای تاریخی و بافت کهن؛ تقاضای بالای اجاره دانشجویی و قیمت‌های مناسب.', tags: ['اجاره دانشجویی', 'تاریخی', 'قیمت مناسب'], lx: 0, ly: 46, a: 'middle' },
-  iskele:   { fa: 'ایسکله / لانگ‌بیچ', en: 'Iskele · Long Beach', img: 'iskele', desc: 'ساحل شنی طولانی و پروژه‌های مدرن ساحلی؛ منطقه‌ای رو به رشد برای سرمایه‌گذاری.', tags: ['ساحل شنی', 'پروژه‌های جدید', 'سرمایه‌گذاری'], lx: 0, ly: -34, a: 'middle', short: 'ایسکله' },
-  karpaz:   { fa: 'کارپاز', en: 'Karpaz', img: 'karpaz', desc: 'طبیعت بکر، ساحل طلایی معروف و آرامش مطلق در شرقی‌ترین نقطه جزیره؛ انتخابی خاص برای عاشقان طبیعت.', tags: ['طبیعت بکر', 'ساحل طلایی', 'آرامش'], lx: -6, ly: 46, a: 'end' }
+const REG_LIST = {
+  kyrenia:  { fa: 'گیرنه (کیرنیا)', en: 'Kyrenia', img: 'kyrenia', desc: T('A historic harbor town with a castle, waterfront cafés, and green mountains behind it. The most popular area for family life.','شهر بندری و تاریخی با قلعه، کافه‌های کنار اسکله و کوه‌های سبز در پس‌زمینه؛ محبوب‌ترین منطقه برای زندگی خانوادگی.'), tags: [T('Historic harbor','بندر تاریخی'), T('Family life','زندگی خانوادگی'), T('Mountain and sea views','دید کوه و دریا')], lx: 0, ly: -34, a: 'middle' },
+  esentepe: { fa: 'اسنتپه', en: 'Esentepe', img: 'lifestyle-pool', desc: T('A quiet area between the mountains and the sea, with modern villas and lush scenery. An excellent choice for a peaceful second home.','منطقه‌ای آرام میان کوه و دریا با ویلاهای مدرن و طبیعت سرسبز؛ انتخابی عالی برای ویلای دوم و آرامش.'), tags: [T('Villas','ویلا'), T('Nature','طبیعت'), T('Peace and quiet','آرامش')], lx: 0, ly: -34, a: 'middle' },
+  nicosia:  { fa: 'نیکوزیا (لفکوشا)', en: 'Nicosia', img: 'nicosia', desc: T('The capital of North Cyprus: a center for government, business, and universities, with a historic quarter, old markets, and the Selimiye Mosque.','پایتخت قبرس شمالی؛ مرکز اداری، تجاری و دانشگاهی با بافت تاریخی، بازارهای قدیمی و مسجد سلیمیه.'), tags: [T('Capital','پایتخت'), T('Business','تجاری'), T('Universities','دانشگاهی')], lx: 0, ly: 44, a: 'middle' },
+  famagusta:{ fa: 'فاماگوستا (ماغوسا)', en: 'Famagusta', img: 'famagusta', desc: T('A university city with historic walls and an old town, strong demand for student rentals, and affordable prices.','شهری دانشگاهی با دیوارهای تاریخی و بافت کهن؛ تقاضای بالای اجاره دانشجویی و قیمت‌های مناسب.'), tags: [T('Student rentals','اجاره دانشجویی'), T('Historic','تاریخی'), T('Affordable','قیمت مناسب')], lx: 0, ly: 46, a: 'middle' },
+  iskele:   { fa: 'ایسکله / لانگ‌بیچ', en: 'Iskele · Long Beach', enName: 'Iskele / Long Beach', enShort: 'Iskele', img: 'iskele', desc: T('A long sandy beach and modern seafront developments. A growing area for investment.','ساحل شنی طولانی و پروژه‌های مدرن ساحلی؛ منطقه‌ای رو به رشد برای سرمایه‌گذاری.'), tags: [T('Sandy beach','ساحل شنی'), T('New developments','پروژه‌های جدید'), T('Investment','سرمایه‌گذاری')], lx: 0, ly: -34, a: 'middle', short: 'ایسکله' },
+  karpaz:   { fa: 'کارپاز', en: 'Karpaz', img: 'karpaz', desc: T('Unspoiled nature, the famous Golden Beach, and complete calm at the easternmost tip of the island. A special choice for nature lovers.','طبیعت بکر، ساحل طلایی معروف و آرامش مطلق در شرقی‌ترین نقطه جزیره؛ انتخابی خاص برای عاشقان طبیعت.'), tags: [T('Unspoiled nature','طبیعت بکر'), T('Golden Beach','ساحل طلایی'), T('Peace and quiet','آرامش')], lx: -6, ly: 46, a: 'end' }
 };
+const REG = Object.fromEntries(Object.entries(REG_LIST).map(([k, r]) => [k, { ...r, name: T(r.enName || r.en, r.fa) }]));
 const G = window.GEO;
 if (G) {
   const NS = 'http://www.w3.org/2000/svg';
@@ -192,11 +215,11 @@ if (G) {
   const pinsG = $('#mapPins'), tabs = $('#rtabs'), imgs = $('#rImgs');
   Object.entries(REG).forEach(([k, r]) => {
     const [x, y] = G.map.pins[k];
-    const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'pin'); g.dataset.k = k; g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', r.fa);
-    g.innerHTML = `<line class="stem" x1="${x}" y1="${y}" x2="${x + r.lx * .5}" y2="${y + r.ly * .55}"/><circle class="ring" cx="${x}" cy="${y}" r="10"/><circle class="core" cx="${x}" cy="${y}" r="7"/><text x="${x + r.lx}" y="${y + r.ly}" text-anchor="${r.a}">${r.short || r.fa.split(' (')[0]}</text>`;
+    const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'pin'); g.dataset.k = k; g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button'); g.setAttribute('aria-label', r.name);
+    g.innerHTML = `<line class="stem" x1="${x}" y1="${y}" x2="${x + r.lx * .5}" y2="${y + r.ly * .55}"/><circle class="ring" cx="${x}" cy="${y}" r="10"/><circle class="core" cx="${x}" cy="${y}" r="7"/><text x="${x + r.lx}" y="${y + r.ly}" text-anchor="${r.a}">${T(r.enShort, r.short) || r.name.split(' (')[0]}</text>`;
     pinsG.appendChild(g);
-    const b = document.createElement('button'); b.className = 'rtab'; b.dataset.k = k; b.textContent = r.fa.split(' (')[0]; tabs.appendChild(b);
-    const im = new Image(); im.src = (window.__IMG && window.__IMG[r.img]) || `assets/${r.img}.webp`; im.alt = r.fa; im.dataset.k = k; im.className = 'is-hidden'; im.decoding = 'async'; imgs.appendChild(im);
+    const b = document.createElement('button'); b.className = 'rtab'; b.dataset.k = k; b.textContent = r.name.split(' (')[0]; tabs.appendChild(b);
+    const im = new Image(); im.src = (window.__IMG && window.__IMG[r.img]) || `assets/${r.img}.webp`; im.alt = r.name; im.dataset.k = k; im.className = 'is-hidden'; im.decoding = 'async'; imgs.appendChild(im);
   });
   let cur = null, auto = true;
   function setRegion(k) {
@@ -205,7 +228,7 @@ if (G) {
     $$('.rtab').forEach(p => p.classList.toggle('is-active', p.dataset.k === k));
     $$('img', imgs).forEach(i => i.classList.toggle('is-hidden', i.dataset.k !== k));
     const body = [$('#rName'), $('#rEn'), $('#rDesc'), $('#rTags')];
-    const fill = () => { $('#rName').textContent = r.fa; $('#rEn').textContent = r.en; $('#rDesc').textContent = r.desc; $('#rTags').innerHTML = r.tags.map(t => `<span>${t}</span>`).join(''); };
+    const fill = () => { $('#rName').textContent = r.name; $('#rEn').textContent = r.en; $('#rDesc').textContent = r.desc; $('#rTags').innerHTML = r.tags.map(t => `<span>${t}</span>`).join(''); };
     if (hasGsap && !reduced) gsap.to(body, { opacity: 0, y: 8, duration: .2, onComplete: () => { fill(); gsap.to(body, { opacity: 1, y: 0, duration: .6, stagger: .05, ease: 'expo.out' }); } });
     else fill();
   }
@@ -237,7 +260,7 @@ if (G) {
   const D2R = Math.PI / 180, raw = G.dots, N = raw.length / 2;
   const sinLat = new Float32Array(N), cosLat = new Float32Array(N), lon = new Float32Array(N);
   for (let i = 0; i < N; i++) { const la = raw[2 * i] / 10 * D2R; sinLat[i] = Math.sin(la); cosLat[i] = Math.cos(la); lon[i] = raw[2 * i + 1] / 10 * D2R; }
-  const A = { lat: 35.69, lon: 51.39, name: 'تهران' }, B = { lat: 35.18, lon: 33.5, name: 'قبرس' };
+  const A = { lat: 35.69, lon: 51.39, name: T('Tehran','تهران') }, B = { lat: 35.18, lon: 33.5, name: T('Cyprus','قبرس') };
   const vec = (la, lo) => [Math.cos(la * D2R) * Math.cos(lo * D2R), Math.cos(la * D2R) * Math.sin(lo * D2R), Math.sin(la * D2R)];
   const va = vec(A.lat, A.lon), vb = vec(B.lat, B.lon);
   const om = Math.acos(va[0] * vb[0] + va[1] * vb[1] + va[2] * vb[2]);
@@ -311,7 +334,7 @@ if (G) {
       ctx.strokeStyle = `rgba(228,201,143,${1 - pr})`; ctx.lineWidth = 1.5 * dpr;
       ctx.beginPath(); ctx.arc(q.x, q.y, (6 + pr * 22) * dpr, 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = idx ? '#E4C98F' : '#fff'; ctx.beginPath(); ctx.arc(q.x, q.y, 5 * dpr, 0, Math.PI * 2); ctx.fill();
-      ctx.font = `700 ${14 * dpr}px Vazirmatn, sans-serif`; ctx.textAlign = 'center';
+      ctx.font = `700 ${14 * dpr}px ${T('"Segoe UI", system-ui', 'Vazirmatn')}, sans-serif`; ctx.textAlign = 'center';
       ctx.fillStyle = 'rgba(10,22,38,.75)'; const tw = ctx.measureText(c.name).width + 18 * dpr;
       const ty = q.y - 22 * dpr; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(q.x - tw / 2, ty - 15 * dpr, tw, 24 * dpr, 12 * dpr) : ctx.rect(q.x - tw / 2, ty - 15 * dpr, tw, 24 * dpr); ctx.fill();
       ctx.fillStyle = '#fff'; ctx.fillText(c.name, q.x, ty + 2 * dpr);
@@ -325,14 +348,14 @@ if (G) {
   const el = id => document.getElementById(id);
   const inputs = ['cPrice', 'cRent', 'cGrowth', 'cYears'].map(el);
   const chart = el('chart');
-  const money = v => fa(Math.round(v / 100) * 100) + ' پوند';
+  const money = v => T('£' + fa(Math.round(v / 100) * 100), fa(Math.round(v / 100) * 100) + ' پوند');
   const shown = { total: 0, rent: 0, value: 0 };
   function fillTrack(i) { i.style.setProperty('--p', ((i.value - i.min) / (i.max - i.min) * 100) + '%'); }
   function update() {
     inputs.forEach(fillTrack);
     const P = +el('cPrice').value, y = +el('cRent').value / 100, g = +el('cGrowth').value / 100, n = +el('cYears').value;
-    el('oPrice').textContent = money(P); const pc = v => { v = Math.round(v * 10) / 10; return fa(v, Number.isInteger(v) ? 0 : 1) + '٪'; }; el('oRent').textContent = pc(y * 100);
-    el('oGrowth').textContent = pc(g * 100); el('oYears').textContent = fa(n) + ' سال';
+    el('oPrice').textContent = money(P); const pc = v => { v = Math.round(v * 10) / 10; return fa(v, Number.isInteger(v) ? 0 : 1) + T('%', '٪'); }; el('oRent').textContent = pc(y * 100);
+    el('oGrowth').textContent = pc(g * 100); el('oYears').textContent = T(n === 1 ? '1 year' : `${n} years`, fa(n) + ' سال');
     const rows = []; let rentCum = 0;
     for (let k = 1; k <= n; k++) { rentCum += P * Math.pow(1 + g, k - 1) * y; const v = P * Math.pow(1 + g, k); rows.push({ v, rentCum, tot: v + rentCum }); }
     const last = rows[rows.length - 1];
@@ -350,8 +373,8 @@ if (G) {
       b.children[0].style.height = (P / r.tot * 100) + '%';
       b.children[1].style.height = ((r.v - P) / r.tot * 100) + '%';
       b.children[2].style.height = (r.rentCum / r.tot * 100) + '%';
-      b.children[3].textContent = 'سال ' + fa(i + 1);
-      b.title = `سال ${fa(i + 1)}: ${money(r.tot)}`;
+      b.children[3].textContent = T('Y' + (i + 1), 'سال ' + fa(i + 1));
+      b.title = T(`Year ${i + 1}: ${money(r.tot)}`, `سال ${fa(i + 1)}: ${money(r.tot)}`);
     });
   }
   inputs.forEach(i => i.addEventListener('input', update));
@@ -369,14 +392,14 @@ if (G) {
     steps.forEach(x => x.classList.toggle('is-active', +x.dataset.step === n));
     bars.forEach((b, i) => b.classList.toggle('is-on', i < Math.min(n, 3)));
     back.classList.toggle('is-v', n > 1 && n < 4);
-    next.innerHTML = n === 3 ? 'ثبت درخواست تور رایگان <svg><use href="#i-arrow"/></svg>' : 'مرحله بعد <svg><use href="#i-arrow"/></svg>';
+    next.innerHTML = n === 3 ? T('Request my free tour ','ثبت درخواست تور رایگان ')+'<svg><use href="#i-arrow"/></svg>' : T('Next step ','مرحله بعد ')+'<svg><use href="#i-arrow"/></svg>';
     if (n === 4) $('#fNav').style.display = 'none';
   }
   next.addEventListener('click', () => {
     if (s === 3) {
       const name = $('#fName').value.trim(), phone = toFaDigits($('#fPhone').value).replace(/\D/g, '');
-      if (name.length < 3) { $('#fErr').textContent = 'لطفاً نام خود را وارد کنید.'; $('#fName').focus(); return; }
-      if (phone.length < 10) { $('#fErr').textContent = 'لطفاً شماره موبایل معتبر وارد کنید.'; $('#fPhone').focus(); return; }
+      if (name.length < 3) { $('#fErr').textContent = T('Please enter your name.','لطفاً نام خود را وارد کنید.'); $('#fName').focus(); return; }
+      if (phone.length < 10) { $('#fErr').textContent = T('Please enter a valid mobile number.','لطفاً شماره موبایل معتبر وارد کنید.'); $('#fPhone').focus(); return; }
       $('#fErr').textContent = '';
     }
     go(s + 1);

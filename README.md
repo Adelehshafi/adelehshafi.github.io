@@ -1,6 +1,6 @@
 # Selected web work
 
-Websites and app interfaces you can click through, in English and Persian.
+Websites and app interfaces you can click through. They open in English, and most have a button for Persian.
 
 **Portfolio:** https://adelehshafi.github.io/ (in Persian: https://adelehshafi.github.io/?lang=fa)
 
@@ -8,12 +8,12 @@ Websites and app interfaces you can click through, in English and Persian.
 |---|---|---|
 | Delivery dispatch and live fleet tracking (Node.js, WebSocket, React, MapLibre) | [Open](https://adelehshafi.github.io/fleet-dispatch-demo/) | [Repository](https://github.com/Adelehshafi/fleet-dispatch-demo) |
 | AdMetrics AI Pro, Telegram ads automation | [Open](https://adelehshafi.github.io/admetrics-ai-pro/) | [Folder](admetrics-ai-pro) |
-| Shop, accounting and marketplace stock sync (Laravel, React) | [Open](https://adelehshafi.github.io/ecommerce-erp-sync-demo/) | [Repository](https://github.com/Adelehshafi/ecommerce-erp-sync-demo) |
+| Store, accounting, and marketplace stock sync (Laravel, React) | [Open](https://adelehshafi.github.io/ecommerce-erp-sync-demo/) | [Repository](https://github.com/Adelehshafi/ecommerce-erp-sync-demo) |
 | Villa booking (Laravel, Next.js) | [Open](https://adelehshafi.github.io/villa-booking-demo/) | [Repository](https://github.com/Adelehshafi/villa-booking-demo) |
 | Music streaming platform | [Open](https://adelehshafi.github.io/music-platform-demo/) | [Repository](https://github.com/Adelehshafi/music-platform-demo) |
 | Farshid, local business guide | [Open](https://adelehshafi.github.io/farshid/) | [Repository](https://github.com/Adelehshafi/farshid) |
 | Mediterranean property site (concept) | [Open](https://adelehshafi.github.io/cyprus-property-concept/) | [Folder](cyprus-property-concept) |
-| Ninikolah, kids hat shop | [Open](https://adelehshafi.github.io/ninikolah/) | [Repository](https://github.com/Adelehshafi/ninikolah) |
+| Ninikolah, kids’ hat shop | [Open](https://adelehshafi.github.io/ninikolah/) | [Repository](https://github.com/Adelehshafi/ninikolah) |
 | Peyvand, channel growth app | [Open](https://adelehshafi.github.io/peyvand-app-demo/) | [Repository](https://github.com/Adelehshafi/peyvand-app-demo) |
 | US plumbing company site (concept) | [Open](https://adelehshafi.github.io/plumbing-concept/) | [Folder](plumbing-concept) |
 | Aram-e Yad, memorial services | [Open](https://adelehshafi.github.io/aram-yad-demo/) | [Repository](https://github.com/Adelehshafi/aram-yad-demo) |
@@ -23,6 +23,6 @@ Websites and app interfaces you can click through, in English and Persian.
 ![Interactive map of the island](docs/cyprus-map.jpg)
 ![US plumbing concept](docs/plumbing-home.jpg)
 
-The delivery dispatch, stock sync and villa booking projects include a tested back end (Node.js or Laravel); their live pages simulate the server in the browser. The others are interactive front-end prototypes and concept designs. All of them use sample data. The property and plumbing brands are fictional.
+The delivery dispatch, stock sync, and villa booking projects include a tested back end (Node.js or Laravel); their live pages simulate the server in the browser. The others are interactive front-end prototypes and concept designs. All of them use sample data. The property and plumbing brands are fictional.
 
 Photos in the property concept: Pixabay and Wikimedia Commons (Michal Klajban, CC BY-SA 4.0; A.Savin, FAL; Julian Nyča, CC BY-SA 3.0).

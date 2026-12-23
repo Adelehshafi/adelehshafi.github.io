@@ -1,22 +1,37 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl" class="no-js">
+<html lang="en" dir="ltr" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>نیل‌ساحل | طرح مفهومی سایت املاک و اقامت قبرس شمالی</title>
+<title>Nilsahel · North Cyprus Real Estate and Residency (Concept Site)</title>
+<link rel="icon" href="data:,">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nilsahel · North Cyprus Real Estate and Residency (Concept Site)">
+<meta property="og:description" content="Nilsahel is a concept website for buying property, obtaining residency, studying, and investing in North Cyprus, with an interactive map, a 3D globe, and an investment calculator.">
+<meta property="og:image" content="https://adelehshafi.github.io/portfolio/cyprus.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+/* English by default; Persian with ?lang=fa or the language button. */
+(function () {
+  var l = 'en', q = new URLSearchParams(location.search).get('lang');
+  try { if (localStorage.getItem('nilsahel-lang') === 'fa') l = 'fa'; } catch (e) { /* storage blocked */ }
+  if (q === 'fa' || q === 'en') { l = q; try { localStorage.setItem('nilsahel-lang', q); } catch (e) { /* storage blocked */ } }
+  document.documentElement.lang = l; document.documentElement.dir = l === 'fa' ? 'rtl' : 'ltr';
+})();
+</script>
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="نیل‌ساحل؛ همراه مطمئن شما برای خرید ملک، اخذ اقامت، تحصیل و سرمایه‌گذاری در قبرس شمالی. از اولین تماس تا دریافت اقامت کنار شما هستیم.">
+<meta name="description" content="Nilsahel is a concept website for buying property, obtaining residency, studying, and investing in North Cyprus, with an interactive map, a 3D globe, and an investment calculator.">
 <meta name="theme-color" content="#0A1626">
 <link rel="preload" href="assets/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <script>document.documentElement.classList.remove('no-js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('reduced')</script>
 </head>
 <body>
-<div class="demo-bar" role="note"><span class="db-tag">طرح مفهومی</span><span class="db-txt">برند و اطلاعات فرضی است<span class="db-full">؛ نمونه‌کار طراحی و پیاده‌سازی رابط کاربری</span></span></div>
+<div class="demo-bar" role="note"><span class="db-tag" data-fa="طرح مفهومی">Concept</span><span class="db-txt"><tr-text data-fa="برند و اطلاعات فرضی است">Fictional brand and data</tr-text><span class="db-full" data-fa="؛ نمونه‌کار طراحی و پیاده‌سازی رابط کاربری">&nbsp;· UI design and front-end sample</span></span><button class="db-lang" id="langBtn" type="button" lang="fa">فارسی</button></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
     <symbol id="i-area" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
@@ -54,33 +69,33 @@
 <!-- Header -->
 <header class="header" id="header">
   <div class="wrap header__row">
-    <a href="#top" class="logo" aria-label="نیل‌ساحل">
+    <a href="#top" class="logo" aria-label="Nilsahel" data-fa-aria-label="نیل‌ساحل">
       <svg><use href="#logo-mark"/></svg>
-      <span><span class="logo__fa">نیل‌ساحل</span><span class="logo__en">NILSAHEL</span></span>
+      <span><span class="logo__fa" data-fa="نیل‌ساحل">Nilsahel</span><span class="logo__en" data-fa="NILSAHEL">NORTH CYPRUS</span></span>
     </a>
-    <nav class="nav" aria-label="منوی اصلی">
-      <a href="#about">درباره ما</a>
-      <a href="#services">خدمات</a>
-      <a href="#properties">املاک آماده فروش</a>
-      <a href="#regions">مناطق قبرس</a>
-      <a href="#calc">محاسبه سود</a>
-      <a href="#stories">تجربه مشتریان</a>
-      <a href="#blog">مقالات</a>
+    <nav class="nav" aria-label="Main menu" data-fa-aria-label="منوی اصلی">
+      <a href="#about" data-fa="درباره ما">About us</a>
+      <a href="#services" data-fa="خدمات">Services</a>
+      <a href="#properties" data-fa="املاک آماده فروش">Homes for sale</a>
+      <a href="#regions" data-fa="مناطق قبرس">Regions</a>
+      <a href="#calc" data-fa="محاسبه سود">Returns</a>
+      <a href="#stories" data-fa="تجربه مشتریان">Client stories</a>
+      <a href="#blog" data-fa="مقالات">Articles</a>
     </nav>
     <div class="header__cta">
-      <a class="btn" href="#tour">مشاوره رایگان</a>
+      <a class="btn" href="#tour" data-fa="مشاوره رایگان">Free consultation</a>
     </div>
-    <button class="burger" id="burger" aria-label="باز کردن منو" aria-expanded="false"><i></i></button>
+    <button class="burger" id="burger" aria-label="Open menu" data-fa-aria-label="باز کردن منو" aria-expanded="false"><i></i></button>
   </div>
 </header>
 <div class="mmenu" id="mmenu">
-  <a href="#about">درباره ما <small>About</small></a>
-  <a href="#services">خدمات <small>Services</small></a>
-  <a href="#properties">املاک <small>Properties</small></a>
-  <a href="#regions">مناطق <small>Regions</small></a>
-  <a href="#calc">محاسبه سود <small>ROI</small></a>
-  <a href="#blog">مقالات <small>Journal</small></a>
-  <a class="btn" href="#tour">رزرو مشاوره و تور رایگان</a>
+  <a href="#about"><tr-text data-fa="درباره ما">About us</tr-text> <small>About</small></a>
+  <a href="#services"><tr-text data-fa="خدمات">Services</tr-text> <small>Services</small></a>
+  <a href="#properties"><tr-text data-fa="املاک">Homes</tr-text> <small>Properties</small></a>
+  <a href="#regions"><tr-text data-fa="مناطق">Regions</tr-text> <small>Regions</small></a>
+  <a href="#calc"><tr-text data-fa="محاسبه سود">Returns</tr-text> <small>ROI</small></a>
+  <a href="#blog"><tr-text data-fa="مقالات">Articles</tr-text> <small>Journal</small></a>
+  <a class="btn" href="#tour" data-fa="رزرو مشاوره و تور رایگان">Book a free consultation and tour</a>
 </div>
 
 <main id="top">
@@ -93,46 +108,46 @@
   </div>
   <div class="hero__grain"></div>
 
-  <a class="hero__badge" href="#stories" aria-label="تماشای ویدیوی تجربه مشتریان">
+  <a class="hero__badge" href="#stories" aria-label="Watch client stories" data-fa-aria-label="تماشای ویدیوی تجربه مشتریان">
     <svg viewBox="0 0 150 150"><defs><path id="circ" d="M75 75m-60 0a60 60 0 1 1 120 0a60 60 0 1 1-120 0"/></defs><text><textPath href="#circ">NORTH CYPRUS • MEDITERRANEAN LIVING • </textPath></text></svg>
     <b><svg><use href="#i-play"/></svg></b>
   </a>
 
   <div class="wrap hero__content">
-    <div class="eyebrow hero-in">قبرس شمالی <span class="en">Mediterranean Living</span></div>
+    <div class="eyebrow hero-in"><tr-text data-fa="قبرس شمالی">North Cyprus</tr-text> <span class="en">Mediterranean Living</span></div>
     <h1 id="heroTitle">
-      <span class="line">خانه‌ای رو به مدیترانه،</span>
-      <span class="line"><em>آینده‌ای مطمئن</em> برای خانواده‌تان</span>
+      <span class="line" data-fa="خانه‌ای رو به مدیترانه،">A home on the Mediterranean,</span>
+      <span class="line"><em data-fa="آینده‌ای مطمئن">a secure future</em> <tr-text data-fa="برای خانواده‌تان">for your family</tr-text></span>
     </h1>
-    <p class="hero__lead hero-in">با مشاوره روشن، املاک دست‌چین‌شده و بررسی حقوقی هر سند، از اولین گفتگو تا گرفتن کلید و اقامت کنار شما هستیم.</p>
+    <p class="hero__lead hero-in" data-fa="با مشاوره روشن، املاک دست‌چین‌شده و بررسی حقوقی هر سند، از اولین گفتگو تا گرفتن کلید و اقامت کنار شما هستیم.">Clear advice, hand-picked homes, and a legal review of every title deed. We are with you from the first conversation until you have your keys and your residency.</p>
     <div class="hero__actions hero-in">
-      <a class="btn" href="#tour">رزرو مشاوره رایگان <svg><use href="#i-arrow"/></svg></a>
-      <a class="btn btn--glass" href="#properties">مشاهده املاک آماده فروش</a>
+      <a class="btn" href="#tour"><tr-text data-fa="رزرو مشاوره رایگان">Book a free consultation</tr-text> <svg><use href="#i-arrow"/></svg></a>
+      <a class="btn btn--glass" href="#properties" data-fa="مشاهده املاک آماده فروش">View homes for sale</a>
     </div>
 
     <form class="search hero-in" id="search" onsubmit="return false">
-      <label><small>منطقه</small>
-        <select id="sRegion"><option value="all">همه مناطق</option><option>گیرنه (کیرنیا)</option><option>لانگ‌بیچ / ایسکله</option><option>فاماگوستا</option><option>نیکوزیا</option></select>
+      <label><small data-fa="منطقه">Region</small>
+        <select id="sRegion"><option value="all" data-fa="همه مناطق">All regions</option><option data-fa="گیرنه (کیرنیا)">Kyrenia (Girne)</option><option data-fa="لانگ‌بیچ / ایسکله">Long Beach / Iskele</option><option data-fa="فاماگوستا">Famagusta</option><option data-fa="نیکوزیا">Nicosia</option></select>
       </label>
-      <label><small>نوع ملک</small>
-        <select id="sType"><option value="all">همه</option><option value="apt">آپارتمان</option><option value="villa">ویلا</option><option value="ph">پنت‌هاوس</option></select>
+      <label><small data-fa="نوع ملک">Property type</small>
+        <select id="sType"><option value="all" data-fa="همه">All</option><option value="apt" data-fa="آپارتمان">Apartment</option><option value="villa" data-fa="ویلا">Villa</option><option value="ph" data-fa="پنت‌هاوس">Penthouse</option></select>
       </label>
-      <label><small>بودجه</small>
-        <select><option>همه بودجه‌ها</option><option>تا ۱۰۰ هزار پوند</option><option>۱۰۰ تا ۲۰۰ هزار پوند</option><option>بالای ۲۰۰ هزار پوند</option></select>
+      <label><small data-fa="بودجه">Budget</small>
+        <select><option data-fa="همه بودجه‌ها">Any budget</option><option data-fa="تا ۱۰۰ هزار پوند">Up to £100,000</option><option data-fa="۱۰۰ تا ۲۰۰ هزار پوند">£100,000–£200,000</option><option data-fa="بالای ۲۰۰ هزار پوند">Over £200,000</option></select>
       </label>
-      <button class="btn" id="searchBtn" type="submit">جستجوی ملک <svg><use href="#i-arrow"/></svg></button>
+      <button class="btn" id="searchBtn" type="submit"><tr-text data-fa="جستجوی ملک">Search homes</tr-text> <svg><use href="#i-arrow"/></svg></button>
     </form>
   </div>
 
   <div class="hero__foot">
     <div class="wrap">
       <div class="hero__stats">
-        <div class="hstat"><b data-count="40" data-suffix="+">۰</b><span>پروژه موفق</span></div>
-        <div class="hstat"><b data-count="120" data-suffix="+">۰</b><span>مشتری راضی</span></div>
-        <div class="hstat"><b data-count="4">۰</b><span>روز تور رایگان</span></div>
-        <div class="hstat"><b data-count="2">۰</b><span>دفتر در تهران و قبرس</span></div>
+        <div class="hstat"><b data-count="40" data-suffix="+" data-fa="۰">40</b><span data-fa="پروژه موفق">completed projects</span></div>
+        <div class="hstat"><b data-count="120" data-suffix="+" data-fa="۰">120</b><span data-fa="مشتری راضی">happy clients</span></div>
+        <div class="hstat"><b data-count="4" data-fa="۰">4</b><span data-fa="روز تور رایگان">days of free touring</span></div>
+        <div class="hstat"><b data-count="2" data-fa="۰">2</b><span data-fa="دفتر در تهران و قبرس">offices, in Tehran and Cyprus</span></div>
       </div>
-      <div class="scroll-cue"><i></i>اسکرول کنید</div>
+      <div class="scroll-cue"><i></i><tr-text data-fa="اسکرول کنید">Scroll down</tr-text></div>
     </div>
   </div>
 </section>
@@ -140,8 +155,8 @@
 <!-- PARTNERS -->
 <div class="partners">
   <div class="wrap partners__row">
-    <div class="partners__label">جایگاه لوگوی سازندگان همکار</div>
-    <div class="marquee"><div class="marquee__track"><span>سازنده نمونه یک</span><span>سازنده نمونه دو</span><span>سازنده نمونه سه</span><span>سازنده نمونه چهار</span><span>سازنده نمونه پنج</span><span>سازنده نمونه یک</span><span>سازنده نمونه دو</span><span>سازنده نمونه سه</span><span>سازنده نمونه چهار</span><span>سازنده نمونه پنج</span></div></div>
+    <div class="partners__label" data-fa="جایگاه لوگوی سازندگان همکار">Space for partner developer logos</div>
+    <div class="marquee"><div class="marquee__track"><span data-fa="سازنده نمونه یک">Sample Developer One</span><span data-fa="سازنده نمونه دو">Sample Developer Two</span><span data-fa="سازنده نمونه سه">Sample Developer Three</span><span data-fa="سازنده نمونه چهار">Sample Developer Four</span><span data-fa="سازنده نمونه پنج">Sample Developer Five</span><span data-fa="سازنده نمونه یک">Sample Developer One</span><span data-fa="سازنده نمونه دو">Sample Developer Two</span><span data-fa="سازنده نمونه سه">Sample Developer Three</span><span data-fa="سازنده نمونه چهار">Sample Developer Four</span><span data-fa="سازنده نمونه پنج">Sample Developer Five</span></div></div>
   </div>
 </div>
 
@@ -149,23 +164,23 @@
 <section class="sec about" id="about">
   <div class="wrap about__grid">
     <div class="about__media">
-      <div class="about__img about__img--a"><img data-parallax src="assets/kyrenia2.webp" alt="بندر تاریخی گیرنه در قبرس شمالی" loading="lazy" decoding="async"></div>
-      <div class="about__img about__img--b"><img data-parallax src="assets/consult.webp" alt="جلسه مشاوره سرمایه‌گذاری" loading="lazy" decoding="async"></div>
-      <div class="about__chip"><i><svg><use href="#i-shield"/></svg></i><div><b>از تماس اول تا دریافت اقامت</b><small>همراهی کامل و شفاف، تا پایان مسیر</small></div></div>
+      <div class="about__img about__img--a"><img data-parallax src="assets/kyrenia2.webp" alt="The historic harbor of Kyrenia in North Cyprus" data-fa-alt="بندر تاریخی گیرنه در قبرس شمالی" loading="lazy" decoding="async"></div>
+      <div class="about__img about__img--b"><img data-parallax src="assets/consult.webp" alt="An investment consultation" data-fa-alt="جلسه مشاوره سرمایه‌گذاری" loading="lazy" decoding="async"></div>
+      <div class="about__chip"><i><svg><use href="#i-shield"/></svg></i><div><b data-fa="از تماس اول تا دریافت اقامت">From first call to residency</b><small data-fa="همراهی کامل و شفاف، تا پایان مسیر">Full, transparent support all the way</small></div></div>
     </div>
     <div class="about__text">
-      <div class="kicker reveal">درباره نیل‌ساحل <span class="en">About us</span></div>
-      <h2 class="h2 reveal">تصمیم روشن، <em>قدم‌های حساب‌شده</em></h2>
-      <p class="reveal">نیل‌ساحل خانواده‌ها را در خرید خانه، گرفتن اقامت و برنامه تحصیلی فرزندان در قبرس شمالی همراهی می‌کند. قبل از هر پیشنهادی، هدف و بودجه شما را می‌شنویم و بعد فقط گزینه‌هایی را نشان می‌دهیم که با آن جور باشد.</p>
+      <div class="kicker reveal"><tr-text data-fa="درباره نیل‌ساحل">About Nilsahel</tr-text> <span class="en">About us</span></div>
+      <h2 class="h2 reveal"><tr-text data-fa="تصمیم روشن،">Clear decisions,</tr-text> <em data-fa="قدم‌های حساب‌شده">carefully planned steps</em></h2>
+      <p class="reveal" data-fa="نیل‌ساحل خانواده‌ها را در خرید خانه، گرفتن اقامت و برنامه تحصیلی فرزندان در قبرس شمالی همراهی می‌کند. قبل از هر پیشنهادی، هدف و بودجه شما را می‌شنویم و بعد فقط گزینه‌هایی را نشان می‌دهیم که با آن جور باشد.">Nilsahel helps families buy a home, obtain residency, and plan their children’s education in North Cyprus. We listen to your goals and budget before we recommend anything, and then show you only the options that fit.</p>
       <ul class="feats">
-        <li class="reveal"><i><svg><use href="#i-chat"/></svg></i><div><b>مشاوره صادقانه و تخصصی</b><span>بررسی واقعی شرایط شما با مشاوران و وکلای باتجربه مهاجرتی</span></div></li>
-        <li class="reveal"><i><svg><use href="#i-shield"/></svg></i><div><b>همکاری با سازندگان دارای مجوز</b><span>فقط پروژه‌هایی که از نظر حقوقی و ساخت، بررسی و تأیید شده‌اند</span></div></li>
-        <li class="reveal"><i><svg><use href="#i-key"/></svg></i><div><b>پشتیبانی پس از خرید</b><span>اجاره‌داری، مدیریت ملک و پیگیری اقامت؛ این همراهی تمام نمی‌شود</span></div></li>
+        <li class="reveal"><i><svg><use href="#i-chat"/></svg></i><div><b data-fa="مشاوره صادقانه و تخصصی">Honest, expert advice</b><span data-fa="بررسی واقعی شرایط شما با مشاوران و وکلای باتجربه مهاجرتی">Experienced consultants and immigration lawyers give you a realistic assessment of your situation</span></div></li>
+        <li class="reveal"><i><svg><use href="#i-shield"/></svg></i><div><b data-fa="همکاری با سازندگان دارای مجوز">Licensed developers only</b><span data-fa="فقط پروژه‌هایی که از نظر حقوقی و ساخت، بررسی و تأیید شده‌اند">Every project is checked and approved for both legal status and build quality</span></div></li>
+        <li class="reveal"><i><svg><use href="#i-key"/></svg></i><div><b data-fa="پشتیبانی پس از خرید">Support after you buy</b><span data-fa="اجاره‌داری، مدیریت ملک و پیگیری اقامت؛ این همراهی تمام نمی‌شود">Rentals, property management, and residency follow-up for as long as you need us</span></div></li>
       </ul>
       <div class="counters reveal">
-        <div class="counter"><b><span data-count="40">۰</span><sup>+</sup></b><span>پروژه</span></div>
-        <div class="counter"><b><span data-count="120">۰</span><sup>+</sup></b><span>مشتری</span></div>
-        <div class="counter"><b><span data-count="12">۰</span><sup>+</sup></b><span>خدمت تخصصی</span></div>
+        <div class="counter"><b><span data-count="40" data-fa="۰">40</span><sup>+</sup></b><span data-fa="پروژه">projects</span></div>
+        <div class="counter"><b><span data-count="120" data-fa="۰">120</span><sup>+</sup></b><span data-fa="مشتری">clients</span></div>
+        <div class="counter"><b><span data-count="12" data-fa="۰">12</span><sup>+</sup></b><span data-fa="خدمت تخصصی">specialist services</span></div>
       </div>
     </div>
   </div>
@@ -175,35 +190,35 @@
 <section class="sec services" id="services">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="kicker reveal">خدمات ما <span class="en">What we do</span></div>
-      <h2 class="h2 reveal">چهار مسیر، <em>یک همراه مطمئن</em></h2></div>
-      <p class="reveal">هر هدفی که دارید، از خرید خانه تا آینده تحصیلی فرزندتان، یک برنامه روشن و قدم‌به‌قدم برایش داریم.</p>
+      <div><div class="kicker reveal"><tr-text data-fa="خدمات ما">What we do</tr-text> <span class="en">What we do</span></div>
+      <h2 class="h2 reveal"><tr-text data-fa="چهار مسیر،">Four paths,</tr-text> <em data-fa="یک همراه مطمئن">one trusted partner</em></h2></div>
+      <p class="reveal" data-fa="هر هدفی که دارید، از خرید خانه تا آینده تحصیلی فرزندتان، یک برنامه روشن و قدم‌به‌قدم برایش داریم.">Whatever your goal, from buying a home to your child’s education, we have a clear, step-by-step plan for it.</p>
     </div>
     <div class="svc-grid">
       <a href="#properties" class="svc reveal" data-tilt><img src="assets/s-buy.webp" alt="" loading="lazy" decoding="async"><span class="svc__no">01</span><span class="svc__arrow"><svg><use href="#i-arrow"/></svg></span>
-        <div class="svc__body"><h3>خرید ملک</h3><p>آپارتمان، ویلا و پنت‌هاوس در بهترین مناطق؛ با بازدید حضوری و بررسی کامل حقوقی سند.</p><div class="svc__tags"><span>ویلا</span><span>آپارتمان</span><span>پنت‌هاوس</span></div></div></a>
+        <div class="svc__body"><h3 data-fa="خرید ملک">Buying a home</h3><p data-fa="آپارتمان، ویلا و پنت‌هاوس در بهترین مناطق؛ با بازدید حضوری و بررسی کامل حقوقی سند.">Apartments, villas, and penthouses in the best locations, with in-person viewings and a full legal review of the title deed.</p><div class="svc__tags"><span data-fa="ویلا">Villa</span><span data-fa="آپارتمان">Apartment</span><span data-fa="پنت‌هاوس">Penthouse</span></div></div></a>
       <a href="#journey" class="svc reveal" data-tilt><img src="assets/s-residency.webp" alt="" loading="lazy" decoding="async"><span class="svc__no">02</span><span class="svc__arrow"><svg><use href="#i-arrow"/></svg></span>
-        <div class="svc__body"><h3>اقامت و مهاجرت</h3><p>انجام کلیه امور مهاجرت و اخذ اقامت برای شما و خانواده، و مشاوره درباره انواع روش‌های مهاجرتی.</p><div class="svc__tags"><span>اقامت خانوادگی</span><span>مشاوره حقوقی</span></div></div></a>
+        <div class="svc__body"><h3 data-fa="اقامت و مهاجرت">Residency and immigration</h3><p data-fa="انجام کلیه امور مهاجرت و اخذ اقامت برای شما و خانواده، و مشاوره درباره انواع روش‌های مهاجرتی.">We handle the immigration and residency process for you and your family, and advise you on the routes available.</p><div class="svc__tags"><span data-fa="اقامت خانوادگی">Family residency</span><span data-fa="مشاوره حقوقی">Legal advice</span></div></div></a>
       <a href="#tour" class="svc reveal" data-tilt><img src="assets/s-education.webp" alt="" loading="lazy" decoding="async"><span class="svc__no">03</span><span class="svc__arrow"><svg><use href="#i-arrow"/></svg></span>
-        <div class="svc__body"><h3>تحصیل فرزندان</h3><p>راهنمایی برای پذیرش در دانشگاه‌ها و مدارس انگلیسی‌زبان قبرس شمالی و اسکان دانشجویی.</p><div class="svc__tags"><span>دانشگاه</span><span>مدرسه</span></div></div></a>
+        <div class="svc__body"><h3 data-fa="تحصیل فرزندان">Education</h3><p data-fa="راهنمایی برای پذیرش در دانشگاه‌ها و مدارس انگلیسی‌زبان قبرس شمالی و اسکان دانشجویی.">Guidance on admission to English-language schools and universities in North Cyprus, and on student housing.</p><div class="svc__tags"><span data-fa="دانشگاه">University</span><span data-fa="مدرسه">School</span></div></div></a>
       <a href="#calc" class="svc reveal" data-tilt><img src="assets/s-invest.webp" alt="" loading="lazy" decoding="async"><span class="svc__no">04</span><span class="svc__arrow"><svg><use href="#i-arrow"/></svg></span>
-        <div class="svc__body"><h3>سرمایه‌گذاری و ساخت</h3><p>مشارکت در پروژه‌های مسکونی و تجاری زیر نظر شرکت‌های دارای مجوز، با بازده اجاره و رشد ارزش ملک.</p><div class="svc__tags"><span>درآمد اجاره</span><span>پیش‌فروش</span></div></div></a>
+        <div class="svc__body"><h3 data-fa="سرمایه‌گذاری و ساخت">Investment and development</h3><p data-fa="مشارکت در پروژه‌های مسکونی و تجاری زیر نظر شرکت‌های دارای مجوز، با بازده اجاره و رشد ارزش ملک.">Invest in residential and commercial projects run by licensed companies, with rental income and potential growth in value.</p><div class="svc__tags"><span data-fa="درآمد اجاره">Rental income</span><span data-fa="پیش‌فروش">Off-plan</span></div></div></a>
     </div>
   </div>
 </section>
 
 <!-- WHY -->
 <section class="why" id="why">
-  <div class="why__bg"><img id="whyImg" src="assets/kyrenia-wide.webp" alt="نمای بندر گیرنه از قلعه" loading="lazy" decoding="async"></div>
+  <div class="why__bg"><img id="whyImg" src="assets/kyrenia-wide.webp" alt="Kyrenia harbor seen from the castle" data-fa-alt="نمای بندر گیرنه از قلعه" loading="lazy" decoding="async"></div>
   <div class="wrap">
-    <div class="kicker reveal" style="color:var(--gold-2)">چرا قبرس شمالی؟ <span class="en" style="color:#fff">Why North Cyprus</span></div>
-    <h2 class="h2 reveal">جزیره‌ای آرام، در قلب <em>مدیترانه</em></h2>
-    <p class="why__lead reveal">آب‌وهوای معتدل، امنیت، هزینه زندگی منطقی و دسترسی آسان؛ دلایلی که قبرس شمالی را به یکی از محبوب‌ترین مقصدها برای زندگی و سرمایه‌گذاری خانواده‌های ایرانی تبدیل کرده است.</p>
+    <div class="kicker reveal" style="color:var(--gold-2)"><tr-text data-fa="چرا قبرس شمالی؟">Why North Cyprus?</tr-text> <span class="en" style="color:#fff">Why North Cyprus</span></div>
+    <h2 class="h2 reveal"><tr-text data-fa="جزیره‌ای آرام، در قلب">A peaceful island in the heart of the</tr-text> <em data-fa="مدیترانه">Mediterranean</em></h2>
+    <p class="why__lead reveal" data-fa="آب‌وهوای معتدل، امنیت، هزینه زندگی منطقی و دسترسی آسان؛ دلایلی که قبرس شمالی را به یکی از محبوب‌ترین مقصدها برای زندگی و سرمایه‌گذاری خانواده‌های ایرانی تبدیل کرده است.">A mild climate, safety, a reasonable cost of living, and easy access make North Cyprus a popular choice for families who want to live or invest abroad.</p>
     <div class="why__grid">
-      <div class="glass reveal"><b>+۳۰۰</b><h4>روز آفتابی در سال</h4><p>زمستان‌های ملایم و تابستان‌های کنار دریا، تقریباً در تمام سال.</p></div>
-      <div class="glass reveal"><b><svg width="40" height="40" style="color:var(--gold-2)"><use href="#i-key"/></svg></b><h4>اقامت با خرید ملک</h4><p>امکان درخواست اقامت برای خریدار و خانواده پس از خرید ملک.</p></div>
-      <div class="glass reveal"><b>EN</b><h4>تحصیل به زبان انگلیسی</h4><p>دانشگاه‌های بین‌المللی با شهریه مناسب و محیطی امن برای دانشجو.</p></div>
-      <div class="glass reveal"><b>£</b><h4>هزینه زندگی منطقی</h4><p>کیفیت زندگی مدیترانه‌ای با هزینه‌ای کمتر از بیشتر کشورهای اروپایی.</p></div>
+      <div class="glass reveal"><b data-fa="+۳۰۰">300+</b><h4 data-fa="روز آفتابی در سال">sunny days a year</h4><p data-fa="زمستان‌های ملایم و تابستان‌های کنار دریا، تقریباً در تمام سال.">Mild winters and long summers by the sea, with sunshine nearly all year.</p></div>
+      <div class="glass reveal"><b><svg width="40" height="40" style="color:var(--gold-2)"><use href="#i-key"/></svg></b><h4 data-fa="اقامت با خرید ملک">Residency through property</h4><p data-fa="امکان درخواست اقامت برای خریدار و خانواده پس از خرید ملک.">After buying a home, you and your family can apply for residency.</p></div>
+      <div class="glass reveal"><b>EN</b><h4 data-fa="تحصیل به زبان انگلیسی">Education in English</h4><p data-fa="دانشگاه‌های بین‌المللی با شهریه مناسب و محیطی امن برای دانشجو.">International universities with affordable tuition and a safe environment for students.</p></div>
+      <div class="glass reveal"><b>£</b><h4 data-fa="هزینه زندگی منطقی">Reasonable cost of living</h4><p data-fa="کیفیت زندگی مدیترانه‌ای با هزینه‌ای کمتر از بیشتر کشورهای اروپایی.">A Mediterranean quality of life for less than in most European countries.</p></div>
     </div>
   </div>
 </section>
@@ -212,50 +227,50 @@
 <section class="sec" id="properties">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="kicker reveal">املاک منتخب <span class="en">Featured homes</span></div>
-      <h2 class="h2 reveal">واحدهای <em>آماده فروش</em></h2></div>
-      <div class="filters reveal" role="tablist" aria-label="فیلتر املاک">
-        <button class="chip is-active" data-filter="all">همه</button>
-        <button class="chip" data-filter="apt">آپارتمان</button>
-        <button class="chip" data-filter="villa">ویلا</button>
-        <button class="chip" data-filter="ph">پنت‌هاوس</button>
-        <button class="chip" data-filter="sea">نزدیک دریا</button>
+      <div><div class="kicker reveal"><tr-text data-fa="املاک منتخب">Featured homes</tr-text> <span class="en">Featured homes</span></div>
+      <h2 class="h2 reveal"><tr-text data-fa="واحدهای">Homes</tr-text> <em data-fa="آماده فروش">ready to buy</em></h2></div>
+      <div class="filters reveal" role="tablist" aria-label="Filter homes" data-fa-aria-label="فیلتر املاک">
+        <button class="chip is-active" data-filter="all" data-fa="همه">All</button>
+        <button class="chip" data-filter="apt" data-fa="آپارتمان">Apartment</button>
+        <button class="chip" data-filter="villa" data-fa="ویلا">Villa</button>
+        <button class="chip" data-filter="ph" data-fa="پنت‌هاوس">Penthouse</button>
+        <button class="chip" data-filter="sea" data-fa="نزدیک دریا">Near the sea</button>
       </div>
     </div>
     <div class="props" id="props">
       <article class="prop reveal" data-type="ph sea">
-        <div class="prop__img"><img src="assets/p-penthouse.webp" alt="پنت‌هاوس با استخر" loading="lazy" decoding="async"><div class="prop__badges"><span class="badge badge--gold">ویژه</span><span class="badge">آماده تحویل</span></div><button class="fav" aria-label="افزودن به علاقه‌مندی"><svg><use href="#i-heart"/></svg></button><span class="prop__loc"><svg><use href="#i-pin"/></svg>ایسکله، قبرس شمالی</span></div>
-        <div class="prop__body"><h3>پنت‌هاوس ۱۶۳ متری با تراس و استخر</h3><div class="specs"><span><svg><use href="#i-area"/></svg>۱۶۳ متر</span><span><svg><use href="#i-key"/></svg>تراس بزرگ</span><span><svg><use href="#i-wave"/></svg>دید دریا</span></div>
-        <div class="prop__foot"><div><small>قیمت</small><b>استعلام قیمت روز</b></div><a href="#tour" class="go" aria-label="جزئیات"><svg><use href="#i-arrow"/></svg></a></div></div>
+        <div class="prop__img"><img src="assets/p-penthouse.webp" alt="Penthouse with a pool" data-fa-alt="پنت‌هاوس با استخر" loading="lazy" decoding="async"><div class="prop__badges"><span class="badge badge--gold" data-fa="ویژه">Featured</span><span class="badge" data-fa="آماده تحویل">Move-in ready</span></div><button class="fav" aria-label="Add to favorites" data-fa-aria-label="افزودن به علاقه‌مندی"><svg><use href="#i-heart"/></svg></button><span class="prop__loc"><svg><use href="#i-pin"/></svg><tr-text data-fa="ایسکله، قبرس شمالی">Iskele, North Cyprus</tr-text></span></div>
+        <div class="prop__body"><h3 data-fa="پنت‌هاوس ۱۶۳ متری با تراس و استخر">163 m² penthouse with a terrace and pool</h3><div class="specs"><span><svg><use href="#i-area"/></svg><tr-text data-fa="۱۶۳ متر">163 m²</tr-text></span><span><svg><use href="#i-key"/></svg><tr-text data-fa="تراس بزرگ">Large terrace</tr-text></span><span><svg><use href="#i-wave"/></svg><tr-text data-fa="دید دریا">Sea view</tr-text></span></div>
+        <div class="prop__foot"><div><small data-fa="قیمت">Price</small><b data-fa="استعلام قیمت روز">Price on request</b></div><a href="#tour" class="go" aria-label="Details" data-fa-aria-label="جزئیات"><svg><use href="#i-arrow"/></svg></a></div></div>
       </article>
       <article class="prop reveal" data-type="villa">
-        <div class="prop__img"><img src="assets/p-villa.webp" alt="ویلای ۴ خوابه با استخر" loading="lazy" decoding="async"><div class="prop__badges"><span class="badge badge--gold">لوکس</span></div><button class="fav" aria-label="افزودن به علاقه‌مندی"><svg><use href="#i-heart"/></svg></button><span class="prop__loc"><svg><use href="#i-pin"/></svg>فاماگوستا</span></div>
-        <div class="prop__body"><h3>ویلای ۴ خوابه با استخر اختصاصی</h3><div class="specs"><span><svg><use href="#i-area"/></svg>ویلایی</span><span><svg><use href="#i-bed"/></svg>۴ خواب</span><span><svg><use href="#i-wave"/></svg>استخر خصوصی</span></div>
-        <div class="prop__foot"><div><small>قیمت</small><b>استعلام قیمت روز</b></div><a href="#tour" class="go" aria-label="جزئیات"><svg><use href="#i-arrow"/></svg></a></div></div>
+        <div class="prop__img"><img src="assets/p-villa.webp" alt="Four-bedroom villa with a pool" data-fa-alt="ویلای ۴ خوابه با استخر" loading="lazy" decoding="async"><div class="prop__badges"><span class="badge badge--gold" data-fa="لوکس">Luxury</span></div><button class="fav" aria-label="Add to favorites" data-fa-aria-label="افزودن به علاقه‌مندی"><svg><use href="#i-heart"/></svg></button><span class="prop__loc"><svg><use href="#i-pin"/></svg><tr-text data-fa="فاماگوستا">Famagusta</tr-text></span></div>
+        <div class="prop__body"><h3 data-fa="ویلای ۴ خوابه با استخر اختصاصی">Four-bedroom villa with a private pool</h3><div class="specs"><span><svg><use href="#i-area"/></svg><tr-text data-fa="ویلایی">Villa</tr-text></span><span><svg><use href="#i-bed"/></svg><tr-text data-fa="۴ خواب">4 bedrooms</tr-text></span><span><svg><use href="#i-wave"/></svg><tr-text data-fa="استخر خصوصی">Private pool</tr-text></span></div>
+        <div class="prop__foot"><div><small data-fa="قیمت">Price</small><b data-fa="استعلام قیمت روز">Price on request</b></div><a href="#tour" class="go" aria-label="Details" data-fa-aria-label="جزئیات"><svg><use href="#i-arrow"/></svg></a></div></div>
       </article>
       <article class="prop reveal" data-type="apt sea">
-        <div class="prop__img"><img src="assets/p-longbeach.webp" alt="آپارتمان یک خوابه در لانگ‌بیچ" loading="lazy" decoding="async"><div class="prop__badges"><span class="badge">آماده تحویل</span></div><button class="fav" aria-label="افزودن به علاقه‌مندی"><svg><use href="#i-heart"/></svg></button><span class="prop__loc"><svg><use href="#i-pin"/></svg>لانگ‌بیچ، ایسکله</span></div>
-        <div class="prop__body"><h3>آپارتمان ۱ خواب در لانگ‌بیچ</h3><div class="specs"><span><svg><use href="#i-area"/></svg>آپارتمان</span><span><svg><use href="#i-bed"/></svg>۱ خواب</span><span><svg><use href="#i-wave"/></svg>نزدیک ساحل</span></div>
-        <div class="prop__foot"><div><small>قیمت</small><b>استعلام قیمت روز</b></div><a href="#tour" class="go" aria-label="جزئیات"><svg><use href="#i-arrow"/></svg></a></div></div>
+        <div class="prop__img"><img src="assets/p-longbeach.webp" alt="One-bedroom apartment in Long Beach" data-fa-alt="آپارتمان یک خوابه در لانگ‌بیچ" loading="lazy" decoding="async"><div class="prop__badges"><span class="badge" data-fa="آماده تحویل">Move-in ready</span></div><button class="fav" aria-label="Add to favorites" data-fa-aria-label="افزودن به علاقه‌مندی"><svg><use href="#i-heart"/></svg></button><span class="prop__loc"><svg><use href="#i-pin"/></svg><tr-text data-fa="لانگ‌بیچ، ایسکله">Long Beach, Iskele</tr-text></span></div>
+        <div class="prop__body"><h3 data-fa="آپارتمان ۱ خواب در لانگ‌بیچ">One-bedroom apartment in Long Beach</h3><div class="specs"><span><svg><use href="#i-area"/></svg><tr-text data-fa="آپارتمان">Apartment</tr-text></span><span><svg><use href="#i-bed"/></svg><tr-text data-fa="۱ خواب">1 bedroom</tr-text></span><span><svg><use href="#i-wave"/></svg><tr-text data-fa="نزدیک ساحل">Near the beach</tr-text></span></div>
+        <div class="prop__foot"><div><small data-fa="قیمت">Price</small><b data-fa="استعلام قیمت روز">Price on request</b></div><a href="#tour" class="go" aria-label="Details" data-fa-aria-label="جزئیات"><svg><use href="#i-arrow"/></svg></a></div></div>
       </article>
       <article class="prop reveal" data-type="apt">
-        <div class="prop__img"><img src="assets/p-girne.webp" alt="آپارتمان دو خوابه در گیرنه" loading="lazy" decoding="async"><div class="prop__badges"><span class="badge">آماده تحویل</span></div><button class="fav" aria-label="افزودن به علاقه‌مندی"><svg><use href="#i-heart"/></svg></button><span class="prop__loc"><svg><use href="#i-pin"/></svg>گیرنه (کیرنیا)</span></div>
-        <div class="prop__body"><h3>آپارتمان ۸۵ متری ۲ خوابه در گیرنه</h3><div class="specs"><span><svg><use href="#i-area"/></svg>۸۵ متر</span><span><svg><use href="#i-bed"/></svg>۲ خواب</span><span><svg><use href="#i-pin"/></svg>مرکز شهر</span></div>
-        <div class="prop__foot"><div><small>قیمت</small><b>استعلام قیمت روز</b></div><a href="#tour" class="go" aria-label="جزئیات"><svg><use href="#i-arrow"/></svg></a></div></div>
+        <div class="prop__img"><img src="assets/p-girne.webp" alt="Two-bedroom apartment in Kyrenia" data-fa-alt="آپارتمان دو خوابه در گیرنه" loading="lazy" decoding="async"><div class="prop__badges"><span class="badge" data-fa="آماده تحویل">Move-in ready</span></div><button class="fav" aria-label="Add to favorites" data-fa-aria-label="افزودن به علاقه‌مندی"><svg><use href="#i-heart"/></svg></button><span class="prop__loc"><svg><use href="#i-pin"/></svg><tr-text data-fa="گیرنه (کیرنیا)">Kyrenia (Girne)</tr-text></span></div>
+        <div class="prop__body"><h3 data-fa="آپارتمان ۸۵ متری ۲ خوابه در گیرنه">85 m² two-bedroom apartment in Kyrenia</h3><div class="specs"><span><svg><use href="#i-area"/></svg><tr-text data-fa="۸۵ متر">85 m²</tr-text></span><span><svg><use href="#i-bed"/></svg><tr-text data-fa="۲ خواب">2 bedrooms</tr-text></span><span><svg><use href="#i-pin"/></svg><tr-text data-fa="مرکز شهر">City center</tr-text></span></div>
+        <div class="prop__foot"><div><small data-fa="قیمت">Price</small><b data-fa="استعلام قیمت روز">Price on request</b></div><a href="#tour" class="go" aria-label="Details" data-fa-aria-label="جزئیات"><svg><use href="#i-arrow"/></svg></a></div></div>
       </article>
       <article class="prop reveal" data-type="apt sea">
-        <div class="prop__img"><img src="assets/p-beach.webp" alt="آپارتمان ۷۵ متری نزدیک ساحل" loading="lazy" decoding="async"><div class="prop__badges"><span class="badge badge--gold">پیشنهاد سرمایه‌گذاری</span></div><button class="fav" aria-label="افزودن به علاقه‌مندی"><svg><use href="#i-heart"/></svg></button><span class="prop__loc"><svg><use href="#i-pin"/></svg>ایسکله</span></div>
-        <div class="prop__body"><h3>۷۵ متری خوش‌نقشه، نزدیک ساحل</h3><div class="specs"><span><svg><use href="#i-area"/></svg>۷۵ متر</span><span><svg><use href="#i-bed"/></svg>۱ خواب</span><span><svg><use href="#i-wave"/></svg>دید دریا</span></div>
-        <div class="prop__foot"><div><small>قیمت</small><b>استعلام قیمت روز</b></div><a href="#tour" class="go" aria-label="جزئیات"><svg><use href="#i-arrow"/></svg></a></div></div>
+        <div class="prop__img"><img src="assets/p-beach.webp" alt="75 m² apartment near the beach" data-fa-alt="آپارتمان ۷۵ متری نزدیک ساحل" loading="lazy" decoding="async"><div class="prop__badges"><span class="badge badge--gold" data-fa="پیشنهاد سرمایه‌گذاری">Investment pick</span></div><button class="fav" aria-label="Add to favorites" data-fa-aria-label="افزودن به علاقه‌مندی"><svg><use href="#i-heart"/></svg></button><span class="prop__loc"><svg><use href="#i-pin"/></svg><tr-text data-fa="ایسکله">Iskele</tr-text></span></div>
+        <div class="prop__body"><h3 data-fa="۷۵ متری خوش‌نقشه، نزدیک ساحل">Well-planned 75 m² apartment near the beach</h3><div class="specs"><span><svg><use href="#i-area"/></svg><tr-text data-fa="۷۵ متر">75 m²</tr-text></span><span><svg><use href="#i-bed"/></svg><tr-text data-fa="۱ خواب">1 bedroom</tr-text></span><span><svg><use href="#i-wave"/></svg><tr-text data-fa="دید دریا">Sea view</tr-text></span></div>
+        <div class="prop__foot"><div><small data-fa="قیمت">Price</small><b data-fa="استعلام قیمت روز">Price on request</b></div><a href="#tour" class="go" aria-label="Details" data-fa-aria-label="جزئیات"><svg><use href="#i-arrow"/></svg></a></div></div>
       </article>
       <article class="prop reveal" data-type="apt">
-        <div class="prop__img"><img src="assets/p-design.webp" alt="آپارتمان دو خوابه با طراحی کامل" loading="lazy" decoding="async"><div class="prop__badges"><span class="badge">فول دیزاین</span></div><button class="fav" aria-label="افزودن به علاقه‌مندی"><svg><use href="#i-heart"/></svg></button><span class="prop__loc"><svg><use href="#i-pin"/></svg>فاماگوستا</span></div>
-        <div class="prop__body"><h3>آپارتمان دو خوابه، فول دیزاین و مبله</h3><div class="specs"><span><svg><use href="#i-area"/></svg>آپارتمان</span><span><svg><use href="#i-bed"/></svg>۲ خواب</span><span><svg><use href="#i-key"/></svg>مبله</span></div>
-        <div class="prop__foot"><div><small>قیمت</small><b>استعلام قیمت روز</b></div><a href="#tour" class="go" aria-label="جزئیات"><svg><use href="#i-arrow"/></svg></a></div></div>
+        <div class="prop__img"><img src="assets/p-design.webp" alt="Two-bedroom, designer-finished apartment" data-fa-alt="آپارتمان دو خوابه با طراحی کامل" loading="lazy" decoding="async"><div class="prop__badges"><span class="badge" data-fa="فول دیزاین">Designer finish</span></div><button class="fav" aria-label="Add to favorites" data-fa-aria-label="افزودن به علاقه‌مندی"><svg><use href="#i-heart"/></svg></button><span class="prop__loc"><svg><use href="#i-pin"/></svg><tr-text data-fa="فاماگوستا">Famagusta</tr-text></span></div>
+        <div class="prop__body"><h3 data-fa="آپارتمان دو خوابه، فول دیزاین و مبله">Furnished two-bedroom apartment with a designer finish</h3><div class="specs"><span><svg><use href="#i-area"/></svg><tr-text data-fa="آپارتمان">Apartment</tr-text></span><span><svg><use href="#i-bed"/></svg><tr-text data-fa="۲ خواب">2 bedrooms</tr-text></span><span><svg><use href="#i-key"/></svg><tr-text data-fa="مبله">Furnished</tr-text></span></div>
+        <div class="prop__foot"><div><small data-fa="قیمت">Price</small><b data-fa="استعلام قیمت روز">Price on request</b></div><a href="#tour" class="go" aria-label="Details" data-fa-aria-label="جزئیات"><svg><use href="#i-arrow"/></svg></a></div></div>
       </article>
     </div>
-    <p class="demo-small reveal">برند، آمار، املاک و مشخصات در این طرح فرضی و فقط برای نمایش هستند.</p>
-    <div class="props-more reveal"><a class="btn btn--line" href="#tour">مشاهده همه املاک <svg><use href="#i-arrow"/></svg></a></div>
+    <p class="demo-small reveal" data-fa="برند، آمار، املاک و مشخصات در این طرح فرضی و فقط برای نمایش هستند.">The brand, figures, homes, and details in this concept are fictional and for demonstration only.</p>
+    <div class="props-more reveal"><a class="btn btn--line" href="#tour"><tr-text data-fa="مشاهده همه املاک">View all homes</tr-text> <svg><use href="#i-arrow"/></svg></a></div>
   </div>
 </section>
 
@@ -263,14 +278,14 @@
 <section class="sec regions" id="regions">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="kicker reveal">نقشه تعاملی <span class="en" style="color:var(--gold-2)">Explore the island</span></div>
-      <h2 class="h2 reveal">قبرس شمالی را <em>منطقه به منطقه</em> بشناسید</h2></div>
-      <p class="reveal">روی هر نقطه از نقشه بزنید تا با حال‌وهوای آن منطقه و نوع املاکش آشنا شوید.</p>
+      <div><div class="kicker reveal"><tr-text data-fa="نقشه تعاملی">Interactive map</tr-text> <span class="en" style="color:var(--gold-2)">Explore the island</span></div>
+      <h2 class="h2 reveal"><tr-text data-fa="قبرس شمالی را">Discover North Cyprus,</tr-text> <em data-fa="منطقه به منطقه">region by region</em> <tr-text data-fa="بشناسید"></tr-text></h2></div>
+      <p class="reveal" data-fa="روی هر نقطه از نقشه بزنید تا با حال‌وهوای آن منطقه و نوع املاکش آشنا شوید.">Select any point on the map to see what the area is like and what kinds of homes you’ll find there.</p>
     </div>
     <div class="regions__grid">
       <div class="map3d reveal" id="map3d">
         <div class="map3d__stage" id="mapStage">
-          <svg id="mapSvg" viewBox="0 0 1000 619" aria-label="نقشه قبرس">
+          <svg id="mapSvg" viewBox="0 0 1000 619" aria-label="Map of Cyprus" data-fa-aria-label="نقشه قبرس">
             <defs>
               <linearGradient id="gNorth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4C98F"/><stop offset=".55" stop-color="#C6A15B"/><stop offset="1" stop-color="#8C6B2F"/></linearGradient>
             </defs>
@@ -280,7 +295,7 @@
             <g id="mapPins"></g>
           </svg>
         </div>
-        <div class="map-legend"><span><i></i>قبرس شمالی</span><span><i class="s"></i>قبرس جنوبی</span></div>
+        <div class="map-legend"><span><i></i><tr-text data-fa="قبرس شمالی">North Cyprus</tr-text></span><span><i class="s"></i><tr-text data-fa="قبرس جنوبی">South Cyprus</tr-text></span></div>
       </div>
       <div class="reveal">
         <div class="rtabs" id="rtabs"></div>
@@ -300,15 +315,15 @@
 <!-- GLOBE -->
 <section class="sec globe-sec" id="globe">
   <div class="wrap globe__grid">
-    <div class="globe reveal" id="globeBox"><canvas id="globeCanvas"></canvas><div class="globe__hint">برای چرخاندن کره بکشید</div></div>
+    <div class="globe reveal" id="globeBox"><canvas id="globeCanvas"></canvas><div class="globe__hint" data-fa="برای چرخاندن کره بکشید">Drag to rotate the globe</div></div>
     <div>
-      <div class="kicker reveal">از تهران تا مدیترانه <span class="en" style="color:var(--gold-2)">Closer than you think</span></div>
-      <h2 class="h2 reveal">نزدیک‌تر از آنچه <em>فکر می‌کنید</em></h2>
-      <p class="lead reveal">در دفتر تهران مشاوره بگیرید و در قبرس کلید خانه‌تان را تحویل بگیرید. تیم ما در هر دو سوی مسیر کنار شماست.</p>
-      <div class="dist reveal"><b data-count="1630">۰</b><span>کیلومتر فاصله هوایی<br>تهران تا قبرس</span></div>
+      <div class="kicker reveal"><tr-text data-fa="از تهران تا مدیترانه">From Tehran to the Mediterranean</tr-text> <span class="en" style="color:var(--gold-2)">Closer than you think</span></div>
+      <h2 class="h2 reveal"><tr-text data-fa="نزدیک‌تر از آنچه">Closer than</tr-text> <em data-fa="فکر می‌کنید">you think</em></h2>
+      <p class="lead reveal" data-fa="در دفتر تهران مشاوره بگیرید و در قبرس کلید خانه‌تان را تحویل بگیرید. تیم ما در هر دو سوی مسیر کنار شماست.">Get advice at our Tehran office and collect your keys in Cyprus. Our team is there for you at both ends of the journey.</p>
+      <div class="dist reveal"><b data-count="1630" data-fa="۰">1630</b><span><tr-text data-fa="کیلومتر فاصله هوایی">kilometers by air</tr-text><br><tr-text data-fa="تهران تا قبرس">from Tehran to Cyprus</tr-text></span></div>
       <div class="offices reveal">
-        <div class="office"><small>دفتر ایران</small><b>تهران</b><span>مشاوره حضوری و تلفنی</span><span>برنامه‌ریزی تور بازدید</span></div>
-        <div class="office"><small>دفتر قبرس</small><b>ایسکله، قبرس شمالی</b><span>بازدید حضوری و تحویل ملک</span><span>پشتیبانی پس از خرید</span></div>
+        <div class="office"><small data-fa="دفتر ایران">Iran office</small><b data-fa="تهران">Tehran</b><span data-fa="مشاوره حضوری و تلفنی">Consultations in person and by phone</span><span data-fa="برنامه‌ریزی تور بازدید">Viewing tour planning</span></div>
+        <div class="office"><small data-fa="دفتر قبرس">Cyprus office</small><b data-fa="ایسکله، قبرس شمالی">Iskele, North Cyprus</b><span data-fa="بازدید حضوری و تحویل ملک">Viewings and property handover</span><span data-fa="پشتیبانی پس از خرید">Support after you buy</span></div>
       </div>
     </div>
   </div>
@@ -318,17 +333,17 @@
 <section class="sec journey" id="journey">
   <div class="wrap">
     <div class="sec-head" style="justify-content:center;text-align:center">
-      <div><div class="kicker reveal">مسیر همکاری <span class="en">Your journey</span></div>
-      <h2 class="h2 reveal">از اولین تماس <em>تا دریافت اقامت</em></h2></div>
+      <div><div class="kicker reveal"><tr-text data-fa="مسیر همکاری">Your journey</tr-text> <span class="en">Your journey</span></div>
+      <h2 class="h2 reveal"><tr-text data-fa="از اولین تماس">From the first call</tr-text> <em data-fa="تا دریافت اقامت">to residency</em></h2></div>
     </div>
     <div class="steps" id="steps">
       <div class="steps__line"><i id="stepsFill"></i></div>
-      <div class="step"><div class="step__dot">۱</div><div class="step__card reveal"><small>قدم اول</small><h3>مشاوره رایگان</h3><p>در دفتر تهران یا تلفنی، هدف، بودجه و شرایط خانواده شما را دقیق بررسی می‌کنیم.</p></div><div class="step__ico"><span>01</span></div></div>
-      <div class="step"><div class="step__dot">۲</div><div class="step__card reveal"><small>قدم دوم</small><h3>تور ۴ روزه بازدید</h3><p>سفر به قبرس شمالی و بازدید حضوری از مناطق و پروژه‌های منتخب، همراه با مشاور.</p></div><div class="step__ico"><span>02</span></div></div>
-      <div class="step"><div class="step__dot">۳</div><div class="step__card reveal"><small>قدم سوم</small><h3>انتخاب ملک و بررسی حقوقی</h3><p>بررسی سند، مجوز سازنده و قرارداد توسط وکیل؛ تا با خیال راحت تصمیم بگیرید.</p></div><div class="step__ico"><span>03</span></div></div>
-      <div class="step"><div class="step__dot">۴</div><div class="step__card reveal"><small>قدم چهارم</small><h3>قرارداد و پرداخت امن</h3><p>امضای قرارداد رسمی و برنامه پرداخت شفاف، متناسب با شرایط شما.</p></div><div class="step__ico"><span>04</span></div></div>
-      <div class="step"><div class="step__dot">۵</div><div class="step__card reveal"><small>قدم پنجم</small><h3>تحویل کلید</h3><p>تحویل ملک، تجهیز و چیدمان در صورت نیاز، و آماده‌سازی برای سکونت یا اجاره.</p></div><div class="step__ico"><span>05</span></div></div>
-      <div class="step"><div class="step__dot">۶</div><div class="step__card reveal"><small>قدم ششم</small><h3>اقامت و پشتیبانی همیشگی</h3><p>پیگیری اقامت شما و خانواده، و مدیریت اجاره ملک؛ همراهی ما ادامه دارد.</p></div><div class="step__ico"><span>06</span></div></div>
+      <div class="step"><div class="step__dot" data-fa="۱">1</div><div class="step__card reveal"><small data-fa="قدم اول">Step one</small><h3 data-fa="مشاوره رایگان">Free consultation</h3><p data-fa="در دفتر تهران یا تلفنی، هدف، بودجه و شرایط خانواده شما را دقیق بررسی می‌کنیم.">At our Tehran office or by phone, we take a careful look at your goals, budget, and family situation.</p></div><div class="step__ico"><span>01</span></div></div>
+      <div class="step"><div class="step__dot" data-fa="۲">2</div><div class="step__card reveal"><small data-fa="قدم دوم">Step two</small><h3 data-fa="تور ۴ روزه بازدید">Four-day viewing tour</h3><p data-fa="سفر به قبرس شمالی و بازدید حضوری از مناطق و پروژه‌های منتخب، همراه با مشاور.">Travel to North Cyprus and visit selected areas and projects in person with your consultant.</p></div><div class="step__ico"><span>02</span></div></div>
+      <div class="step"><div class="step__dot" data-fa="۳">3</div><div class="step__card reveal"><small data-fa="قدم سوم">Step three</small><h3 data-fa="انتخاب ملک و بررسی حقوقی">Choosing a home and legal review</h3><p data-fa="بررسی سند، مجوز سازنده و قرارداد توسط وکیل؛ تا با خیال راحت تصمیم بگیرید.">A lawyer reviews the title deed, the developer’s license, and the contract, so you can decide with confidence.</p></div><div class="step__ico"><span>03</span></div></div>
+      <div class="step"><div class="step__dot" data-fa="۴">4</div><div class="step__card reveal"><small data-fa="قدم چهارم">Step four</small><h3 data-fa="قرارداد و پرداخت امن">Contract and secure payment</h3><p data-fa="امضای قرارداد رسمی و برنامه پرداخت شفاف، متناسب با شرایط شما.">You sign a formal contract with a transparent payment plan that suits your circumstances.</p></div><div class="step__ico"><span>04</span></div></div>
+      <div class="step"><div class="step__dot" data-fa="۵">5</div><div class="step__card reveal"><small data-fa="قدم پنجم">Step five</small><h3 data-fa="تحویل کلید">Handing over the keys</h3><p data-fa="تحویل ملک، تجهیز و چیدمان در صورت نیاز، و آماده‌سازی برای سکونت یا اجاره.">We hand over the property, furnish it if you wish, and get it ready to live in or rent out.</p></div><div class="step__ico"><span>05</span></div></div>
+      <div class="step"><div class="step__dot" data-fa="۶">6</div><div class="step__card reveal"><small data-fa="قدم ششم">Step six</small><h3 data-fa="اقامت و پشتیبانی همیشگی">Residency and ongoing support</h3><p data-fa="پیگیری اقامت شما و خانواده، و مدیریت اجاره ملک؛ همراهی ما ادامه دارد.">We follow up on residency for you and your family and manage your rental. Our support continues.</p></div><div class="step__ico"><span>06</span></div></div>
     </div>
   </div>
 </section>
@@ -337,27 +352,27 @@
 <section class="sec calc" id="calc">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="kicker reveal">ابزار هوشمند <span class="en">Investment calculator</span></div>
-      <h2 class="h2 reveal">سود سرمایه‌گذاری‌تان را <em>همین حالا</em> ببینید</h2></div>
-      <p class="reveal">با تغییر عددها، درآمد اجاره و رشد ارزش ملک را در سال‌های آینده تخمین بزنید.</p>
+      <div><div class="kicker reveal"><tr-text data-fa="ابزار هوشمند">Investment calculator</tr-text> <span class="en">Investment calculator</span></div>
+      <h2 class="h2 reveal"><tr-text data-fa="سود سرمایه‌گذاری‌تان را">See your potential return</tr-text> <em data-fa="همین حالا">right now</em> <tr-text data-fa="ببینید"></tr-text></h2></div>
+      <p class="reveal" data-fa="با تغییر عددها، درآمد اجاره و رشد ارزش ملک را در سال‌های آینده تخمین بزنید.">Adjust the figures to estimate rental income and growth in value over the coming years.</p>
     </div>
     <div class="calc__box reveal">
       <div class="calc__in">
-        <div class="field"><div class="field__top"><label for="cPrice">قیمت ملک</label><output id="oPrice"></output></div><input type="range" id="cPrice" min="50000" max="500000" step="5000" value="150000"></div>
-        <div class="field"><div class="field__top"><label for="cRent">بازده اجاره سالانه</label><output id="oRent"></output></div><input type="range" id="cRent" min="3" max="10" step="0.5" value="7"></div>
-        <div class="field"><div class="field__top"><label for="cGrowth">رشد سالانه ارزش ملک</label><output id="oGrowth"></output></div><input type="range" id="cGrowth" min="0" max="12" step="0.5" value="6"></div>
-        <div class="field"><div class="field__top"><label for="cYears">مدت سرمایه‌گذاری</label><output id="oYears"></output></div><input type="range" id="cYears" min="1" max="10" step="1" value="5"></div>
-        <p class="calc__note">* اعداد این ابزار تخمینی و صرفاً برای مقایسه است. برای برآورد دقیق هر ملک، با مشاوران ما صحبت کنید.</p>
+        <div class="field"><div class="field__top"><label for="cPrice" data-fa="قیمت ملک">Property price</label><output id="oPrice"></output></div><input type="range" id="cPrice" min="50000" max="500000" step="5000" value="150000"></div>
+        <div class="field"><div class="field__top"><label for="cRent" data-fa="بازده اجاره سالانه">Annual rental yield</label><output id="oRent"></output></div><input type="range" id="cRent" min="3" max="10" step="0.5" value="7"></div>
+        <div class="field"><div class="field__top"><label for="cGrowth" data-fa="رشد سالانه ارزش ملک">Annual growth in value</label><output id="oGrowth"></output></div><input type="range" id="cGrowth" min="0" max="12" step="0.5" value="6"></div>
+        <div class="field"><div class="field__top"><label for="cYears" data-fa="مدت سرمایه‌گذاری">Investment period</label><output id="oYears"></output></div><input type="range" id="cYears" min="1" max="10" step="1" value="5"></div>
+        <p class="calc__note" data-fa="* اعداد این ابزار تخمینی و صرفاً برای مقایسه است. برای برآورد دقیق هر ملک، با مشاوران ما صحبت کنید.">* These figures are estimates for comparison only. For an accurate estimate for a specific property, talk to our consultants.</p>
       </div>
       <div class="calc__out">
-        <h3>پیش‌بینی سرمایه شما</h3>
+        <h3 data-fa="پیش‌بینی سرمایه شما">Your investment forecast</h3>
         <div class="kpis">
-          <div class="kpi kpi--big"><small>سود کل (اجاره + رشد ارزش)</small><b id="kTotal">—</b></div>
-          <div class="kpi"><small>درآمد اجاره سالانه</small><b id="kRent">—</b></div>
-          <div class="kpi"><small>ارزش ملک در پایان دوره</small><b id="kValue">—</b></div>
+          <div class="kpi kpi--big"><small data-fa="سود کل (اجاره + رشد ارزش)">Total return (rent + growth in value)</small><b id="kTotal">—</b></div>
+          <div class="kpi"><small data-fa="درآمد اجاره سالانه">First-year rental income</small><b id="kRent">—</b></div>
+          <div class="kpi"><small data-fa="ارزش ملک در پایان دوره">Property value at end of period</small><b id="kValue">—</b></div>
         </div>
         <div class="chart" id="chart"></div>
-        <div class="chart-legend"><span><i style="background:rgba(255,255,255,.22)"></i>سرمایه اولیه</span><span><i style="background:var(--sea-2)"></i>رشد ارزش ملک</span><span><i style="background:var(--gold)"></i>درآمد اجاره تجمعی</span></div>
+        <div class="chart-legend"><span><i style="background:rgba(255,255,255,.22)"></i><tr-text data-fa="سرمایه اولیه">Initial investment</tr-text></span><span><i style="background:var(--sea-2)"></i><tr-text data-fa="رشد ارزش ملک">Growth in value</tr-text></span><span><i style="background:var(--gold)"></i><tr-text data-fa="درآمد اجاره تجمعی">Cumulative rental income</tr-text></span></div>
       </div>
     </div>
   </div>
@@ -367,16 +382,16 @@
 <section class="sec" id="stories">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="kicker reveal">تجربه مشتریان <span class="en">Stories</span></div>
-      <h2 class="h2 reveal">جایگاه <em>ویدیوی تجربه مشتریان</em></h2></div>
-      <a class="btn btn--line reveal" href="#tour">رزرو مشاوره <svg><use href="#i-arrow"/></svg></a>
+      <div><div class="kicker reveal"><tr-text data-fa="تجربه مشتریان">Client stories</tr-text> <span class="en">Stories</span></div>
+      <h2 class="h2 reveal"><tr-text data-fa="جایگاه">Space for</tr-text> <em data-fa="ویدیوی تجربه مشتریان">client video stories</em></h2></div>
+      <a class="btn btn--line reveal" href="#tour"><tr-text data-fa="رزرو مشاوره">Book a consultation</tr-text> <svg><use href="#i-arrow"/></svg></a>
     </div>
     <div class="stories__grid">
-      <a class="story reveal" href="#tour"><img src="assets/family.webp" alt="" loading="lazy" decoding="async"><span class="play"><svg><use href="#i-play"/></svg></span><div><small>03:20</small><h3>نمونه: از خرید تا اقامت</h3></div></a>
-      <a class="story reveal" href="#tour"><img src="assets/boat.webp" alt="" loading="lazy" decoding="async"><span class="play"><svg><use href="#i-play"/></svg></span><div><small>04:05</small><h3>نمونه: اولین خانه کنار دریا</h3></div></a>
-      <a class="story reveal" href="#tour"><img src="assets/hilarion.webp" alt="" loading="lazy" decoding="async"><span class="play"><svg><use href="#i-play"/></svg></span><div><small>06:40</small><h3>نمونه: پرسش و پاسخ مهاجرت</h3></div></a>
+      <a class="story reveal" href="#tour"><img src="assets/family.webp" alt="" loading="lazy" decoding="async"><span class="play"><svg><use href="#i-play"/></svg></span><div><small>03:20</small><h3 data-fa="نمونه: از خرید تا اقامت">Sample: From purchase to residency</h3></div></a>
+      <a class="story reveal" href="#tour"><img src="assets/boat.webp" alt="" loading="lazy" decoding="async"><span class="play"><svg><use href="#i-play"/></svg></span><div><small>04:05</small><h3 data-fa="نمونه: اولین خانه کنار دریا">Sample: A first home by the sea</h3></div></a>
+      <a class="story reveal" href="#tour"><img src="assets/hilarion.webp" alt="" loading="lazy" decoding="async"><span class="play"><svg><use href="#i-play"/></svg></span><div><small>06:40</small><h3 data-fa="نمونه: پرسش و پاسخ مهاجرت">Sample: Immigration Q&amp;A</h3></div></a>
     </div>
-    <div class="quote reveal"><svg><use href="#i-quote"/></svg><div><p>«خانه خوب با سؤال‌های درست شروع می‌شود؛ ما اول گوش می‌دهیم، بعد خانه نشان می‌دهیم.»</p><cite>— تیم نیل‌ساحل</cite></div></div>
+    <div class="quote reveal"><svg><use href="#i-quote"/></svg><div><p data-fa="«خانه خوب با سؤال‌های درست شروع می‌شود؛ ما اول گوش می‌دهیم، بعد خانه نشان می‌دهیم.»">“The right home starts with the right questions. We listen first, and then we show you homes.”</p><cite data-fa="— تیم نیل‌ساحل">— The Nilsahel team</cite></div></div>
   </div>
 </section>
 
@@ -385,51 +400,51 @@
   <div class="tour__bg"><img data-parallax src="assets/sunset.webp" alt="" loading="lazy" decoding="async"></div>
   <div class="wrap">
     <div>
-      <div class="kicker reveal" style="color:var(--gold-2)">پیشنهاد ویژه <span class="en" style="color:#fff">Free discovery tour</span></div>
-      <h2 class="h2 reveal">تور <em>۴ روزه رایگان</em> قبرس شمالی + مشاوره رایگان</h2>
-      <p class="tour__lead reveal">قبل از هر تصمیمی، با چشم خودتان ببینید. فرم را پر کنید تا مشاوران ما برای برنامه‌ریزی سفر با شما تماس بگیرند.</p>
+      <div class="kicker reveal" style="color:var(--gold-2)"><tr-text data-fa="پیشنهاد ویژه">Special offer</tr-text> <span class="en" style="color:#fff">Free discovery tour</span></div>
+      <h2 class="h2 reveal"><tr-text data-fa="تور">A free</tr-text> <em data-fa="۴ روزه رایگان">four-day tour</em> <tr-text data-fa="قبرس شمالی + مشاوره رایگان">of North Cyprus, plus a free consultation</tr-text></h2>
+      <p class="tour__lead reveal" data-fa="قبل از هر تصمیمی، با چشم خودتان ببینید. فرم را پر کنید تا مشاوران ما برای برنامه‌ریزی سفر با شما تماس بگیرند.">See it for yourself before you decide. Fill in the form, and our consultants will contact you to plan your trip.</p>
       <ul class="tour__list">
-        <li class="reveal"><i><svg><use href="#i-check"/></svg></i>بازدید حضوری از مناطق و پروژه‌های منتخب</li>
-        <li class="reveal"><i><svg><use href="#i-check"/></svg></i>همراهی مشاور فارسی‌زبان در تمام مدت سفر</li>
-        <li class="reveal"><i><svg><use href="#i-check"/></svg></i>جلسه حقوقی درباره خرید و اقامت</li>
-        <li class="reveal"><i><svg><use href="#i-check"/></svg></i>بدون هیچ تعهدی برای خرید</li>
+        <li class="reveal"><i><svg><use href="#i-check"/></svg></i><tr-text data-fa="بازدید حضوری از مناطق و پروژه‌های منتخب">In-person visits to selected areas and projects</tr-text></li>
+        <li class="reveal"><i><svg><use href="#i-check"/></svg></i><tr-text data-fa="همراهی مشاور فارسی‌زبان در تمام مدت سفر">A consultant who speaks your language with you throughout the trip</tr-text></li>
+        <li class="reveal"><i><svg><use href="#i-check"/></svg></i><tr-text data-fa="جلسه حقوقی درباره خرید و اقامت">A legal session on buying and residency</tr-text></li>
+        <li class="reveal"><i><svg><use href="#i-check"/></svg></i><tr-text data-fa="بدون هیچ تعهدی برای خرید">No obligation to buy</tr-text></li>
       </ul>
     </div>
     <form class="form reveal" id="tourForm" novalidate>
       <div class="form__steps"><i class="is-on"></i><i></i><i></i></div>
       <div class="fstep is-active" data-step="1">
-        <h3>هدف شما چیست؟</h3><p>یک گزینه را انتخاب کنید.</p>
+        <h3 data-fa="هدف شما چیست؟">What is your goal?</h3><p data-fa="یک گزینه را انتخاب کنید.">Choose one option.</p>
         <div class="opts">
-          <label class="opt"><input type="radio" name="goal" value="buy" checked><span><em><svg><use href="#i-key"/></svg></em>خرید ملک</span></label>
-          <label class="opt"><input type="radio" name="goal" value="res"><span><em><svg><use href="#i-shield"/></svg></em>اخذ اقامت</span></label>
-          <label class="opt"><input type="radio" name="goal" value="edu"><span><em><svg><use href="#i-cap"/></svg></em>تحصیل</span></label>
-          <label class="opt"><input type="radio" name="goal" value="inv"><span><em><svg><use href="#i-chart"/></svg></em>سرمایه‌گذاری</span></label>
+          <label class="opt"><input type="radio" name="goal" value="buy" checked><span><em><svg><use href="#i-key"/></svg></em><tr-text data-fa="خرید ملک">Buying a home</tr-text></span></label>
+          <label class="opt"><input type="radio" name="goal" value="res"><span><em><svg><use href="#i-shield"/></svg></em><tr-text data-fa="اخذ اقامت">Residency</tr-text></span></label>
+          <label class="opt"><input type="radio" name="goal" value="edu"><span><em><svg><use href="#i-cap"/></svg></em><tr-text data-fa="تحصیل">Education</tr-text></span></label>
+          <label class="opt"><input type="radio" name="goal" value="inv"><span><em><svg><use href="#i-chart"/></svg></em><tr-text data-fa="سرمایه‌گذاری">Investment</tr-text></span></label>
         </div>
       </div>
       <div class="fstep" data-step="2">
-        <h3>بودجه تقریبی شما</h3><p>به ما کمک می‌کند بهترین گزینه‌ها را آماده کنیم.</p>
+        <h3 data-fa="بودجه تقریبی شما">Your approximate budget</h3><p data-fa="به ما کمک می‌کند بهترین گزینه‌ها را آماده کنیم.">This helps us prepare the best options for you.</p>
         <div class="opts">
-          <label class="opt"><input type="radio" name="budget" value="1" checked><span>تا ۱۰۰ هزار پوند</span></label>
-          <label class="opt"><input type="radio" name="budget" value="2"><span>۱۰۰ تا ۲۰۰ هزار</span></label>
-          <label class="opt"><input type="radio" name="budget" value="3"><span>۲۰۰ تا ۳۵۰ هزار</span></label>
-          <label class="opt"><input type="radio" name="budget" value="4"><span>بیش از ۳۵۰ هزار</span></label>
+          <label class="opt"><input type="radio" name="budget" value="1" checked><span data-fa="تا ۱۰۰ هزار پوند">Up to £100,000</span></label>
+          <label class="opt"><input type="radio" name="budget" value="2"><span data-fa="۱۰۰ تا ۲۰۰ هزار">£100,000–£200,000</span></label>
+          <label class="opt"><input type="radio" name="budget" value="3"><span data-fa="۲۰۰ تا ۳۵۰ هزار">£200,000–£350,000</span></label>
+          <label class="opt"><input type="radio" name="budget" value="4"><span data-fa="بیش از ۳۵۰ هزار">Over £350,000</span></label>
         </div>
       </div>
       <div class="fstep" data-step="3">
-        <h3>اطلاعات تماس</h3><p>مشاوران ما در کمتر از ۲۴ ساعت با شما تماس می‌گیرند.</p>
-        <label class="inp"><span>نام و نام خانوادگی</span><input type="text" id="fName" autocomplete="name" placeholder="مثلاً: سارا محمدی"></label>
-        <label class="inp"><span>شماره موبایل</span><input type="tel" id="fPhone" autocomplete="tel" inputmode="tel" placeholder="۰۹۱۲ ۰۰۰ ۰۰۰۰" style="direction:ltr;text-align:right"></label>
+        <h3 data-fa="اطلاعات تماس">Contact details</h3><p data-fa="مشاوران ما در کمتر از ۲۴ ساعت با شما تماس می‌گیرند.">Our consultants will contact you within 24 hours.</p>
+        <label class="inp"><span data-fa="نام و نام خانوادگی">Full name</span><input type="text" id="fName" autocomplete="name" placeholder="e.g., Sarah Miller" data-fa-placeholder="مثلاً: سارا محمدی"></label>
+        <label class="inp"><span data-fa="شماره موبایل">Mobile number</span><input type="tel" id="fPhone" autocomplete="tel" inputmode="tel" placeholder="+44 7700 900123" data-fa-placeholder="۰۹۱۲ ۰۰۰ ۰۰۰۰"></label>
         <div class="form__err" id="fErr"></div>
       </div>
       <div class="fstep done" data-step="4">
         <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><path d="M30 52l13 13 27-29"/></svg>
-        <h3>این مرحله آخر فرم است</h3><p>در نسخه نهایی سایت، درخواست شما ثبت می‌شود و مشاوران تماس می‌گیرند. در این نسخه نمایشی هیچ اطلاعاتی ارسال یا ذخیره نشد.</p>
+        <h3 data-fa="این مرحله آخر فرم است">This is the last step of the form</h3><p data-fa="در نسخه نهایی سایت، درخواست شما ثبت می‌شود و مشاوران تماس می‌گیرند. در این نسخه نمایشی هیچ اطلاعاتی ارسال یا ذخیره نشد.">On the finished site, your request would be submitted and a consultant would contact you. In this demo, nothing was sent or saved.</p>
       </div>
       <div class="form__nav" id="fNav">
-        <button type="button" class="back" id="fBack">بازگشت</button>
-        <button type="button" class="btn btn--dark" id="fNext">مرحله بعد <svg><use href="#i-arrow"/></svg></button>
+        <button type="button" class="back" id="fBack" data-fa="بازگشت">Back</button>
+        <button type="button" class="btn btn--dark" id="fNext"><tr-text data-fa="مرحله بعد">Next step</tr-text> <svg><use href="#i-arrow"/></svg></button>
       </div>
-      <p class="demo-note">نسخه نمایشی: اطلاعات این فرم جایی ارسال نمی‌شود.</p>
+      <p class="demo-note" data-fa="نسخه نمایشی: اطلاعات این فرم جایی ارسال نمی‌شود.">Demo: the information in this form is not sent anywhere.</p>
     </form>
   </div>
 </section>
@@ -438,14 +453,14 @@
 <section class="sec" id="blog">
   <div class="wrap">
     <div class="sec-head">
-      <div><div class="kicker reveal">مجله نیل‌ساحل <span class="en">Journal</span></div>
-      <h2 class="h2 reveal">آخرین <em>مقالات</em></h2></div>
-      <a class="btn btn--line reveal" href="#tour">همه مقالات <svg><use href="#i-arrow"/></svg></a>
+      <div><div class="kicker reveal"><tr-text data-fa="مجله نیل‌ساحل">Nilsahel Journal</tr-text> <span class="en">Journal</span></div>
+      <h2 class="h2 reveal"><tr-text data-fa="آخرین">Latest</tr-text> <em data-fa="مقالات">Articles</em></h2></div>
+      <a class="btn btn--line reveal" href="#tour"><tr-text data-fa="همه مقالات">All articles</tr-text> <svg><use href="#i-arrow"/></svg></a>
     </div>
     <div class="posts">
-      <a class="post reveal" href="#tour"><div class="post__img"><img src="assets/famagusta-walls.webp" alt="" loading="lazy" decoding="async"><span class="badge post__cat">گردشگری</span></div><small>۵ دقیقه مطالعه</small><h3>واروشا؛ قدم زدن در شهر خاموش</h3><p>داستان شهری که سال‌ها خالی ماند و امروز یکی از دیدنی‌ترین نقاط فاماگوستاست.</p><span class="more">ادامه مطلب <svg><use href="#i-arrow"/></svg></span></a>
-      <a class="post reveal" href="#tour"><div class="post__img"><img src="assets/esentepe.webp" alt="" loading="lazy" decoding="async"><span class="badge post__cat">سبک زندگی</span></div><small>۴ دقیقه مطالعه</small><h3>یک آخر هفته در قبرس شمالی</h3><p>از قلعه‌ها و صومعه‌های تاریخی تا ساحل‌های بکر؛ راهنمای کامل اوقات فراغت.</p><span class="more">ادامه مطلب <svg><use href="#i-arrow"/></svg></span></a>
-      <a class="post reveal" href="#tour"><div class="post__img"><img src="assets/karpaz.webp" alt="" loading="lazy" decoding="async"><span class="badge post__cat">راهنما</span></div><small>۳ دقیقه مطالعه</small><h3>قبرس شمالی در پنج دقیقه</h3><p>آشنایی با جغرافیا، مردم، اقتصاد و پایتخت قبرس شمالی؛ هر آنچه قبل از سفر باید بدانید.</p><span class="more">ادامه مطلب <svg><use href="#i-arrow"/></svg></span></a>
+      <a class="post reveal" href="#tour"><div class="post__img"><img src="assets/famagusta-walls.webp" alt="" loading="lazy" decoding="async"><span class="badge post__cat" data-fa="گردشگری">Travel</span></div><small data-fa="۵ دقیقه مطالعه">5 min read</small><h3 data-fa="واروشا؛ قدم زدن در شهر خاموش">Varosha: A Walk Through the Silent City</h3><p data-fa="داستان شهری که سال‌ها خالی ماند و امروز یکی از دیدنی‌ترین نقاط فاماگوستاست.">The story of a district that stood empty for decades and is now one of the most striking places to see in Famagusta.</p><span class="more"><tr-text data-fa="ادامه مطلب">Read more</tr-text> <svg><use href="#i-arrow"/></svg></span></a>
+      <a class="post reveal" href="#tour"><div class="post__img"><img src="assets/esentepe.webp" alt="" loading="lazy" decoding="async"><span class="badge post__cat" data-fa="سبک زندگی">Lifestyle</span></div><small data-fa="۴ دقیقه مطالعه">4 min read</small><h3 data-fa="یک آخر هفته در قبرس شمالی">A Weekend in North Cyprus</h3><p data-fa="از قلعه‌ها و صومعه‌های تاریخی تا ساحل‌های بکر؛ راهنمای کامل اوقات فراغت.">From historic castles and monasteries to unspoiled beaches: a complete guide to your free time.</p><span class="more"><tr-text data-fa="ادامه مطلب">Read more</tr-text> <svg><use href="#i-arrow"/></svg></span></a>
+      <a class="post reveal" href="#tour"><div class="post__img"><img src="assets/karpaz.webp" alt="" loading="lazy" decoding="async"><span class="badge post__cat" data-fa="راهنما">Guide</span></div><small data-fa="۳ دقیقه مطالعه">3 min read</small><h3 data-fa="قبرس شمالی در پنج دقیقه">North Cyprus in Five Minutes</h3><p data-fa="آشنایی با جغرافیا، مردم، اقتصاد و پایتخت قبرس شمالی؛ هر آنچه قبل از سفر باید بدانید.">The geography, people, economy, and capital of North Cyprus: everything you need to know before you go.</p><span class="more"><tr-text data-fa="ادامه مطلب">Read more</tr-text> <svg><use href="#i-arrow"/></svg></span></a>
     </div>
   </div>
 </section>
@@ -454,17 +469,17 @@
 <section class="sec faq" id="faq">
   <div class="wrap faq__grid">
     <div class="faq__side">
-      <div class="kicker reveal">سؤالات متداول <span class="en">FAQ</span></div>
-      <h2 class="h2 reveal">پاسخ <em>شفاف</em> به سؤالات شما</h2>
-      <p class="reveal">سؤال دیگری دارید؟ مشاوران ما آماده پاسخگویی هستند.</p>
-      <a class="btn btn--dark reveal" href="#tour">رزرو مشاوره <svg><use href="#i-chat"/></svg></a>
+      <div class="kicker reveal"><tr-text data-fa="سؤالات متداول">FAQ</tr-text> <span class="en">FAQ</span></div>
+      <h2 class="h2 reveal"><tr-text data-fa="پاسخ">Clear</tr-text> <em data-fa="شفاف">answers</em> <tr-text data-fa="به سؤالات شما">to your questions</tr-text></h2>
+      <p class="reveal" data-fa="سؤال دیگری دارید؟ مشاوران ما آماده پاسخگویی هستند.">Have another question? Our consultants are ready to help.</p>
+      <a class="btn btn--dark reveal" href="#tour"><tr-text data-fa="رزرو مشاوره">Book a consultation</tr-text> <svg><use href="#i-chat"/></svg></a>
     </div>
     <div id="faqList">
-      <div class="qa is-open reveal"><button aria-expanded="true">آیا با خرید ملک در قبرس شمالی می‌توانم اقامت بگیرم؟<i></i></button><div class="qa__a"><div><p>بله؛ خرید ملک امکان درخواست اقامت را برای خریدار و خانواده فراهم می‌کند. شرایط و مدارک لازم در جلسه مشاوره، متناسب با وضعیت شما بررسی می‌شود.</p></div></div></div>
-      <div class="qa reveal"><button aria-expanded="false">آیا برای خرید، حتماً باید به قبرس سفر کنم؟<i></i></button><div class="qa__a"><div><p>پیشنهاد ما بازدید حضوری با تور ۴ روزه رایگان است، اما بخش زیادی از مراحل از طریق دفتر تهران و با وکالت قابل پیگیری است.</p></div></div></div>
-      <div class="qa reveal"><button aria-expanded="false">چطور از سلامت حقوقی ملک مطمئن شوم؟<i></i></button><div class="qa__a"><div><p>ما فقط با سازندگان دارای مجوز همکاری می‌کنیم و سند، مجوزها و قرارداد پیش از امضا توسط وکیل بررسی می‌شود.</p></div></div></div>
-      <div class="qa reveal"><button aria-expanded="false">بعد از خرید، اجاره دادن ملک با کیست؟<i></i></button><div class="qa__a"><div><p>در صورت تمایل، مدیریت اجاره و نگهداری ملک را برای شما انجام می‌دهیم تا بدون دغدغه از درآمد آن بهره‌مند شوید.</p></div></div></div>
-      <div class="qa reveal"><button aria-expanded="false">امکان پرداخت اقساطی وجود دارد؟<i></i></button><div class="qa__a"><div><p>بسیاری از پروژه‌ها، به‌ویژه پیش‌فروش‌ها، برنامه پرداخت مرحله‌ای دارند. گزینه‌های مناسب بودجه شما را در جلسه مشاوره معرفی می‌کنیم.</p></div></div></div>
+      <div class="qa is-open reveal"><button aria-expanded="true"><tr-text data-fa="آیا با خرید ملک در قبرس شمالی می‌توانم اقامت بگیرم؟">Can I get residency by buying property in North Cyprus?</tr-text><i></i></button><div class="qa__a"><div><p data-fa="بله؛ خرید ملک امکان درخواست اقامت را برای خریدار و خانواده فراهم می‌کند. شرایط و مدارک لازم در جلسه مشاوره، متناسب با وضعیت شما بررسی می‌شود.">Yes. Buying property allows you and your family to apply for residency. We go over the requirements and documents for your situation during your consultation.</p></div></div></div>
+      <div class="qa reveal"><button aria-expanded="false"><tr-text data-fa="آیا برای خرید، حتماً باید به قبرس سفر کنم؟">Do I have to travel to Cyprus to buy?</tr-text><i></i></button><div class="qa__a"><div><p data-fa="پیشنهاد ما بازدید حضوری با تور ۴ روزه رایگان است، اما بخش زیادی از مراحل از طریق دفتر تهران و با وکالت قابل پیگیری است.">We recommend visiting in person on our free four-day tour, but much of the process can be handled through our Tehran office with a power of attorney.</p></div></div></div>
+      <div class="qa reveal"><button aria-expanded="false"><tr-text data-fa="چطور از سلامت حقوقی ملک مطمئن شوم؟">How can I be sure a property is legally sound?</tr-text><i></i></button><div class="qa__a"><div><p data-fa="ما فقط با سازندگان دارای مجوز همکاری می‌کنیم و سند، مجوزها و قرارداد پیش از امضا توسط وکیل بررسی می‌شود.">We work only with licensed developers, and a lawyer reviews the title deed, permits, and contract before you sign.</p></div></div></div>
+      <div class="qa reveal"><button aria-expanded="false"><tr-text data-fa="بعد از خرید، اجاره دادن ملک با کیست؟">Who rents out the property after I buy it?</tr-text><i></i></button><div class="qa__a"><div><p data-fa="در صورت تمایل، مدیریت اجاره و نگهداری ملک را برای شما انجام می‌دهیم تا بدون دغدغه از درآمد آن بهره‌مند شوید.">If you wish, we can manage the rental and maintenance for you, so you can enjoy the income without the hassle.</p></div></div></div>
+      <div class="qa reveal"><button aria-expanded="false"><tr-text data-fa="امکان پرداخت اقساطی وجود دارد؟">Can I pay in installments?</tr-text><i></i></button><div class="qa__a"><div><p data-fa="بسیاری از پروژه‌ها، به‌ویژه پیش‌فروش‌ها، برنامه پرداخت مرحله‌ای دارند. گزینه‌های مناسب بودجه شما را در جلسه مشاوره معرفی می‌کنیم.">Many projects, especially off-plan ones, offer staged payment plans. We’ll go over the options that suit your budget during your consultation.</p></div></div></div>
     </div>
   </div>
 </section>
@@ -474,31 +489,31 @@
 <footer class="footer">
   <div class="wrap">
     <div class="footer__cta">
-      <h2 class="reveal">آماده‌اید فصل تازه‌ای را <em>در مدیترانه</em> شروع کنید؟</h2>
-      <div class="reveal" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#tour">رزرو مشاوره رایگان <svg><use href="#i-arrow"/></svg></a></div>
+      <h2 class="reveal"><tr-text data-fa="آماده‌اید فصل تازه‌ای را">Ready to start a new chapter</tr-text> <em data-fa="در مدیترانه">on the Mediterranean</em><tr-text data-fa=" شروع کنید؟">?</tr-text></h2>
+      <div class="reveal" style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#tour"><tr-text data-fa="رزرو مشاوره رایگان">Book a free consultation</tr-text> <svg><use href="#i-arrow"/></svg></a></div>
     </div>
     <div class="footer__grid">
       <div>
-        <a href="#top" class="logo"><svg><use href="#logo-mark"/></svg><span><span class="logo__fa">نیل‌ساحل</span><span class="logo__en">NILSAHEL</span></span></a>
-        <p>نیل‌ساحل؛ یک برند فرضی در حوزه خرید ملک، اقامت و تحصیل در قبرس شمالی که برای این نمونه طراحی ساخته شده است.</p>
-        <p style="opacity:.7">شبکه‌های اجتماعی و تلفن در نسخه نهایی اضافه می‌شود.</p>
+        <a href="#top" class="logo"><svg><use href="#logo-mark"/></svg><span><span class="logo__fa" data-fa="نیل‌ساحل">Nilsahel</span><span class="logo__en" data-fa="NILSAHEL">NORTH CYPRUS</span></span></a>
+        <p data-fa="نیل‌ساحل؛ یک برند فرضی در حوزه خرید ملک، اقامت و تحصیل در قبرس شمالی که برای این نمونه طراحی ساخته شده است.">Nilsahel is a fictional brand for property, residency, and education in North Cyprus, created for this design sample.</p>
+        <p style="opacity:.7" data-fa="شبکه‌های اجتماعی و تلفن در نسخه نهایی اضافه می‌شود.">Social links and a phone number would be added to the finished site.</p>
       </div>
-      <div><h4>دسترسی سریع</h4><ul><li><a href="#about">درباره ما</a></li><li><a href="#properties">املاک آماده فروش</a></li><li><a href="#regions">مناطق قبرس شمالی</a></li><li><a href="#blog">مقالات</a></li></ul></div>
-      <div><h4>خدمات</h4><ul><li><a href="#services">خرید ملک</a></li><li><a href="#services">اقامت و مهاجرت</a></li><li><a href="#services">تحصیل</a></li><li><a href="#calc">سرمایه‌گذاری</a></li></ul></div>
-      <div><h4>تماس با ما</h4><ul><li>دفتر تهران</li><li>قبرس شمالی، ایسکله</li></ul></div>
+      <div><h4 data-fa="دسترسی سریع">Quick links</h4><ul><li><a href="#about" data-fa="درباره ما">About us</a></li><li><a href="#properties" data-fa="املاک آماده فروش">Homes for sale</a></li><li><a href="#regions" data-fa="مناطق قبرس شمالی">Regions of North Cyprus</a></li><li><a href="#blog" data-fa="مقالات">Articles</a></li></ul></div>
+      <div><h4 data-fa="خدمات">Services</h4><ul><li><a href="#services" data-fa="خرید ملک">Buying a home</a></li><li><a href="#services" data-fa="اقامت و مهاجرت">Residency and immigration</a></li><li><a href="#services" data-fa="تحصیل">Education</a></li><li><a href="#calc" data-fa="سرمایه‌گذاری">Investment</a></li></ul></div>
+      <div><h4 data-fa="تماس با ما">Contact us</h4><ul><li data-fa="دفتر تهران">Tehran office</li><li data-fa="قبرس شمالی، ایسکله">Iskele, North Cyprus</li></ul></div>
     </div>
     <div class="footer__bottom">
-      <span>طرح مفهومی با برند، آمار و املاک فرضی · نمونه‌کار رابط کاربری</span>
-      <span>اعتبار تصاویر: Pixabay · Wikimedia Commons (Michal Klajban, CC BY-SA 4.0 · A.Savin, FAL · Julian Nyča, CC BY-SA 3.0)</span>
+      <span data-fa="طرح مفهومی با برند، آمار و املاک فرضی · نمونه‌کار رابط کاربری">Concept with a fictional brand, figures, and homes · UI sample</span>
+      <span data-fa="اعتبار تصاویر: Pixabay · Wikimedia Commons (Michal Klajban, CC BY-SA 4.0 · A.Savin, FAL · Julian Nyča, CC BY-SA 3.0)">Image credits: Pixabay · Wikimedia Commons (Michal Klajban, CC BY-SA 4.0 · A.Savin, FAL · Julian Nyča, CC BY-SA 3.0)</span>
     </div>
   </div>
   <div class="footer__giant">Nilsahel</div>
 </footer>
 
-<nav class="mbar" id="mbar" aria-label="دسترسی سریع">
-  <a href="#properties"><svg><use href="#i-key"/></svg>املاک</a>
-  <a href="#regions"><svg><use href="#i-pin"/></svg>مناطق</a>
-  <a class="cta" href="#tour">مشاوره رایگان</a>
+<nav class="mbar" id="mbar" aria-label="Quick links" data-fa-aria-label="دسترسی سریع">
+  <a href="#properties"><svg><use href="#i-key"/></svg><tr-text data-fa="املاک">Homes</tr-text></a>
+  <a href="#regions"><svg><use href="#i-pin"/></svg><tr-text data-fa="مناطق">Regions</tr-text></a>
+  <a class="cta" href="#tour" data-fa="مشاوره رایگان">Free consultation</a>
 </nav>
 
 <script src="assets/gsap.min.js"></script>

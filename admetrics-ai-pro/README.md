@@ -1,20 +1,20 @@
 # AdMetrics AI Pro
 
-An interactive demo of a Telegram Ads automation desk: it adjusts bids every 15 minutes, blocks bot traffic, pauses weak channels and explains each decision. The interface is in Persian (RTL).
+An interactive demo of a Telegram Ads automation desk: it adjusts bids every 15 minutes, blocks bot traffic, pauses weak channels, and explains each decision. It opens in English, with a button for Persian (right to left).
 
-**Live demo:** https://adelehshafi.github.io/admetrics-ai-pro/
+**Live demo:** https://adelehshafi.github.io/admetrics-ai-pro/ (in Persian: https://adelehshafi.github.io/admetrics-ai-pro/?lang=fa)
 
 ![Dashboard](docs/dashboard.jpg)
 
-> This is a portfolio piece with simulated data. Campaigns, channels, exchange rate, IP ranges and API paths are samples. The page sends no requests to Telegram.
+> This is a portfolio piece with simulated data. Campaigns, channels, the exchange rate, IP ranges, and API paths are samples. The page sends no requests to Telegram.
 
 ## What you can try
 
 - **Run the clock.** One second is one simulated minute, and the engine runs every 15. Jump to midnight to see the night rule lower every bid.
-- **Change a bid.** The slider predicts daily reach, win chance and cost per member before any budget is spent.
+- **Change a bid.** The slider predicts daily reach, win chance, and cost per member before any budget is spent.
 - **Edit the rules.** Each change is replayed over the past 7 days and compared with fixed manual bids. You can also build your own rule.
-- **Cause a crisis.** The console runs a bot attack, an API rate limit (429), a bid war and an exhausted audience. Turn the protection off and run it again to see what it costs.
-- **Export the week.** One-page PDF, print view, or CSV.
+- **Cause a crisis.** The console runs a bot attack, an API rate limit (429), a bid war, and an exhausted audience. Turn the protection off and run it again to see what it costs.
+- **Export the week.** A one-page PDF, a print view, or a CSV file.
 
 | Bot attack | Rules and backtest |
 |---|---|
@@ -26,7 +26,7 @@ An interactive demo of a Telegram Ads automation desk: it adjusts bids every 15 
 
 ## How it works
 
-The numbers are not typed in. A small auction model ([src/engine.js](src/engine.js)) simulates 12 campaigns in 15-minute steps: hourly demand, competitor pressure, win rate, bot share, audience fatigue and daily budgets. The random variation depends only on the campaign and the step, so two sets of rules face exactly the same week. That is what makes the comparison fair.
+The numbers are not typed in. A small auction model ([src/engine.js](src/engine.js)) simulates 12 campaigns in 15-minute steps: hourly demand, competitor pressure, win rate, bot share, audience fatigue, and daily budgets. The random variation depends only on the campaign and the step, so two sets of rules face exactly the same week. That is what makes the comparison fair.
 
 | Part | File |
 |---|---|
@@ -36,7 +36,7 @@ The numbers are not typed in. A small auction model ([src/engine.js](src/engine.
 | Report and PDF writer | `src/report.js` |
 | Server-side reference (Python, Redis) | `server/` |
 
-`index.html` is the finished page. Chart.js, the Vazirmatn font and the icons are embedded in it, so it needs no build step, no CDN and no network.
+`index.html` is the finished page. Chart.js, the fonts, and the icons are embedded in it, so it needs no build step, no CDN, and no network.
 
 The corrected code shown in the console comes straight from `server/`, which has its own tests:
 

@@ -13,23 +13,26 @@ const Engine = (() => {
   const MIN_BID = 0.3;
   const MAX_BID = 3;
 
-  const CATEGORIES = { finance: 'مالی', tech: 'فناوری', auto: 'خودرو', news: 'اخبار' };
+  /* The page has T from lang.js; the tests load this file alone and get English. */
+  const say = typeof T === 'function' ? T : en => en;
+
+  const CATEGORIES = { finance: say('Finance', 'مالی'), tech: say('Tech', 'فناوری'), auto: say('Auto', 'خودرو'), news: say('News', 'اخبار') };
 
   /* bid and market in euro per 1000 views; inv = views per step on offer; cr = joins per view;
      turn = the step where a channel burns out */
   const CAMPAIGNS = [
-    { id: 'CMP-881', name: 'عضوگیری تحلیل بازار', channel: 'اقتصاد روز', handle: '@eghtesad_rooz_demo', cat: 'finance', bid: 1.90, market: 1.15, inv: 170, cr: .0066, ctr: .049, value: 262000, bot: .13, audience: 61000, share: 1.15 },
-    { id: 'CMP-882', name: 'وبینار سرمایه‌گذاری', channel: 'بورس‌نامه', handle: '@boors_name_demo', cat: 'finance', bid: 2.20, market: 1.40, inv: 130, cr: .0071, ctr: .052, value: 291000, bot: .11, audience: 52000, share: 1.0 },
-    { id: 'CMP-883', name: 'خبرنامهٔ رمزارز', channel: 'خبر رمزارز', handle: '@crypto_news_demo', cat: 'finance', bid: 1.90, market: 1.30, inv: 230, cr: .0062, ctr: .061, value: 148000, bot: .24, audience: 48000, share: .8, turn: { step: 520, cr: .0013 } },
-    { id: 'CMP-884', name: 'دورهٔ هوش مصنوعی', channel: 'فناوری‌نگار', handle: '@fanavari_negar_demo', cat: 'tech', bid: 1.80, market: 1.05, inv: 120, cr: .0118, ctr: .068, value: 246000, bot: .08, audience: 21000, share: .55 },
-    { id: 'CMP-885', name: 'معرفی سرویس ابری', channel: 'کدنویس', handle: '@code_nevis_demo', cat: 'tech', bid: 2.10, market: 1.25, inv: 125, cr: .0068, ctr: .047, value: 252000, bot: .10, audience: 47000, share: .9 },
-    { id: 'CMP-886', name: 'فروش گجت ماه', channel: 'گجت‌لند', handle: '@gadget_land_demo', cat: 'tech', bid: 1.75, market: 1.10, inv: 165, cr: .0055, ctr: .043, value: 176000, bot: .16, audience: 66000, share: .9 },
-    { id: 'CMP-887', name: 'قیمت روز خودرو', channel: 'بازار خودرو', handle: '@bazar_khodro_demo', cat: 'auto', bid: 1.70, market: .95, inv: 135, cr: .0110, ctr: .059, value: 231000, bot: .09, audience: 98000, share: .6 },
-    { id: 'CMP-888', name: 'کارشناسی خودرو در محل', channel: 'فنی خودرو', handle: '@fanni_khodro_demo', cat: 'auto', bid: 1.85, market: 1.10, inv: 120, cr: .0064, ctr: .044, value: 214000, bot: .10, audience: 45000, share: .85 },
-    { id: 'CMP-889', name: 'بیمهٔ آنلاین خودرو', channel: 'رانندگان ایران', handle: '@ranandegan_demo', cat: 'auto', bid: 1.80, market: 1.12, inv: 150, cr: .0057, ctr: .038, value: 238000, bot: .14, audience: 58000, share: .9 },
-    { id: 'CMP-890', name: 'خبرنامهٔ صبحگاهی', channel: 'خبر امروز', handle: '@khabar_emrooz_demo', cat: 'news', bid: 1.60, market: .98, inv: 260, cr: .0063, ctr: .036, value: 108000, bot: .19, audience: 90000, share: 1.2 },
-    { id: 'CMP-891', name: 'پادکست هفتگی', channel: 'تیتر یک', handle: '@titr_yek_demo', cat: 'news', bid: 1.70, market: 1.04, inv: 190, cr: .0056, ctr: .041, value: 143000, bot: .15, audience: 84000, share: 1.0 },
-    { id: 'CMP-892', name: 'اپلیکیشن هواشناسی', channel: 'شهر خبر', handle: '@shahr_khabar_demo', cat: 'news', bid: 1.50, market: .92, inv: 180, cr: .0052, ctr: .039, value: 128000, bot: .17, audience: 78000, share: .85 }
+    { id: 'CMP-881', name: say('Market Analysis Sign-Ups', 'عضوگیری تحلیل بازار'), channel: say('Daily Economy', 'اقتصاد روز'), handle: '@eghtesad_rooz_demo', cat: 'finance', bid: 1.90, market: 1.15, inv: 170, cr: .0066, ctr: .049, value: 262000, bot: .13, audience: 61000, share: 1.15 },
+    { id: 'CMP-882', name: say('Investing Webinar', 'وبینار سرمایه‌گذاری'), channel: say('Stock Digest', 'بورس‌نامه'), handle: '@boors_name_demo', cat: 'finance', bid: 2.20, market: 1.40, inv: 130, cr: .0071, ctr: .052, value: 291000, bot: .11, audience: 52000, share: 1.0 },
+    { id: 'CMP-883', name: say('Crypto Newsletter', 'خبرنامهٔ رمزارز'), channel: say('Crypto News', 'خبر رمزارز'), handle: '@crypto_news_demo', cat: 'finance', bid: 1.90, market: 1.30, inv: 230, cr: .0062, ctr: .061, value: 148000, bot: .24, audience: 48000, share: .8, turn: { step: 520, cr: .0013 } },
+    { id: 'CMP-884', name: say('AI Course', 'دورهٔ هوش مصنوعی'), channel: say('Tech Writer', 'فناوری‌نگار'), handle: '@fanavari_negar_demo', cat: 'tech', bid: 1.80, market: 1.05, inv: 120, cr: .0118, ctr: .068, value: 246000, bot: .08, audience: 21000, share: .55 },
+    { id: 'CMP-885', name: say('Cloud Service Launch', 'معرفی سرویس ابری'), channel: say('Coder', 'کدنویس'), handle: '@code_nevis_demo', cat: 'tech', bid: 2.10, market: 1.25, inv: 125, cr: .0068, ctr: .047, value: 252000, bot: .10, audience: 47000, share: .9 },
+    { id: 'CMP-886', name: say('Gadget of the Month', 'فروش گجت ماه'), channel: say('Gadget Land', 'گجت‌لند'), handle: '@gadget_land_demo', cat: 'tech', bid: 1.75, market: 1.10, inv: 165, cr: .0055, ctr: .043, value: 176000, bot: .16, audience: 66000, share: .9 },
+    { id: 'CMP-887', name: say('Daily Car Prices', 'قیمت روز خودرو'), channel: say('Car Market', 'بازار خودرو'), handle: '@bazar_khodro_demo', cat: 'auto', bid: 1.70, market: .95, inv: 135, cr: .0110, ctr: .059, value: 231000, bot: .09, audience: 98000, share: .6 },
+    { id: 'CMP-888', name: say('On-Site Car Inspection', 'کارشناسی خودرو در محل'), channel: say('Car Tech', 'فنی خودرو'), handle: '@fanni_khodro_demo', cat: 'auto', bid: 1.85, market: 1.10, inv: 120, cr: .0064, ctr: .044, value: 214000, bot: .10, audience: 45000, share: .85 },
+    { id: 'CMP-889', name: say('Online Car Insurance', 'بیمهٔ آنلاین خودرو'), channel: say('Drivers’ Club', 'رانندگان ایران'), handle: '@ranandegan_demo', cat: 'auto', bid: 1.80, market: 1.12, inv: 150, cr: .0057, ctr: .038, value: 238000, bot: .14, audience: 58000, share: .9 },
+    { id: 'CMP-890', name: say('Morning Newsletter', 'خبرنامهٔ صبحگاهی'), channel: say('News Today', 'خبر امروز'), handle: '@khabar_emrooz_demo', cat: 'news', bid: 1.60, market: .98, inv: 260, cr: .0063, ctr: .036, value: 108000, bot: .19, audience: 90000, share: 1.2 },
+    { id: 'CMP-891', name: say('Weekly Podcast', 'پادکست هفتگی'), channel: say('Top Headline', 'تیتر یک'), handle: '@titr_yek_demo', cat: 'news', bid: 1.70, market: 1.04, inv: 190, cr: .0056, ctr: .041, value: 143000, bot: .15, audience: 84000, share: 1.0 },
+    { id: 'CMP-892', name: say('Weather App', 'اپلیکیشن هواشناسی'), channel: say('City News', 'شهر خبر'), handle: '@shahr_khabar_demo', cat: 'news', bid: 1.50, market: .92, inv: 180, cr: .0052, ctr: .039, value: 128000, bot: .17, audience: 78000, share: .85 }
   ];
   const SHARE_SUM = CAMPAIGNS.reduce((sum, c) => sum + c.share, 0);
 
@@ -106,7 +109,7 @@ const Engine = (() => {
     c.window = { views: 0, joins: 0 };
     c.changedAt = state.step;
     c.status = 'optimizing';
-    c.note = 'نسخهٔ تازه با مخاطب جدید';
+    c.note = say('New copy with a fresh audience', 'نسخهٔ تازه با مخاطب جدید');
     state.events.push({ type: 'rebuild', campaign: c.id, from: c.baseId, name: c.name });
   }
 
@@ -130,7 +133,7 @@ const Engine = (() => {
       const value = metric[rule.metric](c.avg);
       if (rule.op === 'gt' ? value <= rule.value : value >= rule.value) continue;
       c.cooldown[rule.id] = state.step + 24;
-      const reason = 'قانون شما';
+      const reason = say('Your rule', 'قانون شما');
       if (rule.action === 'pause') { pause(state, c, reason, { cpa: metric.cpa(c.avg) }); return; }
       if (rule.action === 'budget') {
         c.budget = Math.min(c.baseBudget * 2.25, c.budget * (1 + rule.amount / 100));
@@ -181,7 +184,7 @@ const Engine = (() => {
 
         if (c.window.views >= rules.burnout.views) {
           if (rules.burnout.on && c.window.joins < rules.burnout.joins) {
-            pause(state, c, 'بازدهی پایین', { views: c.window.views, joins: c.window.joins, cpa: metric.cpa(c.avg) });
+            pause(state, c, say('Low return', 'بازدهی پایین'), { views: c.window.views, joins: c.window.joins, cpa: metric.cpa(c.avg) });
           }
           c.window = { views: 0, joins: 0 };
         }
@@ -191,13 +194,13 @@ const Engine = (() => {
           const fairCpa = c.avg.fairJoins > 0 ? c.avg.spend / c.avg.fairJoins : Infinity;
           const warm = c.avg.views > 300;
           if (c.auto && warm && hour % .5 === 0) {
-            if (fairCpa > TARGET_CPA * .95) setTarget(state, c, Math.max(c.market * .6, c.target * .97), 'CPA بالاتر از هدف', max);
-            else if (fairCpa < TARGET_CPA * .82 && hit.win < .72 && fill === 1) setTarget(state, c, c.target * 1.02, 'CPA پایین و جا برای رشد', max);
+            if (fairCpa > TARGET_CPA * .95) setTarget(state, c, Math.max(c.market * .6, c.target * .97), say('CPA above target', 'CPA بالاتر از هدف'), max);
+            else if (fairCpa < TARGET_CPA * .82 && hit.win < .72 && fill === 1) setTarget(state, c, c.target * 1.02, say('Low CPA with room to grow', 'CPA پایین و جا برای رشد'), max);
           }
           if (rules.scale.on && warm && !c.scaledToday && cpa < rules.scale.cpa && c.budget < c.baseBudget * 2.2) {
             c.budget = Math.min(c.baseBudget * 2.25, c.budget * (1 + rules.scale.boost / 100));
             c.scaledToday = true;
-            state.events.push({ type: 'budget', campaign: c.id, name: c.name, budget: c.budget, cpa, reason: 'کمپین برنده' });
+            state.events.push({ type: 'budget', campaign: c.id, name: c.name, budget: c.budget, cpa, reason: say('Winning campaign', 'کمپین برنده') });
           }
           if (rules.rebuild.on && c.seen > c.audience * rules.rebuild.frequency) rebuild(state, c);
           c.status = state.step - c.changedAt < 8 ? 'optimizing' : 'active';

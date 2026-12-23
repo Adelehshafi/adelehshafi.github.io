@@ -9,42 +9,44 @@ function reportData() {
   const best = channels[0].c;
   return {
     from: fmtDate(timeOf(state.totals[0].step)), to: fmtFull(now()), total, cats, channels, cpa, roas, hand,
-    kpis: [['کل هزینه', `${million(total.spend)} تومان`], ['ارزش ایجادشده', `${million(total.value)} تومان`], ['بازگشت سرمایه (ROI)', `${fa((roas - 1) * 100)}٪`], ['هزینهٔ هر عضو', `${fa(roundTo(cpa, 100))} تومان`]],
+    kpis: [[T('Total spend', 'کل هزینه'), `${million(total.spend)}${UNIT}`], [T('Value created', 'ارزش ایجادشده'), `${million(total.value)}${UNIT}`], [T('Return on investment', 'بازگشت سرمایه (ROI)'), `${num((roas - 1) * 100)}${PCT}`], [T('Cost per member', 'هزینهٔ هر عضو'), `${amount(cpa, 100)}${UNIT}`]],
     checks: [
-      [cpa <= Engine.TARGET_CPA, `هزینهٔ هر عضو ${fa(roundTo(cpa, 100))} تومان، هدف ${fa(Engine.TARGET_CPA)} تومان`],
-      [botShare < 3, `سهم خرج روی بات ${fa(botShare, 1)}٪، حد مجاز ${fa(3)}٪`],
-      [total.spend <= Engine.WEEK_BUDGET, `${fa(total.spend / Engine.WEEK_BUDGET * 100)}٪ از بودجهٔ هفته خرج شده است`],
-      [paused.length === 0, paused.length ? `کمپین متوقف: ${paused.map(c => c.name).join('، ')}` : 'هیچ کمپینی متوقف نیست']
+      [cpa <= Engine.TARGET_CPA, T(`Cost per member is ${amount(cpa)}; the target is ${amount(Engine.TARGET_CPA)}`, `هزینهٔ هر عضو ${amount(cpa, 100)}${UNIT}، هدف ${amount(Engine.TARGET_CPA)}${UNIT}`)],
+      [botShare < 3, T(`${num(botShare, 1)}% of spend went to bots; the limit is ${num(3)}%`, `سهم خرج روی بات ${num(botShare, 1)}${PCT}، حد مجاز ${num(3)}${PCT}`)],
+      [total.spend <= Engine.WEEK_BUDGET, T(`${num(total.spend / Engine.WEEK_BUDGET * 100)}% of the weekly budget has been spent`, `${num(total.spend / Engine.WEEK_BUDGET * 100)}${PCT} از بودجهٔ هفته خرج شده است`)],
+      [paused.length === 0, paused.length ? T(`Paused campaign${paused.length > 1 ? 's' : ''}: ${paused.map(c => c.name).join(T(', ', '، '))}`, `کمپین متوقف: ${paused.map(c => c.name).join(T(', ', '، '))}`) : T('No campaigns are paused', 'هیچ کمپینی متوقف نیست')]
     ],
-    advice: [`بودجهٔ «${best.name}» جای رشد دارد؛ بالاترین بازدهی هفته از کانال ${best.channel} آمده است.`, paused.length ? `برای «${paused[0].name}» به‌جای روشن‌کردن دوباره، متن و کانال تازه آزمایش شود.` : 'قوانین فعلی را یک هفتهٔ دیگر نگه دارید و دوباره بسنجید.', versusLine(total, hand)]
+    advice: [T(`There is room to raise the budget for “${best.name}.” The week’s best return came from the ${best.channel} channel.`, `بودجهٔ «${best.name}» جای رشد دارد؛ بالاترین بازدهی هفته از کانال ${best.channel} آمده است.`), paused.length ? T(`For “${paused[0].name},” test new text and a new channel instead of turning it back on.`, `برای «${paused[0].name}» به‌جای روشن‌کردن دوباره، متن و کانال تازه آزمایش شود.`) : T('Keep the current rules for another week, then review them again.', 'قوانین فعلی را یک هفتهٔ دیگر نگه دارید و دوباره بسنجید.'), versusLine(total, hand)]
   };
 }
-const REPORT_NOTE = 'گزارش نمایشی با دادهٔ شبیه‌سازی‌شده';
+const REPORT_NOTE = T('Demo report with simulated data', 'گزارش نمایشی با دادهٔ شبیه‌سازی‌شده');
 
 function openReport() {
   const r = reportData(), top = r.cats[0].spend;
-  $('#paper').innerHTML = `<div class="p-head"><div><h3>گزارش هفتگی تبلیغات تلگرام</h3><p class="dim">از ${r.from} تا ${r.to}</p></div><p class="dim ltr">AdMetrics AI Pro</p></div>
+  $('#paper').innerHTML = `<div class="p-head"><div>${T(`<h3>Weekly Telegram Ads Report</h3>`, `<h3>گزارش هفتگی تبلیغات تلگرام</h3>`)}${T(`<p class="dim">${r.from} to ${r.to}</p>`, `<p class="dim">از ${r.from} تا ${r.to}</p>`)}</div><p class="dim ltr">AdMetrics AI Pro</p></div>
     <dl class="p-kpi">${r.kpis.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-    <h4>سلامت کمپین‌ها</h4><ul class="p-check">${r.checks.map(([ok, text]) => `<li><span class="${ok ? 'good' : 'warn'}">${icon(ok ? 'circle-check' : 'triangle-alert')}</span><span>${text}</span></li>`).join('')}</ul>
-    <h4>هزینه به تفکیک دسته</h4>${r.cats.map(c => `<div class="p-bar"><span>${c.name}</span><div><i style="width:${c.spend / top * 60}%"></i><span>${million(c.spend)} (${fa(c.spend / r.total.spend * 100)}٪)</span></div></div>`).join('')}
-    <h4>پنج کانال برتر</h4><table><thead><tr><th>کانال</th><th>هزینه</th><th>عضو</th><th>CPA</th><th>ROAS</th></tr></thead><tbody>${r.channels.slice(0, 5).map(({ c, s }) => `<tr><td>${c.channel}</td><td>${million(s.spend)}</td><td>${fa(s.joins)}</td><td>${fa(roundTo(s.spend / s.joins, 100))}</td><td><span class="ltr">${fa(s.value / s.spend, 1)}×</span></td></tr>`).join('')}</tbody></table>
-    <h4>پیشنهاد برای هفتهٔ بعد</h4><ul>${r.advice.map(a => `<li>${a}</li>`).join('')}</ul>
+    ${T(`<h4>Campaign health</h4>`, `<h4>سلامت کمپین‌ها</h4>`)}<ul class="p-check">${r.checks.map(([ok, text]) => `<li><span class="${ok ? 'good' : 'warn'}">${icon(ok ? 'circle-check' : 'triangle-alert')}</span><span>${text}</span></li>`).join('')}</ul>
+    ${T(`<h4>Spend by category</h4>`, `<h4>هزینه به تفکیک دسته</h4>`)}${r.cats.map(c => `<div class="p-bar"><span>${c.name}</span><div><i style="width:${c.spend / top * 60}%"></i><span>${million(c.spend)} (${num(c.spend / r.total.spend * 100)}${PCT})</span></div></div>`).join('')}
+    ${T(`<h4>Top five channels</h4>`, `<h4>پنج کانال برتر</h4>`)}<table><thead><tr>${T(`<th>Channel</th><th>Spend</th><th>Members</th>`, `<th>کانال</th><th>هزینه</th><th>عضو</th>`)}<th>CPA</th><th>ROAS</th></tr></thead><tbody>${r.channels.slice(0, 5).map(({ c, s }) => `<tr><td>${c.channel}</td><td>${million(s.spend)}</td><td>${num(s.joins)}</td><td>${amount(s.spend / s.joins, 100)}</td><td><span class="ltr">${num(s.value / s.spend, 1)}×</span></td></tr>`).join('')}</tbody></table>
+    ${T(`<h4>Suggestions for next week</h4>`, `<h4>پیشنهاد برای هفتهٔ بعد</h4>`)}<ul>${r.advice.map(a => `<li>${a}</li>`).join('')}</ul>
     <p class="dim" style="margin-top:22px">${REPORT_NOTE}</p>`;
   $('#report').showModal();
   $('.paper-wrap').scrollTop = 0;
 }
 $('#printBtn').addEventListener('click', () => window.print());
 
-/* The PDF is drawn on a canvas, so the browser shapes the Persian text and no PDF library is needed. */
+/* The PDF is drawn on a canvas, so the browser shapes the Persian text and no PDF library is needed.
+   Positions are measured for Persian, from the right; the English page mirrors them. */
 async function reportCanvas() {
-  await Promise.all(['400 20px Vazirmatn', '700 20px Vazirmatn', '800 20px Vazirmatn'].map(f => document.fonts.load(f, 'گزارش ۱۲۳ AdMetrics')));
+  await Promise.all(['400 20px Vazirmatn', '700 20px Vazirmatn', '800 20px Vazirmatn'].map(f => document.fonts.load(f, T('Report 123 AdMetrics', 'گزارش ۱۲۳ AdMetrics'))));
   const r = reportData(), S = 2, W = 794, H = 1123, M = 52, R = W - M;
+  const X = x => (isFa ? x : W - x);
   const canvas = Object.assign(document.createElement('canvas'), { width: W * S, height: H * S });
   const g = canvas.getContext('2d');
   g.scale(S, S);
   g.fillStyle = '#fff';
   g.fillRect(0, 0, W, H);
-  const text = (value, x, y, { size = 13.5, weight = 400, color = '#14191d', align = 'right', dir = 'rtl' } = {}) => { g.font = `${weight} ${size}px Vazirmatn`; g.fillStyle = color; g.textAlign = align; g.direction = dir; g.fillText(value, x, y); };
+  const text = (value, x, y, { size = 13.5, weight = 400, color = '#14191d', align = T('left', 'right'), dir = T('ltr', 'rtl') } = {}) => { g.font = `${weight} ${size}px Vazirmatn`; g.fillStyle = color; g.textAlign = align; g.direction = dir; g.fillText(value, X(x), y); };
   const rule = (y, color = '#dde3e6', h = 1) => { g.fillStyle = color; g.fillRect(M, y, W - 2 * M, h); };
   const dim = { color: '#56636c', size: 12.5 };
   const wrap = (value, x, y, width) => {
@@ -56,46 +58,46 @@ async function reportCanvas() {
     text(line, x, y);
     return y + 26;
   };
-  text('گزارش هفتگی تبلیغات تلگرام', R, 74, { size: 23, weight: 800 });
-  text(`از ${r.from} تا ${r.to}`, R, 100, dim);
-  text('AdMetrics AI Pro', M, 100, { ...dim, align: 'left', dir: 'ltr' });
+  text(T('Weekly Telegram Ads Report', 'گزارش هفتگی تبلیغات تلگرام'), R, 74, { size: 23, weight: 800 });
+  text(T(`${r.from} to ${r.to}`, `از ${r.from} تا ${r.to}`), R, 100, dim);
+  text('AdMetrics AI Pro', M, 100, { ...dim, align: T('right', 'left'), dir: 'ltr' });
   rule(114, '#14191d', 2);
   r.kpis.forEach(([k, v], i) => { const x = R - i * 174; text(k, x, 148, dim); text(v, x, 176, { size: 17.5, weight: 700 }); });
   let y = 222;
   const head = title => { text(title, R, y, { size: 15.5, weight: 700 }); y += 28; };
-  head('سلامت کمپین‌ها');
+  head(T('Campaign health', 'سلامت کمپین‌ها'));
   for (const [ok, label] of r.checks) {
     const color = ok ? '#08744f' : '#8f5a00';
-    g.strokeStyle = color; g.lineWidth = 1.8; g.beginPath(); g.arc(R - 7, y - 5, 7, 0, 7);
-    if (ok) { g.moveTo(R - 10.5, y - 5); g.lineTo(R - 8, y - 2.5); g.lineTo(R - 3.5, y - 7.5); } else { g.moveTo(R - 7, y - 9); g.lineTo(R - 7, y - 4.5); g.moveTo(R - 7, y - 2.2); g.lineTo(R - 7, y - 1.6); }
+    g.strokeStyle = color; g.lineWidth = 1.8; g.beginPath(); const cx = X(R - 7); g.arc(cx, y - 5, 7, 0, 7);
+    if (ok) { g.moveTo(cx - 3.5, y - 5); g.lineTo(cx - 1, y - 2.5); g.lineTo(cx + 3.5, y - 7.5); } else { g.moveTo(cx, y - 9); g.lineTo(cx, y - 4.5); g.moveTo(cx, y - 2.2); g.lineTo(cx, y - 1.6); }
     g.stroke();
     text(label, R - 24, y);
     rule(y + 9);
     y += 29;
   }
   y += 16;
-  head('هزینه به تفکیک دسته');
+  head(T('Spend by category', 'هزینه به تفکیک دسته'));
   for (const c of r.cats) {
     const w = c.spend / r.cats[0].spend * 400;
     text(c.name, R, y);
-    g.fillStyle = '#0b7f99'; g.beginPath(); g.roundRect(R - 74 - w, y - 12, w, 14, [4, 0, 0, 4]); g.fill();
-    text(`${million(c.spend)} (${fa(c.spend / r.total.spend * 100)}٪)`, R - 84 - w, y);
+    g.fillStyle = '#0b7f99'; g.beginPath(); g.roundRect(isFa ? R - 74 - w : M + 74, y - 12, w, 14, T([0, 4, 4, 0], [4, 0, 0, 4])); g.fill();
+    text(`${million(c.spend)} (${num(c.spend / r.total.spend * 100)}${PCT})`, R - 84 - w, y);
     y += 26;
   }
   y += 18;
-  head('پنج کانال برتر');
+  head(T('Top five channels', 'پنج کانال برتر'));
   const cols = [R, R - 230, R - 370, R - 470, R - 600];
-  ['کانال', 'هزینه', 'عضو', 'CPA', 'ROAS'].forEach((h, i) => text(h, cols[i], y, dim));
+  [T('Channel', 'کانال'), T('Spend', 'هزینه'), T('Members', 'عضو'), 'CPA', 'ROAS'].forEach((h, i) => text(h, cols[i], y, dim));
   rule(y + 9);
   y += 28;
   for (const { c, s } of r.channels.slice(0, 5)) {
-    [c.channel, million(s.spend), fa(s.joins), fa(roundTo(s.spend / s.joins, 100)), `${fa(s.value / s.spend, 1)} برابر`].forEach((v, i) => text(v, cols[i], y));
+    [c.channel, million(s.spend), num(s.joins), amount(s.spend / s.joins, 100), T(`${num(s.value / s.spend, 1)}×`, `${num(s.value / s.spend, 1)} برابر`)].forEach((v, i) => text(v, cols[i], y));
     rule(y + 9);
     y += 28;
   }
   y += 18;
-  head('پیشنهاد برای هفتهٔ بعد');
-  for (const line of r.advice) { g.fillStyle = '#14191d'; g.beginPath(); g.arc(R - 4, y - 5, 2.4, 0, 7); g.fill(); y = wrap(line, R - 18, y, W - 2 * M - 20); }
+  head(T('Suggestions for next week', 'پیشنهاد برای هفتهٔ بعد'));
+  for (const line of r.advice) { g.fillStyle = '#14191d'; g.beginPath(); g.arc(X(R - 4), y - 5, 2.4, 0, 7); g.fill(); y = wrap(line, R - 18, y, W - 2 * M - 20); }
   text(REPORT_NOTE, R, H - 44, dim);
   return canvas;
 }
@@ -119,12 +121,12 @@ $('#pdfBtn').addEventListener('click', async () => {
   const canvas = await reportCanvas();
   const binary = atob(canvas.toDataURL('image/jpeg', .93).split(',')[1]);
   download('admetrics-weekly-report.pdf', pdfFromJpeg(Uint8Array.from(binary, ch => ch.charCodeAt(0)), canvas.width, canvas.height), 'application/pdf');
-  toast('فایل PDF دانلود شد.');
+  toast(T('PDF downloaded.', 'فایل PDF دانلود شد.'));
 });
 $('#csvBtn').addEventListener('click', () => {
-  const rows = [['کد', 'کمپین', 'کانال', 'دسته', 'هزینه (تومان)', 'نمایش', 'کلیک', 'عضو', 'CPA', 'ROAS'], ...reportData().channels.map(({ c, s }) => [c.id, c.name, c.channel, Engine.CATEGORIES[c.cat], Math.round(s.spend), Math.round(s.views), Math.round(s.clicks), Math.round(s.joins), Math.round(s.spend / s.joins), (s.value / s.spend).toFixed(2)])];
+  const rows = [[T('ID', 'کد'), T('Campaign', 'کمپین'), T('Channel', 'کانال'), T('Category', 'دسته'), T('Spend (USD)', 'هزینه (تومان)'), T('Views', 'نمایش'), T('Clicks', 'کلیک'), T('Members', 'عضو'), 'CPA', 'ROAS'], ...reportData().channels.map(({ c, s }) => [c.id, c.name, c.channel, Engine.CATEGORIES[c.cat], T((s.spend / TOMAN_PER_USD).toFixed(2), Math.round(s.spend)), Math.round(s.views), Math.round(s.clicks), Math.round(s.joins), T((s.spend / s.joins / TOMAN_PER_USD).toFixed(2), Math.round(s.spend / s.joins)), (s.value / s.spend).toFixed(2)])];
   download('admetrics-weekly-report.csv', ['\ufeff', rows.map(r => r.map(v => `"${v}"`).join(',')).join('\r\n')], 'text/csv');
-  toast('فایل CSV دانلود شد؛ با اکسل باز می‌شود.');
+  toast(T('CSV downloaded. You can open it in Excel.', 'فایل CSV دانلود شد؛ با اکسل باز می‌شود.'));
 });
 
 /* ---------- start ---------- */

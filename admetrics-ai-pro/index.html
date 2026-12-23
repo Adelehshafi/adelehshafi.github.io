@@ -1,18 +1,26 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AdMetrics AI Pro | اتوماسیون تبلیغات تلگرام</title>
-  <meta name="description" content="نمونهٔ تعاملی سامانهٔ اتوماسیون تلگرام ادز: تنظیم خودکار قیمت، جلوگیری از کلیک فیک و آزمایش قوانین روی داده‌های گذشته.">
+  <title>AdMetrics AI Pro | Telegram Ads Automation</title>
+  <meta name="description" content="Interactive demo of a Telegram Ads automation desk: automatic bids, fake-click protection, and rules tested on past data.">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#080b0e">
-  <meta property="og:title" content="AdMetrics AI Pro | اتوماسیون تبلیغات تلگرام">
-  <meta property="og:description" content="نمونهٔ تعاملی سامانهٔ اتوماسیون تلگرام ادز: تنظیم خودکار قیمت، جلوگیری از کلیک فیک و آزمایش قوانین روی داده‌های گذشته.">
+  <meta property="og:title" content="AdMetrics AI Pro | Telegram Ads Automation">
+  <meta property="og:description" content="Interactive demo of a Telegram Ads automation desk: automatic bids, fake-click protection, and rules tested on past data.">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="fa_IR">
   <meta property="og:url" content="https://adelehshafi.github.io/admetrics-ai-pro/">
   <meta property="og:image" content="https://adelehshafi.github.io/admetrics-ai-pro/docs/cover.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1317'/%3E%3Cpath d='M6 23l7-8 4 4 9-11' fill='none' stroke='%235fd3ea' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <script>/* Runs before anything is drawn: English by default, Persian with ?lang=fa or the button. */
+(() => {
+  let lang = new URLSearchParams(location.search).get('lang');
+  if (lang !== 'fa' && lang !== 'en') try { lang = localStorage.getItem('admetrics-lang'); } catch { /* storage is blocked */ }
+  if (lang === 'fa') Object.assign(document.documentElement, { lang: 'fa', dir: 'rtl' });
+})();</script>
   <style>
     :root {
       color-scheme: dark;
@@ -22,7 +30,9 @@
       --cyan-t: #5fd3ea; --green-t: #4fd6a4; --amber-t: #f3bd4d; --rose-t: #ff8fa6;
       --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Roboto Mono", "Liberation Mono", "DejaVu Sans Mono", Vazirmatn, monospace;
       --gap: 12px;
+      --forward: to right;
     }
+    [dir=rtl] { --forward: to left; }
     * { box-sizing: border-box; margin: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 150px; }
     body { background: var(--bg); color: var(--ink); font: 400 15px/1.75 Vazirmatn, Tahoma, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; padding-bottom: 88px; }
@@ -154,7 +164,7 @@
     .heat > button { height: 27px; border: 0; border-radius: 3px; padding: 0; background: var(--c); }
     .heat > button:hover { outline: 2px solid var(--ink); }
     .heat-key { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; color: var(--soft); }
-    .heat-key i { width: 130px; height: 9px; border-radius: 3px; background: linear-gradient(to left, #7fe3f5, #12a5c4, #0f3944); }
+    .heat-key i { width: 130px; height: 9px; border-radius: 3px; background: linear-gradient(var(--forward), #0f3944, #12a5c4, #7fe3f5); }
 
     /* campaigns */
     .roster { grid-template-columns: minmax(0, 2.3fr) minmax(330px, 1fr); align-items: start; margin-top: 0; }
@@ -184,8 +194,8 @@
     .bid-now { display: flex; align-items: baseline; justify-content: space-between; margin-top: 12px; }
     .bid-now b { font-size: 30px; font-weight: 750; }
     input[type=range] { appearance: none; width: 100%; height: 28px; background: none; margin: 4px 0; cursor: pointer; touch-action: pan-y; }
-    input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to left, var(--cyan) var(--p, 50%), var(--line) var(--p, 50%)); }
-    input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(to left, var(--cyan) var(--p, 50%), var(--line) var(--p, 50%)); }
+    input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(var(--forward), var(--cyan) var(--p, 50%), var(--line) var(--p, 50%)); }
+    input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(var(--forward), var(--cyan) var(--p, 50%), var(--line) var(--p, 50%)); }
     input[type=range]::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); border: 4px solid var(--cyan); margin-top: -8px; }
     input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--ink); border: 4px solid var(--cyan); }
     .outlook { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border-block: 1px solid var(--line); margin-top: 10px; }
@@ -378,6 +388,22 @@
       .paper-wrap { padding: 8px; } .paper { padding: 20px 14px; } .p-kpi { grid-template-columns: 1fr 1fr; } .paper h3 { font-size: 19px; }
       .toasts { inset-block-start: 12px; inset-inline: 12px; }
     }
+    /* English reads from left to right */
+    [dir=ltr] body { line-height: 1.6; }
+    [dir=ltr] .rule .say { line-height: 2.1; }
+    [dir=ltr] .ticker span { direction: ltr; }
+    [dir=ltr] .heat > span.day { direction: ltr; }
+    [dir=ltr] :is(.vs-bars, .p-bar) i { border-radius: 0 4px 4px 0; }
+    [dir=ltr] .camps tbody tr.sel { box-shadow: inset 3px 0 var(--cyan-t); }
+    [dir=ltr] :is(.camps, .steps) small { text-align: left; }
+    [dir=ltr] .camps td.n small { direction: ltr; }
+    [dir=ltr] .rule input.short { width: 4.6em; }
+    [dir=ltr] abbr::before { content: "("; } [dir=ltr] abbr::after { content: ")"; }
+    #langBtn { font-weight: 500; }
+    @media (max-width: 720px) {
+      [dir=ltr] .camps small { margin: 0 0 0 10px; }
+      .top-row .brand { margin-inline-end: auto; }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
     }
@@ -399,34 +425,35 @@
   </style>
 </head>
 <body>
-  <a class="skip" href="#main">رفتن به محتوای اصلی</a>
+  <a class="skip" href="#main">Skip to main content</a>
 
   <header class="top">
     <div class="top-row">
-      <a class="brand" href="#dashboard" aria-label="AdMetrics AI Pro، بالای صفحه">
+      <a class="brand" href="#dashboard" aria-label="AdMetrics AI Pro, top of page">
         <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23 11 14l5 5L28 7"/><path d="M4 28h24"/></svg>
         <span dir="ltr">AdMetrics <b>AI Pro</b></span>
       </a>
-      <nav class="nav" aria-label="بخش‌ها">
-        <a href="#dashboard">داشبورد</a>
-        <a href="#campaigns">کمپین‌ها</a>
-        <a href="#rules">قوانین</a>
-        <a href="#calculator">محاسبهٔ هدررفت</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#dashboard">Dashboard</a>
+        <a href="#campaigns">Campaigns</a>
+        <a href="#rules">Rules</a>
+        <a href="#calculator">Waste calculator</a>
       </nav>
-      <button class="btn" type="button" data-open="report"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg><span>گزارش هفتگی</span></button>
+      <button class="btn" type="button" id="langBtn" lang="fa">فارسی</button>
+      <button class="btn" type="button" data-open="report"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg><span>Weekly report</span></button>
     </div>
-    <div class="clock" role="group" aria-label="ساعت شبیه‌سازی">
-      <div class="clock-time"><b id="simTime">۲۰:۰۰</b><span id="simDate"></span></div>
+    <div class="clock" role="group" aria-label="Simulation clock">
+      <div class="clock-time"><b id="simTime"></b><span id="simDate"></span></div>
       <div class="clock-next">
-        <span>تنظیم بعدی قیمت: <b id="nextRun">۱۵ دقیقه</b></span>
+        <span>Next bid update: <b id="nextRun"></b></span>
         <i class="bar"><i id="nextBar"></i></i>
       </div>
       <div class="clock-ctl">
-        <button class="icon-btn" type="button" id="playBtn" aria-label="توقف ساعت"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /></svg></button>
-        <button class="mini" type="button" id="speedBtn" aria-pressed="false">سرعت ۵ برابر</button>
-        <button class="mini" type="button" id="nightBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><span>برو به نیمه‌شب</span></button>
+        <button class="icon-btn" type="button" id="playBtn" aria-label="Pause the clock"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1" /> <rect x="5" y="3" width="5" height="18" rx="1" /></svg></button>
+        <button class="mini" type="button" id="speedBtn" aria-pressed="false">5× speed</button>
+        <button class="mini" type="button" id="nightBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" /></svg><span>Skip to midnight</span></button>
       </div>
-      <div class="clock-fx">یورو <b id="fxRate"></b> تومان <span class="muted">نرخ نمونه</span></div>
+      <div class="clock-fx"><span>Euro</span> <b id="fxRate"></b> <span data-unit></span> <span class="muted">sample rate</span></div>
     </div>
     <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
   </header>
@@ -435,46 +462,46 @@
     <section id="dashboard" aria-labelledby="h-main">
       <div class="intro">
         <div>
-          <h1 id="h-main">بودجهٔ تبلیغات تلگرام را هر ۱۵ دقیقه تنظیم می‌کند و جلوی هدررفتش را می‌گیرد</h1>
-          <p>قیمت مزایده، کلیک‌های فیک و کانال‌های کم‌بازده زیر نظر ربات است و دلیل هر تصمیم همین‌جا نوشته می‌شود. <span class="sample">نسخهٔ نمایشی با دادهٔ شبیه‌سازی‌شده</span></p>
+          <h1 id="h-main">Adjusts your Telegram Ads bids every 15 minutes and stops wasted spend</h1>
+          <p>The bot watches bids, fake clicks, and weak channels, and explains every decision right here. <span class="sample">Demo with simulated data</span></p>
         </div>
         <div class="intro-act">
-          <button class="btn primary" type="button" id="heroAttack"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="M12 8v4" /> <path d="M12 16h.01" /></svg><span>حملهٔ کلیک فیک را ببینید</span></button>
-          <button class="btn" type="button" id="tourBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg><span>تور یک‌دقیقه‌ای</span></button>
+          <button class="btn primary" type="button" id="heroAttack"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="M12 8v4" /> <path d="M12 16h.01" /></svg><span>See a fake-click attack</span></button>
+          <button class="btn" type="button" id="tourBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" /> <circle cx="18" cy="19" r="3" /> <circle cx="6" cy="5" r="3" /></svg><span>One-minute tour</span></button>
         </div>
       </div>
 
       <div class="filters">
-        <div class="seg" role="group" aria-label="بازهٔ زمانی" id="rangeSeg">
-          <button type="button" data-range="1">امروز</button>
-          <button type="button" data-range="3">۳ روز گذشته</button>
-          <button type="button" data-range="7" aria-pressed="true">این هفته</button>
+        <div class="seg" role="group" aria-label="Time range" id="rangeSeg">
+          <button type="button" data-range="1">Last 24 hours</button>
+          <button type="button" data-range="3">Last 3 days</button>
+          <button type="button" data-range="7" aria-pressed="true">Last 7 days</button>
         </div>
         <span class="muted" id="rangeLabel"></span>
       </div>
 
       <div class="kpis">
         <article class="kpi">
-          <h2>بودجهٔ کل فعال</h2>
-          <p class="kpi-v"><b id="kBudget"></b> <small>تومان</small></p>
+          <h2>Total active budget</h2>
+          <p class="kpi-v"><b id="kBudget"></b> <small data-unit></small></p>
           <div class="meter" id="kMeter"><i></i></div>
           <p class="kpi-n" id="kBudgetNote"></p>
         </article>
         <article class="kpi">
-          <h2>میانگین هزینهٔ هر عضو <abbr title="Cost per Acquisition">CPA</abbr></h2>
-          <p class="kpi-v"><b id="kCpa"></b> <small>تومان</small></p>
+          <h2>Average cost per member <abbr title="Cost per Acquisition">CPA</abbr></h2>
+          <p class="kpi-v"><b id="kCpa"></b> <small data-unit></small></p>
           <svg class="spark" id="sCpa" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"></svg>
           <p class="kpi-n" id="kCpaNote"></p>
         </article>
         <article class="kpi">
-          <h2>بودجهٔ نجات‌یافته از کلیک نامعتبر</h2>
-          <p class="kpi-v"><b id="kSaved"></b> <small>تومان</small></p>
+          <h2>Budget saved from invalid clicks</h2>
+          <p class="kpi-v"><b id="kSaved"></b> <small data-unit></small></p>
           <svg class="spark" id="sSaved" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"></svg>
           <p class="kpi-n" id="kSavedNote"></p>
         </article>
         <article class="kpi">
-          <h2>نرخ کلیک <abbr title="Click-Through Rate">CTR</abbr></h2>
-          <p class="kpi-v"><b id="kCtr"></b><small>٪</small></p>
+          <h2>Click-through rate <abbr title="Click-Through Rate">CTR</abbr></h2>
+          <p class="kpi-v"><b id="kCtr"></b><small>%</small></p>
           <svg class="spark" id="sCtr" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"></svg>
           <p class="kpi-n" id="kCtrNote"></p>
         </article>
@@ -484,30 +511,30 @@
         <article class="panel chart-panel">
           <header>
             <div><h2 id="chartTitle"></h2><p class="muted" id="chartSub"></p></div>
-            <button class="mini" type="button" id="tableBtn" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18" /> <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M3 15h18" /></svg><span>جدول</span></button>
+            <button class="mini" type="button" id="tableBtn" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18" /> <rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M3 9h18" /> <path d="M3 15h18" /></svg><span>Table</span></button>
           </header>
-          <div class="seg metric" role="group" aria-label="شاخص نمودار" id="metricSeg">
-            <button type="button" data-metric="views" aria-pressed="true"><i style="--c:var(--cyan)"></i>نمایش</button>
-            <button type="button" data-metric="clicks"><i style="--c:var(--violet)"></i>کلیک</button>
-            <button type="button" data-metric="joins"><i style="--c:var(--green)"></i>عضویت</button>
-            <button type="button" data-metric="cpa"><i style="--c:var(--amber)"></i>هزینهٔ هر عضو</button>
+          <div class="seg metric" role="group" aria-label="Chart metric" id="metricSeg">
+            <button type="button" data-metric="views" aria-pressed="true"><i style="--c:var(--cyan)"></i>Views</button>
+            <button type="button" data-metric="clicks"><i style="--c:var(--violet)"></i>Clicks</button>
+            <button type="button" data-metric="joins"><i style="--c:var(--green)"></i>Joins</button>
+            <button type="button" data-metric="cpa"><i style="--c:var(--amber)"></i>Cost per member</button>
           </div>
-          <div class="canvas" id="mainWrap"><canvas id="mainChart" role="img" aria-label="نمودار روند شاخص انتخاب‌شده"></canvas></div>
+          <div class="canvas" id="mainWrap"><canvas id="mainChart" role="img" aria-label="Trend of the selected metric"></canvas></div>
           <div class="table-view" id="mainTable" hidden tabindex="0"></div>
         </article>
         <article class="panel feed-panel">
-          <header><div><h2>تصمیم‌های ربات</h2><p class="muted">چه کرد و چرا</p></div></header>
-          <ol class="feed" id="feed" tabindex="0" aria-label="آخرین تصمیم‌ها"></ol>
+          <header><div><h2>Bot decisions</h2><p class="muted">What it did and why</p></div></header>
+          <ol class="feed" id="feed" tabindex="0" aria-label="Latest decisions"></ol>
         </article>
       </div>
 
       <div class="split even">
         <article class="panel">
-          <header><div><h2>با ربات و بدون ربات</h2><p class="muted">همان هفته، همان کانال‌ها، همان بازار</p></div></header>
+          <header><div><h2>With and without the bot</h2><p class="muted">Same week, same channels, same market</p></div></header>
           <div id="versus"></div>
         </article>
         <article class="panel">
-          <header><div><h2>چه ساعتی عضو می‌آید؟</h2><p class="muted">عضویت از هر ۱۰۰۰ نمایش، ۷ روز گذشته</p></div></header>
+          <header><div><h2>When do people join?</h2><p class="muted">Joins per 1,000 views, last 7 days</p></div></header>
           <div id="heat"></div>
         </article>
       </div>
@@ -515,25 +542,25 @@
 
     <section id="campaigns" aria-labelledby="h-camp">
       <div class="sec-head">
-        <div><h2 id="h-camp">کمپین‌ها و قیمت هر کانال</h2><p class="muted">روی هر ردیف بزنید تا قیمتش را دستی تغییر دهید و اثرش را قبل از خرج‌کردن ببینید.</p></div>
-        <div class="seg" role="group" aria-label="دستهٔ کانال" id="catSeg">
-          <button type="button" data-cat="all" aria-pressed="true">همه</button>
-          <button type="button" data-cat="finance">مالی</button>
-          <button type="button" data-cat="tech">فناوری</button>
-          <button type="button" data-cat="auto">خودرو</button>
-          <button type="button" data-cat="news">اخبار</button>
+        <div><h2 id="h-camp">Campaigns and channel bids</h2><p class="muted">Select a row to change its bid by hand and see the effect before you spend anything.</p></div>
+        <div class="seg" role="group" aria-label="Channel category" id="catSeg">
+          <button type="button" data-cat="all" aria-pressed="true">All</button>
+          <button type="button" data-cat="finance">Finance</button>
+          <button type="button" data-cat="tech">Tech</button>
+          <button type="button" data-cat="auto">Auto</button>
+          <button type="button" data-cat="news">News</button>
         </div>
       </div>
       <div class="split roster">
         <div class="panel flush">
           <table class="camps">
-            <caption class="sr">فهرست کمپین‌ها</caption>
+            <caption class="sr">Campaign list</caption>
             <thead><tr>
-              <th scope="col">کمپین</th><th scope="col">کانال مقصد</th><th scope="col">وضعیت</th>
+              <th scope="col">Campaign</th><th scope="col">Target channel</th><th scope="col">Status</th>
               <th scope="col" class="n"><button type="button" data-sort="cpm">CPM</button></th>
               <th scope="col" class="n"><button type="button" data-sort="cpa">CPA</button></th>
               <th scope="col" class="n"><button type="button" data-sort="roas">ROAS</button></th>
-              <th scope="col">Auto-Pilot</th>
+              <th scope="col">Autopilot</th>
             </tr></thead>
             <tbody id="campRows"></tbody>
           </table>
@@ -544,28 +571,28 @@
 
     <section id="rules" aria-labelledby="h-rules">
       <div class="sec-head">
-        <div><h2 id="h-rules">قوانین هوشمند ربات</h2><p class="muted">عددها را عوض کنید یا قانون را خاموش کنید. هر تغییر همان لحظه روی ۷ روز گذشته آزمایش می‌شود.</p></div>
+        <div><h2 id="h-rules">Smart bot rules</h2><p class="muted">Change the numbers or turn a rule off. Every change is tested on the past 7 days right away.</p></div>
       </div>
       <div class="split rules-split">
         <div>
           <ul class="rules" id="ruleList"></ul>
           <form class="builder" id="builder">
-            <h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg>قانون خودتان را بسازید</h3>
+            <h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg>Build your own rule</h3>
             <div class="sentence">
-              <span>اگر</span>
-              <select name="metric" aria-label="شاخص"><option value="cpa">CPA</option><option value="joinRate">نرخ عضویت</option><option value="ctr">CTR</option><option value="cpm">CPM</option><option value="roas">ROAS</option></select>
-              <select name="op" aria-label="شرط"><option value="gt">بیشتر از</option><option value="lt">کمتر از</option></select>
-              <input name="value" inputmode="decimal" aria-label="مقدار" value="۸۰٬۰۰۰"><span id="unit">تومان</span>
-              <span>شد، بعد از</span><input name="views" inputmode="numeric" aria-label="حداقل نمایش" value="۵۰۰"><span>نمایش،</span>
-              <select name="action" aria-label="کار"><option value="lower">CPM را کم کن</option><option value="raise">CPM را زیاد کن</option><option value="budget">بودجهٔ روزانه را زیاد کن</option><option value="pause">کمپین را متوقف کن</option></select>
-              <span id="amountBox"><input name="amount" inputmode="numeric" aria-label="درصد" value="۱۰"><span>درصد</span></span>
+              <span>If</span>
+              <select name="metric" aria-label="Metric"><option value="cpa">CPA</option><option value="joinRate">Join rate</option><option value="ctr">CTR</option><option value="cpm">CPM</option><option value="roas">ROAS</option></select>
+              <select name="op" aria-label="Condition"><option value="gt">is above</option><option value="lt">is below</option></select>
+              <input name="value" inputmode="decimal" aria-label="Value" value="0.30"><span id="unit">USD</span>
+              <span>after</span><input name="views" inputmode="numeric" aria-label="Minimum views" value="500"><span>views,</span>
+              <select name="action" aria-label="Action"><option value="lower">lower the CPM</option><option value="raise">raise the CPM</option><option value="budget">raise the daily budget</option><option value="pause">pause the campaign</option></select>
+              <span id="amountBox"><input name="amount" inputmode="numeric" aria-label="percent" value="10"><span>percent</span></span>
             </div>
-            <div class="builder-act"><button class="btn primary" type="submit">افزودن و آزمایش</button><p class="form-msg" id="builderMsg" role="status"></p></div>
+            <div class="builder-act"><button class="btn primary" type="submit">Add and test</button><p class="form-msg" id="builderMsg" role="status"></p></div>
           </form>
         </div>
         <aside class="panel backtest">
-          <header><div><h2>آزمایش روی ۷ روز گذشته</h2><p class="muted">قوانین فعلی شما در برابر مدیریت دستی</p></div></header>
-          <div class="canvas small"><canvas id="backChart" role="img" aria-label="هزینهٔ هر عضو در هفت روز، با قوانین فعلی و با مدیریت دستی"></canvas></div>
+          <header><div><h2>Backtest on the past 7 days</h2><p class="muted">Your current rules compared with manual management</p></div></header>
+          <div class="canvas small"><canvas id="backChart" role="img" aria-label="Cost per member over seven days, with the current rules and with manual management"></canvas></div>
           <div id="backTable"></div>
         </aside>
       </div>
@@ -574,16 +601,16 @@
     <section id="calculator" aria-labelledby="h-calc">
       <div class="panel calc">
         <div>
-          <h2 id="h-calc">ماهی چقدر از بودجهٔ شما هدر می‌رود؟</h2>
-          <p class="muted">عددهای خودتان را بگذارید. نتیجه یک برآورد ساده است، نه وعده.</p>
-          <label>بودجهٔ ماهانه <output id="cBudgetOut"></output><input type="range" id="cBudget" min="20" max="2000" step="10" value="300"></label>
-          <label>هزینهٔ فعلی هر عضو <output id="cCpaOut"></output><input type="range" id="cCpa" min="20" max="300" step="5" value="95"></label>
-          <label>سهم نمایش و کلیک نامعتبر <output id="cBotOut"></output><input type="range" id="cBot" min="0" max="40" step="1" value="15"></label>
-          <label>سهم خرج در ساعت ۰۰ تا ۰۷ <output id="cNightOut"></output><input type="range" id="cNight" min="0" max="40" step="1" value="12"></label>
+          <h2 id="h-calc">How much of your budget is wasted each month?</h2>
+          <p class="muted">Enter your own numbers. The result is a simple estimate, not a promise.</p>
+          <label>Monthly budget <output id="cBudgetOut"></output><input type="range" id="cBudget" min="20" max="2000" step="10" value="300"></label>
+          <label>Current cost per member <output id="cCpaOut"></output><input type="range" id="cCpa" min="20" max="300" step="5" value="95"></label>
+          <label>Share of invalid views and clicks <output id="cBotOut"></output><input type="range" id="cBot" min="0" max="40" step="1" value="15"></label>
+          <label>Share spent between midnight and 7 AM <output id="cNightOut"></output><input type="range" id="cNight" min="0" max="40" step="1" value="12"></label>
         </div>
         <div class="calc-out" aria-live="polite">
-          <p>برآورد هدررفت ماهانه</p>
-          <p class="big"><b id="cWaste"></b> <small>تومان</small></p>
+          <p>Estimated monthly waste</p>
+          <p class="big"><b id="cWaste"></b> <small data-unit></small></p>
           <p id="cJoins"></p>
           <dl id="cParts"></dl>
         </div>
@@ -592,21 +619,21 @@
   </main>
 
   <footer class="foot">
-    <p>AdMetrics AI Pro یک نمونه‌کار است. نام کمپین‌ها و کانال‌ها، نرخ ارز، آی‌پی‌ها و مسیرهای API ساختگی‌اند و هیچ درخواستی به تلگرام فرستاده نمی‌شود.</p>
-    <p><a href="https://github.com/Adelehshafi/adelehshafi.github.io/tree/main/admetrics-ai-pro">کد پروژه در گیت‌هاب</a><a href="https://adelehshafi.github.io/?lang=fa">نمونه‌کارهای دیگر</a></p>
+    <p>AdMetrics AI Pro is a portfolio piece. Campaign and channel names, exchange rates, IP addresses, and API paths are made up, and nothing is sent to Telegram.</p>
+    <p><a href="https://github.com/Adelehshafi/adelehshafi.github.io/tree/main/admetrics-ai-pro">Source code on GitHub</a><a href="https://adelehshafi.github.io/">More projects</a></p>
   </footer>
 
-  <button class="fab" type="button" data-open="console"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 11 2-2-2-2" /> <path d="M11 13h4" /> <rect width="18" height="18" x="3" y="3" rx="2" ry="2" /></svg><span>کنسول شبیه‌ساز ربات اتوماسیون، صف مزایده و لاگ خطاها</span></button>
+  <button class="fab" type="button" data-open="console"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 11 2-2-2-2" /> <path d="M11 13h4" /> <rect width="18" height="18" x="3" y="3" rx="2" ry="2" /></svg><span>Automation simulator, bid queue, and error log</span></button>
 
   <dialog class="console" id="console" aria-labelledby="h-console">
     <div class="dlg-head">
-      <h2 id="h-console">کنسول ربات</h2>
-      <div class="tabs" role="tablist" aria-label="بخش‌های کنسول">
-        <button role="tab" type="button" id="tab-sim" aria-controls="pane-sim" aria-selected="true">شبیه‌سازی بحران</button>
-        <button role="tab" type="button" id="tab-log" aria-controls="pane-log" aria-selected="false" tabindex="-1">لاگ زنده</button>
-        <button role="tab" type="button" id="tab-diff" aria-controls="pane-diff" aria-selected="false" tabindex="-1">کد قبل و بعد</button>
+      <h2 id="h-console">Bot console</h2>
+      <div class="tabs" role="tablist" aria-label="Console sections">
+        <button role="tab" type="button" id="tab-sim" aria-controls="pane-sim" aria-selected="true">Crisis simulator</button>
+        <button role="tab" type="button" id="tab-log" aria-controls="pane-log" aria-selected="false" tabindex="-1">Live log</button>
+        <button role="tab" type="button" id="tab-diff" aria-controls="pane-diff" aria-selected="false" tabindex="-1">Code before and after</button>
       </div>
-      <button class="icon-btn" type="button" data-close aria-label="بستن کنسول"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button>
+      <button class="icon-btn" type="button" data-close aria-label="Close console"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button>
     </div>
     <div class="pane sim" role="tabpanel" id="pane-sim" aria-labelledby="tab-sim">
       <div class="sim-list" id="simList"></div>
@@ -614,33 +641,33 @@
     </div>
     <div class="pane log-pane" role="tabpanel" id="pane-log" aria-labelledby="tab-log" hidden>
       <div class="log-bar">
-        <div class="seg" role="group" aria-label="نوع لاگ" id="logSeg">
-          <button type="button" data-log="all" aria-pressed="true">همه</button>
-          <button type="button" data-log="api">درخواست‌ها</button>
-          <button type="button" data-log="event">قوانین</button>
-          <button type="button" data-log="alert">هشدارها</button>
+        <div class="seg" role="group" aria-label="Log type" id="logSeg">
+          <button type="button" data-log="all" aria-pressed="true">All</button>
+          <button type="button" data-log="api">Requests</button>
+          <button type="button" data-log="event">Rules</button>
+          <button type="button" data-log="alert">Alerts</button>
         </div>
-        <input id="logSearch" type="search" placeholder="جستجو، مثلاً CMP-884" aria-label="جستجو در لاگ">
+        <input id="logSearch" type="search" placeholder="Search, e.g., CMP-884" aria-label="Search the log">
         <span class="log-stats" id="logStats"></span>
-        <button class="mini" type="button" id="logPause" aria-pressed="false">توقف پخش</button>
-        <button class="mini" type="button" id="logSave"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg><span>ذخیرهٔ فایل</span></button>
+        <button class="mini" type="button" id="logPause" aria-pressed="false">Pause log</button>
+        <button class="mini" type="button" id="logSave"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg><span>Save file</span></button>
       </div>
-      <div class="log" id="log" dir="ltr" tabindex="0" role="log" aria-live="off" aria-label="لاگ زندهٔ موتور قیمت"></div>
+      <div class="log" id="log" dir="ltr" tabindex="0" role="log" aria-live="off" aria-label="Live log of the bid engine"></div>
     </div>
     <div class="pane diff-pane" role="tabpanel" id="pane-diff" aria-labelledby="tab-diff" hidden>
-      <div class="seg" role="group" aria-label="موضوع" id="diffSeg"></div>
+      <div class="seg" role="group" aria-label="Topic" id="diffSeg"></div>
       <div id="diff"></div>
     </div>
   </dialog>
 
   <dialog class="report" id="report" aria-labelledby="h-report">
     <div class="dlg-head">
-      <h2 id="h-report">گزارش سلامت کمپین‌ها</h2>
+      <h2 id="h-report">Campaign health report</h2>
       <div class="dlg-act">
-        <button class="btn primary" type="button" id="pdfBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg><span>دانلود PDF</span></button>
-        <button class="btn" type="button" id="printBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></svg><span>چاپ</span></button>
-        <button class="btn" type="button" id="csvBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <line x1="3" x2="21" y1="9" y2="9" /> <line x1="3" x2="21" y1="15" y2="15" /> <line x1="9" x2="9" y1="9" y2="21" /> <line x1="15" x2="15" y1="9" y2="21" /></svg><span>اکسل</span></button>
-        <button class="icon-btn" type="button" data-close aria-label="بستن گزارش"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button>
+        <button class="btn primary" type="button" id="pdfBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3" /> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /> <path d="m7 10 5 5 5-5" /></svg><span>Download PDF</span></button>
+        <button class="btn" type="button" id="printBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></svg><span>Print</span></button>
+        <button class="btn" type="button" id="csvBtn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <line x1="3" x2="21" y1="9" y2="9" /> <line x1="3" x2="21" y1="15" y2="15" /> <line x1="9" x2="9" y1="9" y2="21" /> <line x1="15" x2="15" y1="9" y2="21" /></svg><span>Excel (CSV)</span></button>
+        <button class="icon-btn" type="button" data-close aria-label="Close report"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button>
       </div>
     </div>
     <div class="paper-wrap"><div class="paper" id="paper"></div></div>
@@ -648,11 +675,11 @@
 
   <div class="tour" id="tour" role="dialog" aria-labelledby="tourTitle" hidden>
     <p class="muted" id="tourStep"></p><h2 id="tourTitle"></h2><p id="tourText"></p>
-    <div><button class="btn primary" type="button" id="tourNext">بعدی</button><button class="btn" type="button" id="tourEnd">بستن</button></div>
+    <div><button class="btn primary" type="button" id="tourNext">Next</button><button class="btn" type="button" id="tourEnd">Close</button></div>
   </div>
   <div class="tip" id="tip" hidden></div>
   <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
-  <noscript>این نمونه برای اجرا به جاوااسکریپت نیاز دارد.</noscript>
+  <noscript>This demo needs JavaScript to run.</noscript>
 
   <!-- Chart.js 4, MIT licence, embedded so the page also works offline and behind blocked CDNs -->
   <script>/*!
@@ -706,18 +733,160 @@ const ICONS = {
 };
 const CODE = {
   "rate_limiter": {
-    "bad": "async def update_all(campaigns):\n    # همهٔ درخواست‌ها هم‌زمان و بدون صف\n    await asyncio.gather(*[\n        client.post(\n            f\"/campaigns/{c.id}/set-cpm\",\n            json={\"cpm\": c.new_cpm},\n        )\n        for c in campaigns\n    ])\n    # پاسخ ۴۲۹ اصلاً بررسی نمی‌شود؛ بخشی از\n    # قیمت‌ها قدیمی می‌ماند و کسی خبردار نمی‌شود",
+    "bad": "async def update_all(campaigns):\n    # every request at once, with no queue\n    await asyncio.gather(*[\n        client.post(\n            f\"/campaigns/{c.id}/set-cpm\",\n            json={\"cpm\": c.new_cpm},\n        )\n        for c in campaigns\n    ])\n    # 429 responses are never checked, so some\n    # bids stay outdated and nobody notices",
     "good": "TOKEN_BUCKET = \"\"\"\nlocal rate, capacity = tonumber(ARGV[1]), tonumber(ARGV[2])\nlocal t = redis.call('TIME')\nlocal now = tonumber(t[1]) + tonumber(t[2]) / 1000000\nlocal saved = redis.call('HMGET', KEYS[1], 'tokens', 'at')\nlocal tokens = tonumber(saved[1]) or capacity\nlocal at = tonumber(saved[2]) or now\ntokens = math.min(capacity, tokens + math.max(0, now - at) * rate)\nlocal wait = 0\nif tokens >= 1 then tokens = tokens - 1 else wait = (1 - tokens) / rate end\nredis.call('HSET', KEYS[1], 'tokens', tostring(tokens), 'at', tostring(now))\nredis.call('EXPIRE', KEYS[1], 3600)\nreturn tostring(wait)\n\"\"\"\n\n\nclass BidQueue:\n    def __init__(self, redis, api, rate=5, capacity=10, max_retries=5, sleep=asyncio.sleep):\n        self.redis, self.api, self.sleep = redis, api, sleep\n        self.rate, self.capacity, self.max_retries = rate, capacity, max_retries\n        self.jobs = asyncio.PriorityQueue()\n        self.order = 0\n\n    def add(self, job, priority):  # 0 = pause, 1 = lower bid, 2 = raise bid\n        self.order += 1\n        self.jobs.put_nowait((priority, self.order, job))\n\n    async def take_token(self):\n        while True:\n            args = (self.rate, self.capacity)\n            wait = float(await self.redis.eval(TOKEN_BUCKET, 1, \"ads:bucket\", *args))\n            if wait <= 0:\n                return\n            await self.sleep(wait)\n\n    async def send(self, job):\n        for attempt in range(self.max_retries):\n            await self.take_token()\n            response = await self.api(job)\n            if response.status_code != 429:\n                response.raise_for_status()\n                return response\n            backoff = random.uniform(0, min(60, 2 ** attempt))\n            await self.sleep(float(response.headers.get(\"Retry-After\", 0)) + backoff)\n        raise RuntimeError(f\"gave up on {job} after {self.max_retries} tries\")\n\n    async def drain(self):\n        while not self.jobs.empty():\n            _, _, job = self.jobs.get_nowait()\n            await self.send(job)"
   },
   "fx_guard": {
-    "bad": "EURO = 295_000  # آخرین بار کی عوض شد؟\n\n\ndef cost_in_toman(cost_eur):\n    return cost_eur * EURO\n\n\ndef should_pause(campaign):\n    cpa = cost_in_toman(campaign.spend) / campaign.joins\n    # با نرخ قدیمی، کمپین گران هنوز ارزان دیده می‌شود\n    return cpa > campaign.target_cpa",
+    "bad": "EURO = 295_000  # when was this last updated?\n\n\ndef cost_in_toman(cost_eur):\n    return cost_eur * EURO\n\n\ndef should_pause(campaign):\n    cpa = cost_in_toman(campaign.spend) / campaign.joins\n    # at an old rate, an expensive campaign still looks cheap\n    return cpa > campaign.target_cpa",
     "good": "MAX_JUMP = Decimal(\"0.05\")\nCACHE_SECONDS = 300\n\n\nclass RateLocked(Exception):\n    \"\"\"The new rate moved too far. A person has to confirm it.\"\"\"\n\n\nclass EuroRate:\n    def __init__(self, redis, fetch, alert):\n        self.redis, self.fetch, self.alert = redis, fetch, alert\n\n    async def current(self) -> Decimal:\n        cached = await self.redis.get(\"fx:eur:fresh\")\n        if cached:\n            return Decimal(cached.decode())\n\n        incoming = Decimal(str(await self.fetch()))\n        if incoming <= 0:\n            raise ValueError(\"exchange returned an empty rate\")\n\n        last = await self.redis.get(\"fx:eur:last_safe\")\n        if last:\n            safe = Decimal(last.decode())\n            change = abs(incoming - safe) / safe\n            if change > MAX_JUMP:\n                await self.alert(f\"EUR moved {change:.1%}, automation is on hold\")\n                raise RateLocked(f\"{safe} -> {incoming}\")\n\n        await self.confirm(incoming)\n        return incoming\n\n    async def confirm(self, rate: Decimal) -> None:\n        await self.redis.set(\"fx:eur:last_safe\", str(rate))\n        await self.redis.set(\"fx:eur:fresh\", str(rate), ex=CACHE_SECONDS)"
   },
   "tehran_time": {
-    "bad": "def conversions_today(db):\n    # ساعت سرور آلمان است، نه تهران\n    today = datetime.now().date()\n    return db.scalar(\n        \"SELECT count(*) FROM joins \"\n        \"WHERE date(created_at) = :day\",\n        {\"day\": today},\n    )\n    # عضویت‌های اول بامداد تهران\n    # در گزارش روز قبل می‌نشینند",
+    "bad": "def conversions_today(db):\n    # the server clock is in Germany, not Tehran\n    today = datetime.now().date()\n    return db.scalar(\n        \"SELECT count(*) FROM joins \"\n        \"WHERE date(created_at) = :day\",\n        {\"day\": today},\n    )\n    # joins just after midnight in Tehran\n    # land in the previous day's report",
     "good": "from datetime import date, datetime, time, timedelta, timezone\nfrom zoneinfo import ZoneInfo\n\nTEHRAN = ZoneInfo(\"Asia/Tehran\")\n\n\ndef tehran_day(moment: datetime) -> date:\n    if moment.tzinfo is None:\n        raise ValueError(\"store event times with a timezone\")\n    return moment.astimezone(TEHRAN).date()\n\n\ndef day_bounds_utc(day: date) -> tuple[datetime, datetime]:\n    \"\"\"Start and end of a Tehran day in UTC, for the database query.\"\"\"\n    start = datetime.combine(day, time.min, TEHRAN)\n    end = datetime.combine(day + timedelta(days=1), time.min, TEHRAN)\n    return start.astimezone(timezone.utc), end.astimezone(timezone.utc)\n\n\ndef conversions_per_day(moments: list[datetime]) -> Counter:\n    return Counter(tehran_day(m) for m in moments)"
   }
 };
+const FA = {
+  "Skip to main content": "رفتن به محتوای اصلی",
+  "AdMetrics AI Pro, top of page": "AdMetrics AI Pro، بالای صفحه",
+  "Sections": "بخش‌ها",
+  "Dashboard": "داشبورد",
+  "Campaigns": "کمپین‌ها",
+  "Rules": "قوانین",
+  "Waste calculator": "محاسبهٔ هدررفت",
+  "Weekly report": "گزارش هفتگی",
+  "Simulation clock": "ساعت شبیه‌سازی",
+  "Next bid update:": "تنظیم بعدی قیمت:",
+  "Pause the clock": "توقف ساعت",
+  "5× speed": "سرعت ۵ برابر",
+  "Skip to midnight": "برو به نیمه‌شب",
+  "Euro": "یورو",
+  "sample rate": "نرخ نمونه",
+  "Adjusts your Telegram Ads bids every 15 minutes and stops wasted spend": "بودجهٔ تبلیغات تلگرام را هر ۱۵ دقیقه تنظیم می‌کند و جلوی هدررفتش را می‌گیرد",
+  "The bot watches bids, fake clicks, and weak channels, and explains every decision right here.": "قیمت مزایده، کلیک‌های فیک و کانال‌های کم‌بازده زیر نظر ربات است و دلیل هر تصمیم همین‌جا نوشته می‌شود.",
+  "Demo with simulated data": "نسخهٔ نمایشی با دادهٔ شبیه‌سازی‌شده",
+  "See a fake-click attack": "حملهٔ کلیک فیک را ببینید",
+  "One-minute tour": "تور یک‌دقیقه‌ای",
+  "Time range": "بازهٔ زمانی",
+  "Last 24 hours": "امروز",
+  "Last 3 days": "۳ روز گذشته",
+  "Last 7 days": "این هفته",
+  "Total active budget": "بودجهٔ کل فعال",
+  "Average cost per member": "میانگین هزینهٔ هر عضو",
+  "Budget saved from invalid clicks": "بودجهٔ نجات‌یافته از کلیک نامعتبر",
+  "Click-through rate": "نرخ کلیک",
+  "Table": "جدول",
+  "Chart metric": "شاخص نمودار",
+  "Views": "نمایش",
+  "Clicks": "کلیک",
+  "Joins": "عضویت",
+  "Cost per member": "هزینهٔ هر عضو",
+  "Trend of the selected metric": "نمودار روند شاخص انتخاب‌شده",
+  "Bot decisions": "تصمیم‌های ربات",
+  "What it did and why": "چه کرد و چرا",
+  "Latest decisions": "آخرین تصمیم‌ها",
+  "With and without the bot": "با ربات و بدون ربات",
+  "Same week, same channels, same market": "همان هفته، همان کانال‌ها، همان بازار",
+  "When do people join?": "چه ساعتی عضو می‌آید؟",
+  "Joins per 1,000 views, last 7 days": "عضویت از هر ۱۰۰۰ نمایش، ۷ روز گذشته",
+  "Campaigns and channel bids": "کمپین‌ها و قیمت هر کانال",
+  "Select a row to change its bid by hand and see the effect before you spend anything.": "روی هر ردیف بزنید تا قیمتش را دستی تغییر دهید و اثرش را قبل از خرج‌کردن ببینید.",
+  "Channel category": "دستهٔ کانال",
+  "All": "همه",
+  "Finance": "مالی",
+  "Tech": "فناوری",
+  "Auto": "خودرو",
+  "News": "اخبار",
+  "Campaign list": "فهرست کمپین‌ها",
+  "Campaign": "کمپین",
+  "Target channel": "کانال مقصد",
+  "Status": "وضعیت",
+  "Smart bot rules": "قوانین هوشمند ربات",
+  "Change the numbers or turn a rule off. Every change is tested on the past 7 days right away.": "عددها را عوض کنید یا قانون را خاموش کنید. هر تغییر همان لحظه روی ۷ روز گذشته آزمایش می‌شود.",
+  "Build your own rule": "قانون خودتان را بسازید",
+  "If": "اگر",
+  "Metric": "شاخص",
+  "Join rate": "نرخ عضویت",
+  "Condition": "شرط",
+  "is above": "بیشتر از",
+  "is below": "کمتر از",
+  "Value": "مقدار",
+  "USD": "تومان",
+  "after": "شد، بعد از",
+  "Minimum views": "حداقل نمایش",
+  "views,": "نمایش،",
+  "Action": "کار",
+  "lower the CPM": "CPM را کم کن",
+  "raise the CPM": "CPM را زیاد کن",
+  "raise the daily budget": "بودجهٔ روزانه را زیاد کن",
+  "pause the campaign": "کمپین را متوقف کن",
+  "percent": "درصد",
+  "Add and test": "افزودن و آزمایش",
+  "Backtest on the past 7 days": "آزمایش روی ۷ روز گذشته",
+  "Your current rules compared with manual management": "قوانین فعلی شما در برابر مدیریت دستی",
+  "Cost per member over seven days, with the current rules and with manual management": "هزینهٔ هر عضو در هفت روز، با قوانین فعلی و با مدیریت دستی",
+  "How much of your budget is wasted each month?": "ماهی چقدر از بودجهٔ شما هدر می‌رود؟",
+  "Enter your own numbers. The result is a simple estimate, not a promise.": "عددهای خودتان را بگذارید. نتیجه یک برآورد ساده است، نه وعده.",
+  "Monthly budget": "بودجهٔ ماهانه",
+  "Current cost per member": "هزینهٔ فعلی هر عضو",
+  "Share of invalid views and clicks": "سهم نمایش و کلیک نامعتبر",
+  "Share spent between midnight and 7 AM": "سهم خرج در ساعت ۰۰ تا ۰۷",
+  "Estimated monthly waste": "برآورد هدررفت ماهانه",
+  "AdMetrics AI Pro is a portfolio piece. Campaign and channel names, exchange rates, IP addresses, and API paths are made up, and nothing is sent to Telegram.": "AdMetrics AI Pro یک نمونه‌کار است. نام کمپین‌ها و کانال‌ها، نرخ ارز، آی‌پی‌ها و مسیرهای API ساختگی‌اند و هیچ درخواستی به تلگرام فرستاده نمی‌شود.",
+  "Source code on GitHub": "کد پروژه در گیت‌هاب",
+  "More projects": "نمونه‌کارهای دیگر",
+  "Automation simulator, bid queue, and error log": "کنسول شبیه‌ساز ربات اتوماسیون، صف مزایده و لاگ خطاها",
+  "Bot console": "کنسول ربات",
+  "Console sections": "بخش‌های کنسول",
+  "Crisis simulator": "شبیه‌سازی بحران",
+  "Live log": "لاگ زنده",
+  "Code before and after": "کد قبل و بعد",
+  "Close console": "بستن کنسول",
+  "Log type": "نوع لاگ",
+  "Requests": "درخواست‌ها",
+  "Alerts": "هشدارها",
+  "Search, e.g., CMP-884": "جستجو، مثلاً CMP-884",
+  "Search the log": "جستجو در لاگ",
+  "Pause log": "توقف پخش",
+  "Save file": "ذخیرهٔ فایل",
+  "Live log of the bid engine": "لاگ زندهٔ موتور قیمت",
+  "Topic": "موضوع",
+  "Campaign health report": "گزارش سلامت کمپین‌ها",
+  "Download PDF": "دانلود PDF",
+  "Print": "چاپ",
+  "Excel (CSV)": "اکسل",
+  "Close report": "بستن گزارش",
+  "Next": "بعدی",
+  "Close": "بستن",
+  "This demo needs JavaScript to run.": "این نمونه برای اجرا به جاوااسکریپت نیاز دارد.",
+  "%": "٪"
+};
+/* ---------- language: the page is written in English, fa.json has the Persian text ---------- */
+const isFa = document.documentElement.lang === 'fa';
+const T = (en, fa) => (isFa ? fa : en);
+if (isFa) {
+  document.title = 'AdMetrics AI Pro | اتوماسیون تبلیغات تلگرام';
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, node => (node.parentElement.closest('script, style') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT));
+  while (walk.nextNode()) {
+    const text = walk.currentNode.data, key = text.trim();
+    if (Object.hasOwn(FA, key)) walk.currentNode.data = text.replace(key, FA[key]);
+  }
+  for (const name of ['aria-label', 'placeholder', 'title']) {
+    document.querySelectorAll(`[${name}]`).forEach(el => { const key = el.getAttribute(name); if (Object.hasOwn(FA, key)) el.setAttribute(name, FA[key]); });
+  }
+}
+document.querySelectorAll('[data-unit]').forEach(el => { el.textContent = T('', 'تومان'); });
+{
+  const button = document.getElementById('langBtn');
+  button.textContent = T('فارسی', 'English');
+  button.lang = T('fa', 'en');
+  button.addEventListener('click', () => {
+    const next = T('fa', 'en'), url = new URL(location.href);
+    try { localStorage.setItem('admetrics-lang', next); } catch { /* the address below still carries the choice */ }
+    url.searchParams.set('lang', next);
+    location.replace(url);
+  });
+}
+
 /*
  * AdMetrics AI Pro: auction and automation engine.
  * Pure logic, no DOM. One step = 15 minutes. Noise is derived from the campaign and the step
@@ -733,23 +902,26 @@ const Engine = (() => {
   const MIN_BID = 0.3;
   const MAX_BID = 3;
 
-  const CATEGORIES = { finance: 'مالی', tech: 'فناوری', auto: 'خودرو', news: 'اخبار' };
+  /* The page has T from lang.js; the tests load this file alone and get English. */
+  const say = typeof T === 'function' ? T : en => en;
+
+  const CATEGORIES = { finance: say('Finance', 'مالی'), tech: say('Tech', 'فناوری'), auto: say('Auto', 'خودرو'), news: say('News', 'اخبار') };
 
   /* bid and market in euro per 1000 views; inv = views per step on offer; cr = joins per view;
      turn = the step where a channel burns out */
   const CAMPAIGNS = [
-    { id: 'CMP-881', name: 'عضوگیری تحلیل بازار', channel: 'اقتصاد روز', handle: '@eghtesad_rooz_demo', cat: 'finance', bid: 1.90, market: 1.15, inv: 170, cr: .0066, ctr: .049, value: 262000, bot: .13, audience: 61000, share: 1.15 },
-    { id: 'CMP-882', name: 'وبینار سرمایه‌گذاری', channel: 'بورس‌نامه', handle: '@boors_name_demo', cat: 'finance', bid: 2.20, market: 1.40, inv: 130, cr: .0071, ctr: .052, value: 291000, bot: .11, audience: 52000, share: 1.0 },
-    { id: 'CMP-883', name: 'خبرنامهٔ رمزارز', channel: 'خبر رمزارز', handle: '@crypto_news_demo', cat: 'finance', bid: 1.90, market: 1.30, inv: 230, cr: .0062, ctr: .061, value: 148000, bot: .24, audience: 48000, share: .8, turn: { step: 520, cr: .0013 } },
-    { id: 'CMP-884', name: 'دورهٔ هوش مصنوعی', channel: 'فناوری‌نگار', handle: '@fanavari_negar_demo', cat: 'tech', bid: 1.80, market: 1.05, inv: 120, cr: .0118, ctr: .068, value: 246000, bot: .08, audience: 21000, share: .55 },
-    { id: 'CMP-885', name: 'معرفی سرویس ابری', channel: 'کدنویس', handle: '@code_nevis_demo', cat: 'tech', bid: 2.10, market: 1.25, inv: 125, cr: .0068, ctr: .047, value: 252000, bot: .10, audience: 47000, share: .9 },
-    { id: 'CMP-886', name: 'فروش گجت ماه', channel: 'گجت‌لند', handle: '@gadget_land_demo', cat: 'tech', bid: 1.75, market: 1.10, inv: 165, cr: .0055, ctr: .043, value: 176000, bot: .16, audience: 66000, share: .9 },
-    { id: 'CMP-887', name: 'قیمت روز خودرو', channel: 'بازار خودرو', handle: '@bazar_khodro_demo', cat: 'auto', bid: 1.70, market: .95, inv: 135, cr: .0110, ctr: .059, value: 231000, bot: .09, audience: 98000, share: .6 },
-    { id: 'CMP-888', name: 'کارشناسی خودرو در محل', channel: 'فنی خودرو', handle: '@fanni_khodro_demo', cat: 'auto', bid: 1.85, market: 1.10, inv: 120, cr: .0064, ctr: .044, value: 214000, bot: .10, audience: 45000, share: .85 },
-    { id: 'CMP-889', name: 'بیمهٔ آنلاین خودرو', channel: 'رانندگان ایران', handle: '@ranandegan_demo', cat: 'auto', bid: 1.80, market: 1.12, inv: 150, cr: .0057, ctr: .038, value: 238000, bot: .14, audience: 58000, share: .9 },
-    { id: 'CMP-890', name: 'خبرنامهٔ صبحگاهی', channel: 'خبر امروز', handle: '@khabar_emrooz_demo', cat: 'news', bid: 1.60, market: .98, inv: 260, cr: .0063, ctr: .036, value: 108000, bot: .19, audience: 90000, share: 1.2 },
-    { id: 'CMP-891', name: 'پادکست هفتگی', channel: 'تیتر یک', handle: '@titr_yek_demo', cat: 'news', bid: 1.70, market: 1.04, inv: 190, cr: .0056, ctr: .041, value: 143000, bot: .15, audience: 84000, share: 1.0 },
-    { id: 'CMP-892', name: 'اپلیکیشن هواشناسی', channel: 'شهر خبر', handle: '@shahr_khabar_demo', cat: 'news', bid: 1.50, market: .92, inv: 180, cr: .0052, ctr: .039, value: 128000, bot: .17, audience: 78000, share: .85 }
+    { id: 'CMP-881', name: say('Market Analysis Sign-Ups', 'عضوگیری تحلیل بازار'), channel: say('Daily Economy', 'اقتصاد روز'), handle: '@eghtesad_rooz_demo', cat: 'finance', bid: 1.90, market: 1.15, inv: 170, cr: .0066, ctr: .049, value: 262000, bot: .13, audience: 61000, share: 1.15 },
+    { id: 'CMP-882', name: say('Investing Webinar', 'وبینار سرمایه‌گذاری'), channel: say('Stock Digest', 'بورس‌نامه'), handle: '@boors_name_demo', cat: 'finance', bid: 2.20, market: 1.40, inv: 130, cr: .0071, ctr: .052, value: 291000, bot: .11, audience: 52000, share: 1.0 },
+    { id: 'CMP-883', name: say('Crypto Newsletter', 'خبرنامهٔ رمزارز'), channel: say('Crypto News', 'خبر رمزارز'), handle: '@crypto_news_demo', cat: 'finance', bid: 1.90, market: 1.30, inv: 230, cr: .0062, ctr: .061, value: 148000, bot: .24, audience: 48000, share: .8, turn: { step: 520, cr: .0013 } },
+    { id: 'CMP-884', name: say('AI Course', 'دورهٔ هوش مصنوعی'), channel: say('Tech Writer', 'فناوری‌نگار'), handle: '@fanavari_negar_demo', cat: 'tech', bid: 1.80, market: 1.05, inv: 120, cr: .0118, ctr: .068, value: 246000, bot: .08, audience: 21000, share: .55 },
+    { id: 'CMP-885', name: say('Cloud Service Launch', 'معرفی سرویس ابری'), channel: say('Coder', 'کدنویس'), handle: '@code_nevis_demo', cat: 'tech', bid: 2.10, market: 1.25, inv: 125, cr: .0068, ctr: .047, value: 252000, bot: .10, audience: 47000, share: .9 },
+    { id: 'CMP-886', name: say('Gadget of the Month', 'فروش گجت ماه'), channel: say('Gadget Land', 'گجت‌لند'), handle: '@gadget_land_demo', cat: 'tech', bid: 1.75, market: 1.10, inv: 165, cr: .0055, ctr: .043, value: 176000, bot: .16, audience: 66000, share: .9 },
+    { id: 'CMP-887', name: say('Daily Car Prices', 'قیمت روز خودرو'), channel: say('Car Market', 'بازار خودرو'), handle: '@bazar_khodro_demo', cat: 'auto', bid: 1.70, market: .95, inv: 135, cr: .0110, ctr: .059, value: 231000, bot: .09, audience: 98000, share: .6 },
+    { id: 'CMP-888', name: say('On-Site Car Inspection', 'کارشناسی خودرو در محل'), channel: say('Car Tech', 'فنی خودرو'), handle: '@fanni_khodro_demo', cat: 'auto', bid: 1.85, market: 1.10, inv: 120, cr: .0064, ctr: .044, value: 214000, bot: .10, audience: 45000, share: .85 },
+    { id: 'CMP-889', name: say('Online Car Insurance', 'بیمهٔ آنلاین خودرو'), channel: say('Drivers’ Club', 'رانندگان ایران'), handle: '@ranandegan_demo', cat: 'auto', bid: 1.80, market: 1.12, inv: 150, cr: .0057, ctr: .038, value: 238000, bot: .14, audience: 58000, share: .9 },
+    { id: 'CMP-890', name: say('Morning Newsletter', 'خبرنامهٔ صبحگاهی'), channel: say('News Today', 'خبر امروز'), handle: '@khabar_emrooz_demo', cat: 'news', bid: 1.60, market: .98, inv: 260, cr: .0063, ctr: .036, value: 108000, bot: .19, audience: 90000, share: 1.2 },
+    { id: 'CMP-891', name: say('Weekly Podcast', 'پادکست هفتگی'), channel: say('Top Headline', 'تیتر یک'), handle: '@titr_yek_demo', cat: 'news', bid: 1.70, market: 1.04, inv: 190, cr: .0056, ctr: .041, value: 143000, bot: .15, audience: 84000, share: 1.0 },
+    { id: 'CMP-892', name: say('Weather App', 'اپلیکیشن هواشناسی'), channel: say('City News', 'شهر خبر'), handle: '@shahr_khabar_demo', cat: 'news', bid: 1.50, market: .92, inv: 180, cr: .0052, ctr: .039, value: 128000, bot: .17, audience: 78000, share: .85 }
   ];
   const SHARE_SUM = CAMPAIGNS.reduce((sum, c) => sum + c.share, 0);
 
@@ -826,7 +998,7 @@ const Engine = (() => {
     c.window = { views: 0, joins: 0 };
     c.changedAt = state.step;
     c.status = 'optimizing';
-    c.note = 'نسخهٔ تازه با مخاطب جدید';
+    c.note = say('New copy with a fresh audience', 'نسخهٔ تازه با مخاطب جدید');
     state.events.push({ type: 'rebuild', campaign: c.id, from: c.baseId, name: c.name });
   }
 
@@ -850,7 +1022,7 @@ const Engine = (() => {
       const value = metric[rule.metric](c.avg);
       if (rule.op === 'gt' ? value <= rule.value : value >= rule.value) continue;
       c.cooldown[rule.id] = state.step + 24;
-      const reason = 'قانون شما';
+      const reason = say('Your rule', 'قانون شما');
       if (rule.action === 'pause') { pause(state, c, reason, { cpa: metric.cpa(c.avg) }); return; }
       if (rule.action === 'budget') {
         c.budget = Math.min(c.baseBudget * 2.25, c.budget * (1 + rule.amount / 100));
@@ -901,7 +1073,7 @@ const Engine = (() => {
 
         if (c.window.views >= rules.burnout.views) {
           if (rules.burnout.on && c.window.joins < rules.burnout.joins) {
-            pause(state, c, 'بازدهی پایین', { views: c.window.views, joins: c.window.joins, cpa: metric.cpa(c.avg) });
+            pause(state, c, say('Low return', 'بازدهی پایین'), { views: c.window.views, joins: c.window.joins, cpa: metric.cpa(c.avg) });
           }
           c.window = { views: 0, joins: 0 };
         }
@@ -911,13 +1083,13 @@ const Engine = (() => {
           const fairCpa = c.avg.fairJoins > 0 ? c.avg.spend / c.avg.fairJoins : Infinity;
           const warm = c.avg.views > 300;
           if (c.auto && warm && hour % .5 === 0) {
-            if (fairCpa > TARGET_CPA * .95) setTarget(state, c, Math.max(c.market * .6, c.target * .97), 'CPA بالاتر از هدف', max);
-            else if (fairCpa < TARGET_CPA * .82 && hit.win < .72 && fill === 1) setTarget(state, c, c.target * 1.02, 'CPA پایین و جا برای رشد', max);
+            if (fairCpa > TARGET_CPA * .95) setTarget(state, c, Math.max(c.market * .6, c.target * .97), say('CPA above target', 'CPA بالاتر از هدف'), max);
+            else if (fairCpa < TARGET_CPA * .82 && hit.win < .72 && fill === 1) setTarget(state, c, c.target * 1.02, say('Low CPA with room to grow', 'CPA پایین و جا برای رشد'), max);
           }
           if (rules.scale.on && warm && !c.scaledToday && cpa < rules.scale.cpa && c.budget < c.baseBudget * 2.2) {
             c.budget = Math.min(c.baseBudget * 2.25, c.budget * (1 + rules.scale.boost / 100));
             c.scaledToday = true;
-            state.events.push({ type: 'budget', campaign: c.id, name: c.name, budget: c.budget, cpa, reason: 'کمپین برنده' });
+            state.events.push({ type: 'budget', campaign: c.id, name: c.name, budget: c.budget, cpa, reason: say('Winning campaign', 'کمپین برنده') });
           }
           if (rules.rebuild.on && c.seen > c.audience * rules.rebuild.frequency) rebuild(state, c);
           c.status = state.step - c.changedAt < 8 ? 'optimizing' : 'active';
@@ -996,10 +1168,17 @@ const Engine = (() => {
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 const icon = name => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
-const fa = (n, digits = 0) => Number(n).toLocaleString('fa-IR', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+const num = (n, digits = 0) => Number(n).toLocaleString(T('en-US', 'fa-IR'), { minimumFractionDigits: digits, maximumFractionDigits: digits });
 const roundTo = (n, unit) => Math.round(n / unit) * unit;
-const million = n => (n >= 1e9 ? `${fa(n / 1e9, 2)} میلیارد` : `${fa(n / 1e6, n < 1e7 ? 1 : 0)} میلیون`);
-const euro = n => `<span class="ltr">${fa(n, 2)} €</span>`;
+/* The engine counts in tomans. The English page shows US dollars at a fixed sample rate of $1.17 per euro. */
+const TOMAN_PER_USD = Engine.BASE_FX / 1.17;
+const usd = n => { const d = n / TOMAN_PER_USD, digits = d >= 100 ? 0 : 2; return `$${num(d, digits)}`; };
+const UNIT = T('', ' تومان');
+const PCT = T('%', '٪');
+const amount = (n, unit = 1) => (isFa ? num(roundTo(n, unit)) : usd(n));
+const million = n => (!isFa ? usd(n) : n >= 1e9 ? `${num(n / 1e9, 2)} میلیارد` : `${num(n / 1e6, n < 1e7 ? 1 : 0)} میلیون`);
+const rateText = n => (isFa ? num(n) : `$${num(n / TOMAN_PER_USD, 4)}`);
+const euro = n => `<span class="ltr">${T(`€${num(n, 2)}`, `${num(n, 2)} €`)}</span>`;
 const parseNumber = text => {
   const latin = String(text).replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
     .replace(/[٬,\s]/g, '').replace(/[٫/]/g, '.');
@@ -1023,13 +1202,14 @@ const tehranParts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZo
   .formatToParts(new Date()).map(p => [p.type, Number(p.value)]));
 const OPEN_AT = Date.UTC(tehranParts.year, tehranParts.month - 1, tehranParts.day, 16, 30);   // 20:00 in Tehran
 const dateFormat = options => {
-  const f = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { timeZone: 'Asia/Tehran', ...options });
+  const f = new Intl.DateTimeFormat(T('en-US', 'fa-IR-u-ca-persian'), { timeZone: 'Asia/Tehran', ...options });
   return ms => f.format(new Date(ms));
 };
-const fmtTime = dateFormat({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+const fmtTime = dateFormat(isFa ? { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' } : { hour: 'numeric', minute: '2-digit' });
 const fmtDay = dateFormat({ weekday: 'long', day: 'numeric', month: 'long' });
 const fmtDate = dateFormat({ day: 'numeric', month: 'long' });
-const fmtWeekday = dateFormat({ weekday: 'long' });
+const fmtWeekday = dateFormat({ weekday: T('short', 'long') });
+const hourText = h => (isFa ? num(h) : `${h % 12 || 12} ${h % 24 < 12 ? 'AM' : 'PM'}`);
 const fmtFull = dateFormat({ day: 'numeric', month: 'long', year: 'numeric' });
 const timeOf = step => OPEN_AT + (step - Engine.HISTORY) * QUARTER;
 
@@ -1055,7 +1235,7 @@ Chart.defaults.borderColor = css('--line');
 Chart.defaults.maintainAspectRatio = false;
 if (calm) Chart.defaults.animation = false; else Chart.defaults.animation.duration = 350;
 Object.assign(Chart.defaults.plugins.tooltip, {
-  rtl: true, textDirection: 'rtl', backgroundColor: '#1c262e', borderColor: css('--line-2'), borderWidth: 1, padding: 10, cornerRadius: 6,
+  rtl: isFa, textDirection: T('ltr', 'rtl'), backgroundColor: '#1c262e', borderColor: css('--line-2'), borderWidth: 1, padding: 10, cornerRadius: 6,
   titleColor: css('--soft'), titleFont: { weight: 500 }, bodyColor: css('--ink'), bodyFont: { size: 14, weight: 650 }, boxWidth: 12, boxHeight: 2, usePointStyle: false
 });
 Chart.defaults.plugins.legend.display = false;
@@ -1101,7 +1281,7 @@ Chart.register({
     ctx.fillStyle = css('--panel');
     ctx.fillRect(chartArea.left, y - 27, ctx.measureText(options.label).width + 14, 21);
     ctx.fillStyle = css('--ink');
-    ctx.direction = 'rtl';
+    ctx.direction = T('ltr', 'rtl');
     ctx.textAlign = 'left';
     ctx.fillText(options.label, chartArea.left + 6, y - 12);
     ctx.restore();
@@ -1110,23 +1290,23 @@ Chart.register({
 const lineSet = (label, data, color, extra = {}) => ({ label, data, borderColor: color, backgroundColor: color, borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, pointHoverBorderWidth: 2, pointHoverBorderColor: css('--panel'), cubicInterpolationMode: 'monotone', ...extra });
 const axes = (yTick, xExtra = {}, yExtra = {}) => ({
   x: { grid: { display: false }, border: { color: css('--line-2') }, ticks: { maxRotation: 0, autoSkipPadding: 18 }, ...xExtra },
-  y: { position: 'right', border: { display: false }, ticks: { callback: yTick, maxTicksLimit: 6 }, ...yExtra }
+  y: { position: T('left', 'right'), border: { display: false }, ticks: { callback: yTick, maxTicksLimit: 6 }, ...yExtra }
 });
 const hover = { mode: 'index', intersect: false };
 
-/* ---------- describing engine events in plain Persian ---------- */
+/* ---------- describing engine events in plain words ---------- */
 const nameOf = id => (state.campaigns.find(c => c.id === id || c.baseId === id) || {}).name || id;
 function describe(e) {
   switch (e.type) {
     case 'bid': return e.next < e.old
-      ? { icon: 'trending-down', tone: 'good', text: `قیمت «${e.name}» از ${euro(e.old)} به ${euro(e.next)} کم شد`, why: e.reason }
-      : { icon: 'trending-up', tone: '', text: `قیمت «${e.name}» از ${euro(e.old)} به ${euro(e.next)} زیاد شد`, why: e.reason };
-    case 'budget': return { icon: 'rocket', tone: 'good', text: `بودجهٔ روزانهٔ «${e.name}» به ${million(e.budget)} تومان رسید`, why: e.cpa ? `هر عضو فقط ${fa(roundTo(e.cpa, 100))} تومان تمام شده` : e.reason };
-    case 'pause': return { icon: 'octagon-x', tone: 'bad', text: `«${e.name}» متوقف شد`, why: e.views ? `${fa(e.views)} نمایش و فقط ${fa(e.joins, 1)} عضویت` : e.note };
-    case 'rebuild': return { icon: 'copy-plus', tone: 'good', text: `«${e.name}» با مخاطب تازه بازسازی شد`, why: 'مخاطب کمپین قبلی تمام شده بود' };
+      ? { icon: 'trending-down', tone: 'good', text: T(`Lowered the bid for “${e.name}” from ${euro(e.old)} to ${euro(e.next)}`, `قیمت «${e.name}» از ${euro(e.old)} به ${euro(e.next)} کم شد`), why: e.reason }
+      : { icon: 'trending-up', tone: '', text: T(`Raised the bid for “${e.name}” from ${euro(e.old)} to ${euro(e.next)}`, `قیمت «${e.name}» از ${euro(e.old)} به ${euro(e.next)} زیاد شد`), why: e.reason };
+    case 'budget': return { icon: 'rocket', tone: 'good', text: T(`Raised the daily budget for “${e.name}” to ${million(e.budget)}`, `بودجهٔ روزانهٔ «${e.name}» به ${million(e.budget)}${UNIT} رسید`), why: e.cpa ? T(`Each member cost only ${amount(e.cpa)}`, `هر عضو فقط ${amount(e.cpa, 100)}${UNIT} تمام شده`) : e.reason };
+    case 'pause': return { icon: 'octagon-x', tone: 'bad', text: T(`Paused “${e.name}”`, `«${e.name}» متوقف شد`), why: e.views ? T(`${num(e.views)} views and only ${num(e.joins, 1)} joins`, `${num(e.views)} نمایش و فقط ${num(e.joins, 1)} عضویت`) : e.note };
+    case 'rebuild': return { icon: 'copy-plus', tone: 'good', text: T(`Rebuilt “${e.name}” with a fresh audience`, `«${e.name}» با مخاطب تازه بازسازی شد`), why: T('The previous campaign had run out of audience', 'مخاطب کمپین قبلی تمام شده بود') };
     case 'night': return e.on
-      ? { icon: 'moon', tone: '', text: `قانون شبانه: همهٔ قیمت‌ها ${fa(e.cut)}٪ پایین آمد`, why: 'در این ساعت‌ها عضویت کم است' }
-      : { icon: 'timer', tone: '', text: 'قیمت‌ها به حالت روز برگشت', why: 'پایان بازهٔ شبانه' };
+      ? { icon: 'moon', tone: '', text: T(`Night rule: all bids lowered by ${num(e.cut)}%`, `قانون شبانه: همهٔ قیمت‌ها ${num(e.cut)}${PCT} پایین آمد`), why: T('Few people join during these hours', 'در این ساعت‌ها عضویت کم است') }
+      : { icon: 'timer', tone: '', text: T('Bids are back to daytime levels', 'قیمت‌ها به حالت روز برگشت'), why: T('The night period is over', 'پایان بازهٔ شبانه') };
     default: return { icon: e.icon || 'shield-check', tone: e.tone || '', text: e.text, why: e.why };
   }
 }
@@ -1141,10 +1321,10 @@ function addFeed(e, live) {
 
 /* ---------- dashboard ---------- */
 const METRICS = {
-  views: { title: 'نمایش تبلیغ', color: css('--cyan'), get: r => r.views, format: v => fa(v), tick: v => (v >= 1e4 ? `${fa(v / 1000)} هزار` : fa(v)) },
-  clicks: { title: 'کلیک', color: css('--violet'), get: r => r.clicks, format: v => fa(v), tick: v => fa(v) },
-  joins: { title: 'عضویت', color: css('--green'), get: r => r.joins, format: v => fa(v), tick: v => fa(v) },
-  cpa: { title: 'هزینهٔ هر عضو', color: css('--amber'), get: r => (r.joins ? r.spend / r.joins : 0), format: v => `${fa(roundTo(v, 100))} تومان`, tick: v => `${fa(v / 1000)} هزار` }
+  views: { title: T('Ad views', 'نمایش تبلیغ'), color: css('--cyan'), get: r => r.views, format: v => num(v), tick: v => (v >= 1e4 ? T(`${num(v / 1000)}K`, `${num(v / 1000)} هزار`) : num(v)) },
+  clicks: { title: T('Clicks', 'کلیک'), color: css('--violet'), get: r => r.clicks, format: v => num(v), tick: v => num(v) },
+  joins: { title: T('Joins', 'عضویت'), color: css('--green'), get: r => r.joins, format: v => num(v), tick: v => num(v) },
+  cpa: { title: T('Cost per member', 'هزینهٔ هر عضو'), color: css('--amber'), get: r => (r.joins ? r.spend / r.joins : 0), format: v => `${amount(v, 100)}${UNIT}`, tick: v => T(usd(v), `${num(v / 1000)} هزار`) }
 };
 const slice = (rows, days) => rows.slice(-days * Engine.STEPS_PER_DAY);
 function buckets(rows, days) {
@@ -1179,40 +1359,43 @@ function renderDashboard() {
   const total = Engine.sum(rows);
   const budget = Engine.WEEK_BUDGET * view.range / 7;
   const used = Math.min(100, total.spend / budget * 100);
+  /* whole dollars, so that spent and left add up to the budget shown */
+  const whole$ = n => T(Math.round(n / TOMAN_PER_USD) * TOMAN_PER_USD, n);
+  const left = Math.max(0, whole$(budget) - whole$(total.spend));
   const cpa = total.spend / total.joins;
   const gap = (1 - cpa / Engine.TARGET_CPA) * 100;
-  $('#kBudget').textContent = fa(roundTo(budget, 1e5));
+  $('#kBudget').textContent = amount(budget, 1e5);
   $('#kMeter i').style.width = `${used}%`;
-  $('#kBudgetNote').innerHTML = `<b class="good">${fa(used)}٪</b> مصرف بهینه، ${million(Math.max(0, budget - total.spend))} مانده`;
-  $('#kCpa').textContent = fa(roundTo(cpa, 100));
-  $('#kCpaNote').innerHTML = `<b class="${gap >= 0 ? 'good' : 'bad'}">${fa(Math.abs(gap))}٪ ${gap >= 0 ? 'ارزان‌تر' : 'گران‌تر'}</b> از هدف ${fa(Engine.TARGET_CPA)} تومانی`;
-  $('#kSaved').textContent = fa(roundTo(total.saved, 1e5));
-  $('#kSavedNote').innerHTML = `<b class="good">${fa(total.saved / (total.saved + total.bots) * 100)}٪</b> از هزینهٔ بات پیش از پرداخت بسته شد`;
-  $('#kCtr').textContent = fa(total.clicks / total.views * 100, 2);
-  $('#kCtrNote').innerHTML = `از هر ۱۰۰ کلیک <b>${fa(total.joins / total.clicks * 100, 1)}</b> عضویت`;
+  $('#kBudgetNote').innerHTML = `<b class="good">${num(used)}${PCT}</b>${T(` used, ${million(left)} left`, ` مصرف بهینه، ${million(left)} مانده`)}`;
+  $('#kCpa').textContent = amount(cpa, 100);
+  $('#kCpaNote').innerHTML = `<b class="${gap >= 0 ? 'good' : 'bad'}">${num(Math.abs(gap))}${PCT} ${gap >= 0 ? T('cheaper', 'ارزان‌تر') : T('more expensive', 'گران‌تر')}</b> ${T(`than the ${usd(Engine.TARGET_CPA)} target`, `از هدف ${amount(Engine.TARGET_CPA)} تومانی`)}`;
+  $('#kSaved').textContent = amount(total.saved, 1e5);
+  $('#kSavedNote').innerHTML = `<b class="good">${num(total.saved / (total.saved + total.bots) * 100)}${PCT}</b>${T(` of bot spend was blocked before payment`, ` از هزینهٔ بات پیش از پرداخت بسته شد`)}`;
+  $('#kCtr').textContent = num(total.clicks / total.views * 100, 2);
+  $('#kCtrNote').innerHTML = T(`<b>${num(total.joins / total.clicks * 100, 1)}</b> joins per 100 clicks`, `از هر ۱۰۰ کلیک <b>${num(total.joins / total.clicks * 100, 1)}</b> عضویت`);
   const data = buckets(state.totals, view.range);
   spark('#sCpa', data.map(METRICS.cpa.get), css('--amber'));
   spark('#sSaved', data.map(b => b.saved), css('--green'));
   spark('#sCtr', data.map(b => b.clicks / b.views), css('--violet'));
 
   const from = timeOf(rows[0].step), to = timeOf(rows[rows.length - 1].step + 1);
-  $('#rangeLabel').textContent = `از ${fmtDate(from)} ساعت ${fmtTime(from)} تا ${fmtDate(to)} ساعت ${fmtTime(to)}`;
+  $('#rangeLabel').textContent = T(`${fmtDate(from)}, ${fmtTime(from)} to ${fmtDate(to)}, ${fmtTime(to)}`, `از ${fmtDate(from)} ساعت ${fmtTime(from)} تا ${fmtDate(to)} ساعت ${fmtTime(to)}`);
   const m = METRICS[view.metric];
-  const each = { 1: 'هر نقطه یک ساعت', 3: 'هر نقطه ۳ ساعت', 7: 'هر نقطه ۶ ساعت' }[view.range];
-  $('#chartTitle').textContent = `روند ${m.title}`;
-  const whole = view.metric === 'cpa' ? `میانگین ${m.format(cpa)}` : `جمع ${m.format(total[view.metric])}`;
-  $('#chartSub').textContent = `${whole}، ${each}`;
+  const each = { 1: T('one point per hour', 'هر نقطه یک ساعت'), 3: T('one point every 3 hours', 'هر نقطه ۳ ساعت'), 7: T('one point every 6 hours', 'هر نقطه ۶ ساعت') }[view.range];
+  $('#chartTitle').textContent = T(`${m.title} over time`, `روند ${m.title}`);
+  const whole = view.metric === 'cpa' ? T(`Average ${m.format(cpa)}`, `میانگین ${m.format(cpa)}`) : T(`Total ${m.format(total[view.metric])}`, `جمع ${m.format(total[view.metric])}`);
+  $('#chartSub').textContent = T(`${whole}, ${each}`, `${whole}، ${each}`);
   mainChart.data.labels = data.map(b => bucketLabel(b.at, view.range));
   const set = mainChart.data.datasets[0];
   set.data = data.map(m.get);
   set.borderColor = m.color;
   set.backgroundColor = `${m.color}1a`;
   set.pointHoverBackgroundColor = m.color;
-  mainChart.options.plugins.refLine = view.metric === 'cpa' ? { value: Engine.TARGET_CPA, label: `هدف ${fa(Engine.TARGET_CPA)} تومان` } : {};
+  mainChart.options.plugins.refLine = view.metric === 'cpa' ? { value: Engine.TARGET_CPA, label: T(`Target ${amount(Engine.TARGET_CPA)}`, `هدف ${amount(Engine.TARGET_CPA)}${UNIT}`) } : {};
   mainChart.update();
   if (view.table) {
-    $('#mainTable').innerHTML = `<table class="data"><thead><tr><th>زمان</th><th>نمایش</th><th>کلیک</th><th>عضویت</th><th>CPA (تومان)</th></tr></thead><tbody>${data.map(b =>
-      `<tr><td>${bucketLabel(b.at, view.range)}</td><td>${fa(b.views)}</td><td>${fa(b.clicks)}</td><td>${fa(b.joins)}</td><td>${fa(roundTo(METRICS.cpa.get(b), 100))}</td></tr>`).join('')}</tbody></table>`;
+    $('#mainTable').innerHTML = `<table class="data"><thead><tr>${T(`<th>Time</th><th>Views</th><th>Clicks</th><th>Joins</th><th>CPA (USD)</th>`, `<th>زمان</th><th>نمایش</th><th>کلیک</th><th>عضویت</th><th>CPA (تومان)</th>`)}</tr></thead><tbody>${data.map(b =>
+      `<tr><td>${bucketLabel(b.at, view.range)}</td><td>${num(b.views)}</td><td>${num(b.clicks)}</td><td>${num(b.joins)}</td><td>${amount(METRICS.cpa.get(b), 100)}</td></tr>`).join('')}</tbody></table>`;
   }
   renderVersus(total);
   renderHeat();
@@ -1221,12 +1404,12 @@ function renderDashboard() {
 function renderVersus(mine) {
   const other = Engine.sum(slice(manual.totals, view.range));
   const rows = [
-    ['هزینهٔ هر عضو', mine.spend / mine.joins, other.spend / other.joins, v => `${fa(roundTo(v, 100))} تومان`],
-    ['عضو جدید', mine.joins, other.joins, v => `${fa(v)} نفر`],
-    ['کل هزینه', mine.spend, other.spend, v => `${million(v)} تومان`],
-    ['خرج روی بات', mine.bots, other.bots, v => `${million(v)} تومان`]
+    [T('Cost per member', 'هزینهٔ هر عضو'), mine.spend / mine.joins, other.spend / other.joins, v => `${amount(v, 100)}${UNIT}`],
+    [T('New members', 'عضو جدید'), mine.joins, other.joins, v => T(`${num(v)}`, `${num(v)} نفر`)],
+    [T('Total spend', 'کل هزینه'), mine.spend, other.spend, v => `${million(v)}${UNIT}`],
+    [T('Spent on bots', 'خرج روی بات'), mine.bots, other.bots, v => `${million(v)}${UNIT}`]
   ];
-  $('#versus').innerHTML = `<div class="legend"><span><i style="--c:var(--cyan)"></i>با AdMetrics</span><span><i style="--c:#5b6b76"></i>قیمت ثابت دستی</span></div>
+  $('#versus').innerHTML = `<div class="legend"><span><i style="--c:var(--cyan)"></i>${T(`With AdMetrics`, `با AdMetrics`)}</span><span><i style="--c:#5b6b76"></i>${T(`Fixed manual bids`, `قیمت ثابت دستی`)}</span></div>
     <dl class="vs">${rows.map(([label, a, b, f]) => {
       const top = Math.max(a, b);
       return `<div class="vs-row"><dt>${label}</dt><dd class="vs-bars" style="margin:0"><div><i style="--c:var(--cyan);width:${a / top * 62}%"></i><span><b>${f(a)}</b></span></div><div><i style="--c:#5b6b76;width:${b / top * 62}%"></i><span class="muted">${f(b)}</span></div></dd></div>`;
@@ -1235,7 +1418,7 @@ function renderVersus(mine) {
 }
 function versusLine(mine, other) {
   const cost = (1 - mine.spend / other.spend) * 100, joins = (mine.joins / other.joins - 1) * 100;
-  return `ربات ${fa(Math.abs(cost))}٪ ${cost >= 0 ? 'کمتر' : 'بیشتر'} خرج کرده و ${fa(Math.abs(joins))}٪ عضو ${joins >= 0 ? 'بیشتر' : 'کمتر'} آورده است.`;
+  return T(`The bot spent ${num(Math.abs(cost))}% ${cost >= 0 ? 'less' : 'more'} and brought in ${num(Math.abs(joins))}% ${joins >= 0 ? 'more' : 'fewer'} members.`, `ربات ${num(Math.abs(cost))}${PCT} ${cost >= 0 ? 'کمتر' : 'بیشتر'} خرج کرده و ${num(Math.abs(joins))}${PCT} عضو ${joins >= 0 ? 'بیشتر' : 'کمتر'} آورده است.`);
 }
 
 const HEAT = ['#0f3944', '#11505f', '#12677b', '#127e97', '#12a5c4', '#45c4de', '#7fe3f5'];
@@ -1255,7 +1438,7 @@ function renderHeat() {
   const rate = c => c.joins / c.views * 1000;
   const values = [...cells.values()].map(rate);
   const min = Math.min(...values), max = Math.max(...values);
-  let html = '<span></span>' + Array.from({ length: 12 }, (_, i) => `<span>${fa(i * 2)}</span>`).join('');
+  let html = '<span></span>' + Array.from({ length: 12 }, (_, i) => `<span>${T(`${i * 2 % 12 || 12}${i < 6 ? 'a' : 'p'}`, num(i * 2))}</span>`).join('');
   for (const day of days) {
     html += `<span class="day">${fmtWeekday(day * 86400000 + 4 * 3600000)}</span>`;
     for (let slot = 0; slot < 12; slot++) {
@@ -1263,14 +1446,14 @@ function renderHeat() {
       if (!cell) { html += '<span></span>'; continue; }
       const value = rate(cell);
       const color = HEAT[Math.min(6, Math.floor((value - min) / (max - min || 1) * 7))];
-      const tip = `${fmtWeekday(cell.at)} ساعت ${fa(slot * 2)} تا ${fa(slot * 2 + 2)}: ${fa(value, 1)} عضویت`;
+      const tip = T(`${fmtWeekday(cell.at)}, ${hourText(slot * 2)} to ${hourText(slot * 2 + 2)}: ${num(value, 1)} joins`, `${fmtWeekday(cell.at)} ساعت ${num(slot * 2)} تا ${num(slot * 2 + 2)}: ${num(value, 1)} عضویت`);
       html += `<button type="button" style="--c:${color}" data-tip="${tip}" aria-label="${tip}" tabindex="${slot === 0 ? 0 : -1}"></button>`;
     }
   }
   const box = $('#heat');
   if (box.contains(document.activeElement)) return;
-  box.innerHTML = `<div class="heat">${html}</div><div class="heat-key"><span>${fa(min, 1)}</span><i></i><span>${fa(max, 1)} عضویت از ۱۰۰۰ نمایش</span></div>
-    <p class="takeaway">از نیمه‌شب تا ۷ صبح عضویت تقریباً نصف می‌شود؛ قانون شبانه برای همین است.</p>`;
+  box.innerHTML = `<div class="heat">${html}</div><div class="heat-key"><span>${num(min, 1)}</span><i></i><span>${T(`${num(max, 1)} joins per 1,000 views`, `${num(max, 1)} عضویت از ۱۰۰۰ نمایش`)}</span></div>
+    <p class="takeaway">${T(`From midnight to 7 AM, joins drop by about half. That is what the night rule is for.`, `از نیمه‌شب تا ۷ صبح عضویت تقریباً نصف می‌شود؛ قانون شبانه برای همین است.`)}</p>`;
 }
 $('#heat').addEventListener('keydown', e => {
   const move = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 12, ArrowUp: -12 }[e.key];
@@ -1315,14 +1498,14 @@ $('#tableBtn').addEventListener('click', () => {
 
 /* ---------- campaigns ---------- */
 const STATUS = {
-  active: ['circle-check', 'good', 'فعال'],
-  optimizing: ['refresh-cw', 'warn', 'در حال بهینه‌سازی خودکار'],
-  paused: ['octagon-x', 'bad', 'متوقف به دلیل بازدهی پایین'],
-  frozen: ['snowflake', 'bad', 'توقف موقت، حملهٔ بات']
+  active: ['circle-check', 'good', T('Active', 'فعال')],
+  optimizing: ['refresh-cw', 'warn', T('Auto-optimizing', 'در حال بهینه‌سازی خودکار')],
+  paused: ['octagon-x', 'bad', T('Paused: low return', 'متوقف به دلیل بازدهی پایین')],
+  frozen: ['snowflake', 'bad', T('Frozen: bot attack', 'توقف موقت، حملهٔ بات')]
 };
 function statusHtml(c) {
   let [ic, tone, label] = STATUS[c.status];
-  if (c.status === 'paused' && c.note && c.note !== 'بازدهی پایین') label = `متوقف، ${c.note}`;
+  if (c.status === 'paused' && c.note && c.note !== T('Low return', 'بازدهی پایین')) label = T(`Paused: ${c.note}`, `متوقف، ${c.note}`);
   return `<span class="state"><span class="${tone}">${icon(ic)}</span>${label}</span>`;
 }
 function stats(c) {
@@ -1341,14 +1524,14 @@ function renderCampaigns() {
     <td><button type="button" class="camp-name">${c.name}</button><small>${c.id}</small></td>
     <td>${c.channel} <span class="muted">(${Engine.CATEGORIES[c.cat]})</span><small>${c.handle}</small></td>
     <td>${statusHtml(c)}</td>
-    <td class="n" data-l="CPM">${euro(s.cpm)}<small>${fa(roundTo(s.cpm * state.fx, 1000))} تومان</small></td>
-    <td class="n" data-l="CPA"><span class="${s.cpa <= Engine.TARGET_CPA ? '' : 'bad'}">${fa(roundTo(s.cpa, 100))}</span><small>تومان</small></td>
-    <td class="n" data-l="ROAS"><span class="ltr">${fa(s.roas, 1)}×</span></td>
-    <td><button type="button" class="switch" role="switch" aria-checked="${c.auto}" aria-label="حالت خودکار ${c.name}"></button></td></tr>`).join('');
+    <td class="n" data-l="CPM">${euro(s.cpm)}<small>${amount(s.cpm * state.fx, 1000)}${UNIT}</small></td>
+    <td class="n" data-l="CPA"><span class="${s.cpa <= Engine.TARGET_CPA ? '' : 'bad'}">${amount(s.cpa, 100)}</span><small>${UNIT}</small></td>
+    <td class="n" data-l="ROAS"><span class="ltr">${num(s.roas, 1)}×</span></td>
+    <td><button type="button" class="switch" role="switch" aria-checked="${c.auto}" aria-label="${T(`Autopilot for ${c.name}`, `حالت خودکار ${c.name}`)}"></button></td></tr>`).join('');
   if (focus) { const el = $(`tr[data-id="${focus[0]}"] .${focus[1]}`, body); if (el) el.focus(); }
   $('#ticker').innerHTML = [0, 1].map(() => state.campaigns.map(c => {
     const s = stats(c), good = s.cpa <= Engine.TARGET_CPA;
-    return `<span><b>${c.channel}</b> CPM ${euro(c.target)} <span class="${good ? 'up' : 'down'}" style="padding:0;border:0">${good ? '▲' : '▼'} CPA ${fa(roundTo(s.cpa, 100))}</span></span>`;
+    return `<span><b>${c.channel}</b> CPM ${euro(c.target)} <span class="${good ? 'up' : 'down'}" style="padding:0;border:0">${good ? '▲' : '▼'} CPA ${amount(s.cpa, 100)}</span></span>`;
   }).join('')).join('');
 }
 
@@ -1357,35 +1540,35 @@ const BID_POINTS = Array.from({ length: 28 }, (_, i) => +(.3 + i * .1).toFixed(2
 function renderBidder() {
   const c = selected();
   if (bidChart) bidChart.destroy();
-  $('#bidder').innerHTML = `<h2 id="bidName">${c.name}</h2><p class="muted">${c.channel}، دستهٔ ${Engine.CATEGORIES[c.cat]}</p><div id="bidState">${statusHtml(c)}</div>
-    <div class="bid-now"><span>قیمت هر ۱۰۰۰ نمایش</span><b id="bidOut"></b></div>
-    <input type="range" id="bidRange" min="0.3" max="3" step="0.01" value="${c.target}" aria-label="قیمت هر هزار نمایش به یورو">
-    <dl class="outlook"><div><dt>بازدید روزانه</dt><dd id="oViews"></dd></div><div><dt>شانس برد در مزایده</dt><dd id="oWin"></dd></div><div><dt>عضو جدید در روز</dt><dd id="oJoins"></dd></div><div><dt>هزینهٔ هر عضو</dt><dd id="oCpa"></dd></div></dl>
-    <p class="muted" style="margin-top:12px">بازدید روزانه در هر قیمت</p><div class="canvas" style="margin-top:4px"><canvas id="bidChart" role="img" aria-label="بازدید روزانهٔ پیش‌بینی‌شده در هر قیمت"></canvas></div>
-    <p class="hint" id="bidHint"></p><div class="bid-act"><button class="btn primary" type="button" id="bidApply">ثبت این قیمت</button><button class="btn" type="button" id="bidBest">بهترین قیمت را پیدا کن</button><button class="btn" type="button" id="bidResume" ${c.status === 'paused' ? '' : 'hidden'}>راه‌اندازی دوباره</button></div>`;
+  $('#bidder').innerHTML = `<h2 id="bidName">${c.name}</h2><p class="muted">${T(`${c.channel} · ${Engine.CATEGORIES[c.cat]}`, `${c.channel}، دستهٔ ${Engine.CATEGORIES[c.cat]}`)}</p><div id="bidState">${statusHtml(c)}</div>
+    <div class="bid-now"><span>${T(`Price per 1,000 views`, `قیمت هر ۱۰۰۰ نمایش`)}</span><b id="bidOut"></b></div>
+    <input type="range" id="bidRange" min="0.3" max="3" step="0.01" value="${c.target}" aria-label="${T(`Price per thousand views in euros`, `قیمت هر هزار نمایش به یورو`)}">
+    <dl class="outlook"><div>${T(`<dt>Daily views</dt>`, `<dt>بازدید روزانه</dt>`)}<dd id="oViews"></dd></div><div><dt>${T(`Chance of winning the auction`, `شانس برد در مزایده`)}</dt><dd id="oWin"></dd></div><div><dt>${T(`New members per day`, `عضو جدید در روز`)}</dt><dd id="oJoins"></dd></div><div>${T(`<dt>Cost per member</dt>`, `<dt>هزینهٔ هر عضو</dt>`)}<dd id="oCpa"></dd></div></dl>
+    <p class="muted" style="margin-top:12px">${T(`Daily views at each bid`, `بازدید روزانه در هر قیمت`)}</p><div class="canvas" style="margin-top:4px"><canvas id="bidChart" role="img" aria-label="${T(`Forecast daily views at each bid`, `بازدید روزانهٔ پیش‌بینی‌شده در هر قیمت`)}"></canvas></div>
+    <p class="hint" id="bidHint"></p><div class="bid-act"><button class="btn primary" type="button" id="bidApply">${T(`Set this bid`, `ثبت این قیمت`)}</button><button class="btn" type="button" id="bidBest">${T(`Find the best bid`, `بهترین قیمت را پیدا کن`)}</button><button class="btn" type="button" id="bidResume" ${c.status === 'paused' ? '' : 'hidden'}>${T(`Restart`, `راه‌اندازی دوباره`)}</button></div>`;
   const curve = BID_POINTS.map(b => ({ x: b, y: Engine.forecast(state, c, b, rules).views }));
   bidChart = new Chart($('#bidChart'), {
     type: 'line',
-    data: { datasets: [lineSet('بازدید روزانه', curve, css('--cyan'), { fill: true, backgroundColor: `${css('--cyan')}1a` }), { data: [], pointRadius: 6, pointHoverRadius: 7, pointBackgroundColor: css('--ink'), borderColor: css('--cyan'), pointBorderWidth: 3, showLine: false }] },
-    options: { interaction: hover, animation: false, scales: axes(v => fa(v), { type: 'linear', min: .3, max: 3, ticks: { callback: v => `${fa(v, 1)} €`, maxTicksLimit: 6 } }, { beginAtZero: true, ticks: { maxTicksLimit: 4, callback: v => fa(v) } }),
-      plugins: { tooltip: { filter: i => i.datasetIndex === 0, callbacks: { title: i => (i[0] ? `${fa(i[0].parsed.x, 2)} یورو` : ''), label: i => ` ${fa(i.parsed.y)} بازدید` } } } }
+    data: { datasets: [lineSet(T('Daily views', 'بازدید روزانه'), curve, css('--cyan'), { fill: true, backgroundColor: `${css('--cyan')}1a` }), { data: [], pointRadius: 6, pointHoverRadius: 7, pointBackgroundColor: css('--ink'), borderColor: css('--cyan'), pointBorderWidth: 3, showLine: false }] },
+    options: { interaction: hover, animation: false, scales: axes(v => num(v), { type: 'linear', min: .3, max: 3, ticks: { callback: v => T(`€${num(v, 1)}`, `${num(v, 1)} €`), maxTicksLimit: 6 } }, { beginAtZero: true, ticks: { maxTicksLimit: 4, callback: v => num(v) } }),
+      plugins: { tooltip: { filter: i => i.datasetIndex === 0, callbacks: { title: i => (i[0] ? T(`€${num(i[0].parsed.x, 2)}`, `${num(i[0].parsed.x, 2)} یورو`) : ''), label: i => T(` ${num(i.parsed.y)} views`, ` ${num(i.parsed.y)} بازدید`) } } } }
   });
   const range = $('#bidRange');
   const preview = () => {
     const bid = Number(range.value), f = Engine.forecast(state, c, bid, rules);
     range.style.setProperty('--p', `${(bid - .3) / 2.7 * 100}%`);
     $('#bidOut').innerHTML = euro(bid);
-    range.setAttribute('aria-valuetext', `${fa(bid, 2)} یورو`);
-    $('#oViews').textContent = fa(f.views);
-    $('#oWin').textContent = `${fa(f.win * 100)}٪`;
-    $('#oJoins').textContent = fa(f.joins, f.joins < 10 ? 1 : 0);
-    $('#oCpa').innerHTML = `<span class="${f.cpa > Engine.TARGET_CPA ? 'bad' : 'good'}">${fa(roundTo(f.cpa, 100))}</span> <small>تومان</small>`;
+    range.setAttribute('aria-valuetext', T(`€${num(bid, 2)}`, `${num(bid, 2)} یورو`));
+    $('#oViews').textContent = num(f.views);
+    $('#oWin').textContent = `${num(f.win * 100)}${PCT}`;
+    $('#oJoins').textContent = num(f.joins, f.joins < 10 ? 1 : 0);
+    $('#oCpa').innerHTML = `<span class="${f.cpa > Engine.TARGET_CPA ? 'bad' : 'good'}">${amount(f.cpa, 100)}</span> <small>${UNIT}</small>`;
     bidChart.data.datasets[1].data = [{ x: bid, y: f.views }];
     bidChart.update('none');
     const capped = f.spend > c.budget * .985;
-    $('#bidHint').textContent = rules.ceiling.on && bid > rules.ceiling.max ? `سقف مجاز ${fa(rules.ceiling.max, 2)} یورو است؛ ربات بالاتر از آن پیشنهاد نمی‌دهد.`
-      : capped ? 'بودجهٔ روزانه زودتر از پایان روز تمام می‌شود؛ قیمت بالاتر فقط بازدید را گران‌تر می‌کند.'
-        : f.cpa > Engine.TARGET_CPA ? 'با این قیمت، هر عضو از هدف گران‌تر تمام می‌شود.' : `هزینهٔ پیش‌بینی‌شدهٔ روز: ${million(f.spend)} تومان از ${million(c.budget)}.`;
+    $('#bidHint').textContent = rules.ceiling.on && bid > rules.ceiling.max ? T(`The ceiling is €${num(rules.ceiling.max, 2)}. The bot never bids above it.`, `سقف مجاز ${num(rules.ceiling.max, 2)} یورو است؛ ربات بالاتر از آن پیشنهاد نمی‌دهد.`)
+      : capped ? T('The daily budget runs out before the day ends, so a higher bid only makes views more expensive.', 'بودجهٔ روزانه زودتر از پایان روز تمام می‌شود؛ قیمت بالاتر فقط بازدید را گران‌تر می‌کند.')
+        : f.cpa > Engine.TARGET_CPA ? T('At this bid, each member costs more than the target.', 'با این قیمت، هر عضو از هدف گران‌تر تمام می‌شود.') : T(`Forecast spend for the day: ${million(f.spend)} of ${million(c.budget)}.`, `هزینهٔ پیش‌بینی‌شدهٔ روز: ${million(f.spend)}${UNIT} از ${million(c.budget)}.`);
     $('#bidApply').disabled = false;
   };
   range.addEventListener('input', preview);
@@ -1394,8 +1577,8 @@ function renderBidder() {
     c.target = bid;
     c.auto = false;
     logLine('api', 'POST', `/api/v2/telegram-ads/campaigns/${c.id}/set-cpm (new: ${bid.toFixed(2)}€, old: ${old.toFixed(2)}€) by: user`);
-    addFeed({ at: now(), icon: 'sliders-horizontal', text: `قیمت «${c.name}» دستی روی ${euro(bid)} رفت`, why: 'تصمیم شما؛ حالت خودکار این کمپین خاموش شد' }, true);
-    toast(`قیمت ثبت شد. ${c.name} حالا دستی است.`);
+    addFeed({ at: now(), icon: 'sliders-horizontal', text: T(`Bid for “${c.name}” set to ${euro(bid)} by hand`, `قیمت «${c.name}» دستی روی ${euro(bid)} رفت`), why: T('Your decision. Autopilot is now off for this campaign.', 'تصمیم شما؛ حالت خودکار این کمپین خاموش شد') }, true);
+    toast(T(`Bid saved. ${c.name} is now managed by hand.`, `قیمت ثبت شد. ${c.name} حالا دستی است.`));
     renderCampaigns();
   });
   $('#bidBest').addEventListener('click', () => {
@@ -1404,11 +1587,11 @@ function renderBidder() {
     const best = (ok.length ? ok : options).reduce((a, o) => (ok.length ? o.f.joins > a.f.joins * 1.002 : o.f.cpa < a.f.cpa) ? o : a);
     range.value = best.b;
     preview();
-    $('#bidHint').textContent = ok.length ? 'بیشترین عضو، با هزینه‌ای حداقل ۱۰٪ پایین‌تر از هدف. برای اعمال، قیمت را ثبت کنید.' : 'این کانال در هیچ قیمتی به هدف نمی‌رسد؛ این ارزان‌ترین حالت است.';
+    $('#bidHint').textContent = ok.length ? T('The most members at a cost at least 10% below the target. Select “Set this bid” to apply it.', 'بیشترین عضو، با هزینه‌ای حداقل ۱۰٪ پایین‌تر از هدف. برای اعمال، قیمت را ثبت کنید.') : T('This channel misses the target at every bid. This is the cheapest option.', 'این کانال در هیچ قیمتی به هدف نمی‌رسد؛ این ارزان‌ترین حالت است.');
   });
   $('#bidResume').addEventListener('click', () => {
     Object.assign(c, { status: 'active', note: '', window: { views: 0, joins: 0 }, changedAt: -99 });
-    toast(`${c.name} دوباره روشن شد. اگر باز هم کم‌بازده باشد، ربات قطعش می‌کند.`);
+    toast(T(`${c.name} is running again. If it still performs poorly, the bot will pause it.`, `${c.name} دوباره روشن شد. اگر باز هم کم‌بازده باشد، ربات قطعش می‌کند.`));
     renderCampaigns();
     renderBidder();
   });
@@ -1422,7 +1605,7 @@ $('#campRows').addEventListener('click', e => {
   if (e.target.closest('.switch')) {
     c.auto = !c.auto;
     logLine('event', 'EVENT', `autopilot_${c.auto ? 'enabled' : 'disabled'}: ${c.id}`);
-    toast(c.auto ? `${c.name}: ربات قیمت را تنظیم می‌کند.` : `${c.name}: قیمت ثابت می‌ماند تا خودتان عوضش کنید.`);
+    toast(c.auto ? T(`${c.name}: the bot now adjusts the bid.`, `${c.name}: ربات قیمت را تنظیم می‌کند.`) : T(`${c.name}: the bid stays fixed until you change it.`, `${c.name}: قیمت ثابت می‌ماند تا خودتان عوضش کنید.`));
     renderCampaigns();
     return;
   }
@@ -1452,37 +1635,47 @@ $('.camps thead').addEventListener('click', e => {
 /* ---------- rules ---------- */
 const field = (rule, key, label, short) => `<input data-rule="${rule}" data-key="${key}" class="${short ? 'short' : ''}" inputmode="decimal" aria-label="${label}">`;
 const RULE_CARDS = [
-  { id: 'night', icon: 'moon', title: 'قانون شبانه', say: `از ساعت ${field('night', 'from', 'ساعت شروع', 1)} تا ${field('night', 'to', 'ساعت پایان', 1)} قیمت مزایده ${field('night', 'cut', 'درصد کاهش', 1)}٪ کم شود تا بودجه در ساعت‌های کم‌بازده نسوزد.` },
-  { id: 'burnout', icon: 'flame', title: 'قطع خودکار کانال‌های سوخته', say: `اگر کانالی بعد از ${field('burnout', 'views', 'تعداد نمایش')} نمایش کمتر از ${field('burnout', 'joins', 'تعداد عضویت', 1)} عضویت داد، تبلیغ در آن کانال فوراً متوقف شود.` },
-  { id: 'scale', icon: 'rocket', title: 'افزایش بودجهٔ کمپین برنده', say: `اگر CPA کمتر از ${field('scale', 'cpa', 'سقف هزینهٔ هر عضو')} تومان بود، بودجهٔ روزانه ${field('scale', 'boost', 'درصد افزایش', 1)}٪ شارژ شود.` },
-  { id: 'shield', icon: 'shield-check', title: 'سپر ضد بات', say: 'نمایش و کلیک مشکوک پیش از پرداخت بسته شود و کمپین زیر حمله چند دقیقه یخ بزند.' },
-  { id: 'ceiling', icon: 'gauge', title: 'سقف مجاز قیمت', say: `ربات هیچ‌وقت بالاتر از ${field('ceiling', 'max', 'سقف قیمت به یورو', 1)} یورو پیشنهاد ندهد، حتی اگر رقیب بالا برود.` },
-  { id: 'rebuild', icon: 'copy-plus', title: 'بازسازی کمپین تمام‌شده', say: 'وقتی مخاطب یک کمپین تمام شد، نسخهٔ تازه با کانال‌های هدف جدید ساخته شود.' }
+  { id: 'night', icon: 'moon', title: T('Night rule', 'قانون شبانه'), say: T(`From ${field('night', 'from', 'Start hour', 1)} to ${field('night', 'to', 'End hour', 1)}, lower every bid by ${field('night', 'cut', 'Percent decrease', 1)}% so the budget is not burned in weak hours.`, `از ساعت ${field('night', 'from', T('Start hour', 'ساعت شروع'), 1)} تا ${field('night', 'to', T('End hour', 'ساعت پایان'), 1)} قیمت مزایده ${field('night', 'cut', T('Percent decrease', 'درصد کاهش'), 1)}${PCT} کم شود تا بودجه در ساعت‌های کم‌بازده نسوزد.`) },
+  { id: 'burnout', icon: 'flame', title: T('Pause burned-out channels', 'قطع خودکار کانال‌های سوخته'), say: T(`If a channel brings fewer than ${field('burnout', 'joins', 'Number of joins', 1)} joins after ${field('burnout', 'views', 'Number of views')} views, pause ads there right away.`, `اگر کانالی بعد از ${field('burnout', 'views', T('Number of views', 'تعداد نمایش'))} نمایش کمتر از ${field('burnout', 'joins', T('Number of joins', 'تعداد عضویت'), 1)} عضویت داد، تبلیغ در آن کانال فوراً متوقف شود.`) },
+  { id: 'scale', icon: 'rocket', title: T('Boost winning campaigns', 'افزایش بودجهٔ کمپین برنده'), say: T(`If the CPA is below $${field('scale', 'cpa', 'Maximum cost per member')}, raise the daily budget by ${field('scale', 'boost', 'Percent increase', 1)}%.`, `اگر CPA کمتر از ${field('scale', 'cpa', T('Maximum cost per member', 'سقف هزینهٔ هر عضو'))}${UNIT} بود، بودجهٔ روزانه ${field('scale', 'boost', T('Percent increase', 'درصد افزایش'), 1)}${PCT} شارژ شود.`) },
+  { id: 'shield', icon: 'shield-check', title: T('Bot shield', 'سپر ضد بات'), say: T('Block suspicious views and clicks before payment, and freeze a campaign under attack for a few minutes.', 'نمایش و کلیک مشکوک پیش از پرداخت بسته شود و کمپین زیر حمله چند دقیقه یخ بزند.') },
+  { id: 'ceiling', icon: 'gauge', title: T('Bid ceiling', 'سقف مجاز قیمت'), say: T(`Never bid above €${field('ceiling', 'max', 'Maximum bid in euros', 1)}, even if a competitor goes higher.`, `ربات هیچ‌وقت بالاتر از ${field('ceiling', 'max', T('Maximum bid in euros', 'سقف قیمت به یورو'), 1)} یورو پیشنهاد ندهد، حتی اگر رقیب بالا برود.`) },
+  { id: 'rebuild', icon: 'copy-plus', title: T('Rebuild exhausted campaigns', 'بازسازی کمپین تمام‌شده'), say: T('When a campaign runs out of audience, create a new copy with new target channels.', 'وقتی مخاطب یک کمپین تمام شد، نسخهٔ تازه با کانال‌های هدف جدید ساخته شود.') }
 ];
-const METRIC_NAMES = { cpa: 'CPA', joinRate: 'نرخ عضویت', ctr: 'CTR', cpm: 'CPM', roas: 'ROAS' };
-const UNITS = { cpa: 'تومان', joinRate: 'درصد', ctr: 'درصد', cpm: 'تومان', roas: 'برابر' };
-const DEFAULTS = { cpa: '۸۰٬۰۰۰', joinRate: '۰٫۵', ctr: '۴', cpm: '۵۰۰٬۰۰۰', roas: '۲' };
-const ACTIONS = { lower: a => `CPM ${fa(a)}٪ کم شود`, raise: a => `CPM ${fa(a)}٪ زیاد شود`, budget: a => `بودجهٔ روزانه ${fa(a)}٪ زیاد شود`, pause: () => 'کمپین متوقف شود' };
+const METRIC_NAMES = { cpa: 'CPA', joinRate: T('Join rate', 'نرخ عضویت'), ctr: 'CTR', cpm: 'CPM', roas: 'ROAS' };
+const UNITS = { cpa: T('USD', 'تومان'), joinRate: T('percent', 'درصد'), ctr: T('percent', 'درصد'), cpm: T('USD', 'تومان'), roas: T('times', 'برابر') };
+/* Amounts in the rules are typed in the currency of the page and kept in tomans. */
+const IN_MONEY = { cpa: true, cpm: true };
+const typedMoney = (key, n) => (IN_MONEY[key] && !isFa ? n * TOMAN_PER_USD : n);
+const shownMoney = (key, n) => (IN_MONEY[key] && !isFa ? n / TOMAN_PER_USD : n);
+const ruleValue = r => (isFa ? `${num(r.value, decimals(r.value))} ${UNITS[r.metric]}` : IN_MONEY[r.metric] ? usd(r.value) : `${num(r.value, decimals(r.value))}${r.metric === 'roas' ? '×' : '%'}`);
+const DEFAULTS = isFa ? { cpa: '۸۰٬۰۰۰', joinRate: '۰٫۵', ctr: '۴', cpm: '۵۰۰٬۰۰۰', roas: '۲' } : { cpa: '0.30', joinRate: '0.5', ctr: '4', cpm: '2.00', roas: '2' };
+const ACTIONS = {
+  lower: a => T(`lower the CPM by ${num(a)}%`, `CPM ${num(a)}٪ کم شود`), raise: a => T(`raise the CPM by ${num(a)}%`, `CPM ${num(a)}٪ زیاد شود`),
+  budget: a => T(`raise the daily budget by ${num(a)}%`, `بودجهٔ روزانه ${num(a)}٪ زیاد شود`), pause: () => T('pause the campaign', 'کمپین متوقف شود')
+};
 const LIMITS = { from: [0, 24], to: [0, 24], cut: [0, 90], views: [200, 20000], joins: [1, 50], cpa: [10000, 500000], boost: [5, 200], max: [.5, 3] };
 const decimals = n => (Number.isInteger(n) ? 0 : 2);
 
 function renderRules() {
   $('#ruleList').innerHTML = RULE_CARDS.map(r => `<li class="rule" data-id="${r.id}">${icon(r.icon)}<h3>${r.title}</h3><button type="button" class="switch" role="switch" aria-label="${r.title}"></button><p class="say">${r.say}</p><p class="effect"></p></li>`).join('')
-    + rules.custom.map(r => `<li class="rule" data-id="${r.id}">${icon('sliders-horizontal')}<h3>قانون شما</h3><button type="button" class="switch" role="switch" aria-label="قانون شما"></button><p class="say">اگر ${METRIC_NAMES[r.metric]} ${r.op === 'gt' ? 'بیشتر' : 'کمتر'} از ${fa(r.value, decimals(r.value))} ${UNITS[r.metric]} شد، بعد از ${fa(r.views)} نمایش ${ACTIONS[r.action](r.amount)}. <button type="button" class="del">حذف</button></p><p class="effect"></p></li>`).join('');
+    + rules.custom.map(r => `<li class="rule" data-id="${r.id}">${icon('sliders-horizontal')}<h3>${T(`Your rule`, `قانون شما`)}</h3><button type="button" class="switch" role="switch" aria-label="${T(`Your rule`, `قانون شما`)}"></button><p class="say">${T(`If the ${METRIC_NAMES[r.metric].replace(/^J/, 'j')} is ${r.op === 'gt' ? 'above' : 'below'} ${ruleValue(r)} after ${num(r.views)} views, ${ACTIONS[r.action](r.amount)}.`, `اگر ${METRIC_NAMES[r.metric]} ${r.op === 'gt' ? 'بیشتر' : 'کمتر'} از ${ruleValue(r)} شد، بعد از ${num(r.views)} نمایش ${ACTIONS[r.action](r.amount)}.`)} <button type="button" class="del">${T('Remove', 'حذف')}</button></p><p class="effect"></p></li>`).join('');
   $$('#ruleList input').forEach(input => { input.value = ruleText(input); });
   evaluateRules();
 }
 const ruleOf = id => rules[id] && !Array.isArray(rules[id]) ? rules[id] : rules.custom.find(r => r.id === id);
 const ruleText = input => {
   const n = rules[input.dataset.rule][input.dataset.key];
-  return input.dataset.key === 'from' && n === 0 ? '۲۴:۰۰' : input.dataset.key === 'from' || input.dataset.key === 'to' ? `${fa(n)}:۰۰` : fa(n, decimals(n));
+  const key = input.dataset.key;
+  if (key === 'from' || key === 'to') return isFa ? (key === 'from' && n === 0 ? '۲۴:۰۰' : `${num(n)}:۰۰`) : hourText(n);
+  return IN_MONEY[key] && !isFa ? num(shownMoney(key, n), 2) : num(n, decimals(n));
 };
 
 const backChart = new Chart($('#backChart'), {
   type: 'line',
-  data: { labels: [], datasets: [lineSet('قوانین فعلی', [], css('--cyan')), lineSet('مدیریت دستی', [], '#8494a0')] },
-  options: { interaction: hover, scales: axes(v => `${fa(v / 1000)} هزار`, {}, { beginAtZero: true }),
-    plugins: { legend: { display: true, rtl: true, textDirection: 'rtl', position: 'top', align: 'start', labels: { boxWidth: 16, boxHeight: 2 } }, tooltip: { callbacks: { label: c => ` ${fa(roundTo(c.parsed.y, 100))} تومان  ${c.dataset.label}` } } } }
+  data: { labels: [], datasets: [lineSet(T('Current rules', 'قوانین فعلی'), [], css('--cyan')), lineSet(T('Manual management', 'مدیریت دستی'), [], '#8494a0')] },
+  options: { interaction: hover, scales: axes(v => T(usd(v), `${num(v / 1000)} هزار`), {}, { beginAtZero: true }),
+    plugins: { legend: { display: true, rtl: isFa, textDirection: T('ltr', 'rtl'), position: 'top', align: 'start', labels: { boxWidth: 16, boxHeight: 2 } }, tooltip: { callbacks: { label: c => ` ${amount(c.parsed.y, 100)}${UNIT}  ${c.dataset.label}` } } } }
 });
 const weekDays = rows => Array.from({ length: 7 }, (_, d) => Engine.sum(rows.slice(d * 96, d * 96 + 96)));
 
@@ -1499,10 +1692,10 @@ function evaluateRules() {
     const [on, off] = rule.on ? [base, flipped] : [flipped, base];
     const joins = on.joins - off.joins, cpa = on.spend / on.joins - off.spend / off.joins, bots = off.bots - on.bots;
     const parts = [];
-    if (bots > 1e6) parts.push(`${million(bots)} تومان کمتر برای بات`);
-    if (Math.abs(joins) >= 3) parts.push(`${fa(Math.abs(joins))} عضو ${joins > 0 ? 'بیشتر' : 'کمتر'}`);
-    if (Math.abs(cpa) >= 150) parts.push(`هر عضو ${fa(roundTo(Math.abs(cpa), 100))} تومان ${cpa < 0 ? 'ارزان‌تر' : 'گران‌تر'}`);
-    $('.effect', li).textContent = parts.length ? `${rule.on ? 'اثر در ۷ روز' : 'اگر روشن شود'}: ${parts.join('، ')}` : li.dataset.id === 'ceiling' ? 'در هفتهٔ آرام اثری ندارد؛ در جنگ مزایده بودجه را نگه می‌دارد.' : 'در این ۷ روز اثر محسوسی نداشته است.';
+    if (bots > 1e6) parts.push(T(`${million(bots)} less spent on bots`, `${million(bots)}${UNIT} کمتر برای بات`));
+    if (Math.abs(joins) >= 3) parts.push(T(`${num(Math.abs(joins))} ${joins > 0 ? 'more' : 'fewer'} members`, `${num(Math.abs(joins))} عضو ${joins > 0 ? 'بیشتر' : 'کمتر'}`));
+    if (Math.abs(cpa) >= T(.005 * TOMAN_PER_USD, 150)) parts.push(T(`each member costs ${amount(Math.abs(cpa))} ${cpa < 0 ? 'less' : 'more'}`, `هر عضو ${amount(Math.abs(cpa), 100)}${UNIT} ${cpa < 0 ? T('cheaper', 'ارزان‌تر') : T('more expensive', 'گران‌تر')}`));
+    $('.effect', li).textContent = parts.length ? `${rule.on ? T('Effect over 7 days', 'اثر در ۷ روز') : T('If turned on', 'اگر روشن شود')}: ${parts.join(T(', ', '، '))}` : li.dataset.id === 'ceiling' ? T('No effect in a calm week. In a bidding war, it protects the budget.', 'در هفتهٔ آرام اثری ندارد؛ در جنگ مزایده بودجه را نگه می‌دارد.') : T('No noticeable effect in these 7 days.', 'در این ۷ روز اثر محسوسی نداشته است.');
   });
   const mineDays = weekDays(week), handDays = weekDays(MANUAL_WEEK);
   backChart.data.labels = mineDays.map((_, d) => fmtWeekday(timeOf(d * 96 + 48)));
@@ -1511,11 +1704,11 @@ function evaluateRules() {
   backChart.update();
   const row = (label, a, b, f, lowGood) => {
     const change = (a / b - 1) * 100, better = lowGood ? change < 0 : change > 0;
-    return `<tr><td>${label}</td><td><b>${f(a)}</b></td><td>${f(b)}</td><td class="${Math.abs(change) < .5 ? '' : better ? 'good' : 'bad'}">${fa(Math.abs(change))}٪ ${change < 0 ? 'کمتر' : 'بیشتر'}</td></tr>`;
+    return `<tr><td>${label}</td><td><b>${f(a)}</b></td><td>${f(b)}</td><td class="${Math.abs(change) < .5 ? '' : better ? 'good' : 'bad'}">${num(Math.abs(change))}${PCT} ${change < 0 ? T('lower', 'کمتر') : T('higher', 'بیشتر')}</td></tr>`;
   };
-  $('#backTable').innerHTML = `<table class="data"><thead><tr><th></th><th>قوانین فعلی</th><th>دستی</th><th>تفاوت</th></tr></thead><tbody>
-    ${row('هزینهٔ هر عضو', base.spend / base.joins, hand.spend / hand.joins, v => fa(roundTo(v, 100)), true)}${row('عضو جدید', base.joins, hand.joins, v => fa(v))}${row('کل هزینه', base.spend, hand.spend, million, true)}${row('خرج روی بات', base.bots, hand.bots, million, true)}</tbody></table>
-    <p class="muted" style="margin-top:10px">مدیریت دستی یعنی قیمت ثابت، بدون قانون و بدون سپر ضد بات.</p>`;
+  $('#backTable').innerHTML = `<table class="data"><thead><tr><th></th>${T(`<th>Current rules</th><th>Manual</th><th>Difference</th>`, `<th>قوانین فعلی</th><th>دستی</th><th>تفاوت</th>`)}</tr></thead><tbody>
+    ${row(T('Cost per member', 'هزینهٔ هر عضو'), base.spend / base.joins, hand.spend / hand.joins, v => amount(v, 100), true)}${row(T('New members', 'عضو جدید'), base.joins, hand.joins, v => num(v))}${row(T('Total spend', 'کل هزینه'), base.spend, hand.spend, million, true)}${row(T('Spent on bots', 'خرج روی بات'), base.bots, hand.bots, million, true)}</tbody></table>
+    <p class="muted" style="margin-top:10px">${T(`Manual management means fixed bids, no rules, and no bot shield.`, `مدیریت دستی یعنی قیمت ثابت، بدون قانون و بدون سپر ضد بات.`)}</p>`;
 }
 
 function toggleRule(id) {
@@ -1533,11 +1726,13 @@ $('#ruleList').addEventListener('click', e => {
 $('#ruleList').addEventListener('change', e => {
   const input = e.target, { rule, key } = input.dataset;
   if (!key) return;
-  let value = parseNumber(input.value.replace(/[:：].*/, ''));
+  let value = typedMoney(key, parseNumber(input.value.replace(/[:：].*/, '').replace(/[ap]\.?m\.?|\$/gi, '')));
+  /* "7 PM" is 19 and "12 AM" is 0. */
+  if (/^\s*\d{1,2}(:\d\d)?\s*[ap]/i.test(input.value)) value = value % 12 + (/p/i.test(input.value) ? 12 : 0);
   const [min, max] = LIMITS[key];
-  if (Number.isNaN(value)) toast('فقط عدد وارد کنید.');
+  if (Number.isNaN(value)) toast(T('Please enter a number.', 'فقط عدد وارد کنید.'));
   else {
-    if (value < min || value > max) toast(`عدد باید بین ${fa(min, decimals(min))} و ${fa(max)} باشد.`);
+    if (value < min || value > max) toast(IN_MONEY[key] && !isFa ? `Enter an amount from ${usd(min)} to ${usd(max)}.` : T(`Enter a number from ${num(min, decimals(min))} to ${num(max)}.`, `عدد باید بین ${num(min, decimals(min))} و ${num(max)} باشد.`));
     value = Math.min(max, Math.max(min, key === 'max' ? value : Math.round(value)));
     if (key === 'from' || key === 'to') value %= 24;
     rules[rule][key] = value;
@@ -1547,32 +1742,39 @@ $('#ruleList').addEventListener('change', e => {
   input.value = ruleText(input);
 });
 const builder = $('#builder');
+builder.value.value = DEFAULTS.cpa;
+builder.views.value = num(500);
+builder.amount.value = num(10);
 builder.metric.addEventListener('change', () => { $('#unit').textContent = UNITS[builder.metric.value]; builder.value.value = DEFAULTS[builder.metric.value]; });
 builder.action.addEventListener('change', () => { $('#amountBox').hidden = builder.action.value === 'pause'; });
 builder.addEventListener('submit', e => {
   e.preventDefault();
-  const value = parseNumber(builder.value.value), views = parseNumber(builder.views.value), amount = parseNumber(builder.amount.value);
+  const value = typedMoney(builder.metric.value, parseNumber(builder.value.value)), views = parseNumber(builder.views.value), amount = parseNumber(builder.amount.value);
   const say = text => { $('#builderMsg').textContent = text; };
-  if (!(value > 0) || !(views >= 100)) return say('مقدار باید بیشتر از صفر و حداقل نمایش ۱۰۰ باشد.');
-  if (builder.action.value !== 'pause' && !(amount >= 1 && amount <= 100)) return say('درصد را بین ۱ تا ۱۰۰ بگذارید.');
-  if (rules.custom.length >= 5) return say('در این نمونه حداکثر ۵ قانون می‌شود ساخت. یکی را حذف کنید.');
+  if (!(value > 0) || !(views >= 100)) return say(T('The value must be above zero, and the minimum views at least 100.', 'مقدار باید بیشتر از صفر و حداقل نمایش ۱۰۰ باشد.'));
+  if (builder.action.value !== 'pause' && !(amount >= 1 && amount <= 100)) return say(T('Enter a percentage from 1 to 100.', 'درصد را بین ۱ تا ۱۰۰ بگذارید.'));
+  if (rules.custom.length >= 5) return say(T('This demo allows up to 5 custom rules. Please remove one first.', 'در این نمونه حداکثر ۵ قانون می‌شود ساخت. یکی را حذف کنید.'));
   rules.custom.push({ id: `custom-${Date.now()}`, on: true, metric: builder.metric.value, op: builder.op.value, value, views, action: builder.action.value, amount: amount || 0 });
   logLine('event', 'EVENT', `rule_created: if ${builder.metric.value} ${builder.op.value} ${value} then ${builder.action.value}`);
   renderRules();
-  say('قانون اضافه و روی هفتهٔ گذشته آزمایش شد. نتیجه زیر همان قانون آمده است.');
+  say(T('Rule added and tested on the past week. The result is shown under the rule.', 'قانون اضافه و روی هفتهٔ گذشته آزمایش شد. نتیجه زیر همان قانون آمده است.'));
 });
 
 /* ---------- waste calculator ---------- */
+if (!isFa) {
+  Object.assign($('#cBudget'), { min: 100, max: 10000, step: 50, value: 1200 });
+  Object.assign($('#cCpa'), { min: .1, max: 2, step: .05, value: .45 });
+}
 function renderCalc() {
-  const budget = $('#cBudget').value * 1e6, cpa = $('#cCpa').value * 1000, bot = $('#cBot').value / 100, night = $('#cNight').value / 100;
+  const budget = $('#cBudget').value * T(TOMAN_PER_USD, 1e6), cpa = $('#cCpa').value * T(TOMAN_PER_USD, 1000), bot = $('#cBot').value / 100, night = $('#cNight').value / 100;
   const botWaste = budget * bot, nightWaste = budget * (1 - bot) * night * .35, waste = botWaste + nightWaste;
-  $('#cBudgetOut').textContent = `${million(budget)} تومان`;
-  $('#cCpaOut').textContent = `${fa(cpa)} تومان`;
-  $('#cBotOut').textContent = `${fa(bot * 100)}٪`;
-  $('#cNightOut').textContent = `${fa(night * 100)}٪`;
-  $('#cWaste').textContent = fa(roundTo(waste, 1e5));
-  $('#cJoins').innerHTML = `با همین پول می‌شد حدود <b>${fa(waste / cpa)}</b> عضو دیگر گرفت.`;
-  $('#cParts').innerHTML = `<dt>نمایش و کلیک نامعتبر: کل سهم بات</dt><dd>${million(botWaste)}</dd><dt>خرج شبانه: ۳۵٪ از باقی‌ماندهٔ همان ساعت‌ها</dt><dd>${million(nightWaste)}</dd>`;
+  $('#cBudgetOut').textContent = `${million(budget)}${UNIT}`;
+  $('#cCpaOut').textContent = `${amount(cpa)}${UNIT}`;
+  $('#cBotOut').textContent = `${num(bot * 100)}${PCT}`;
+  $('#cNightOut').textContent = `${num(night * 100)}${PCT}`;
+  $('#cWaste').textContent = amount(waste, 1e5);
+  $('#cJoins').innerHTML = T(`The same money could have brought in about <b>${num(waste / cpa)}</b> more members.`, `با همین پول می‌شد حدود <b>${num(waste / cpa)}</b> عضو دیگر گرفت.`);
+  $('#cParts').innerHTML = `<dt>${T(`Invalid views and clicks: the full bot share`, `نمایش و کلیک نامعتبر: کل سهم بات`)}</dt><dd>${million(botWaste)}</dd><dt>${T(`Night spend: 35% of what is left for those hours`, `خرج شبانه: ۳۵٪ از باقی‌ماندهٔ همان ساعت‌ها`)}</dt><dd>${million(nightWaste)}</dd>`;
   $$('.calc input').forEach(i => i.style.setProperty('--p', `${(i.value - i.min) / (i.max - i.min) * 100}%`));
 }
 $('.calc').addEventListener('input', renderCalc);
@@ -1582,9 +1784,9 @@ function renderClock() {
   const inQuarter = clock.minute % 15;
   $('#simTime').textContent = fmtTime(now());
   $('#simDate').textContent = fmtDay(now());
-  $('#nextRun').textContent = `${fa(15 - inQuarter)} دقیقه`;
+  $('#nextRun').textContent = T(`${num(15 - inQuarter)} min`, `${num(15 - inQuarter)} دقیقه`);
   $('#nextBar').style.width = `${inQuarter / 15 * 100}%`;
-  $('#fxRate').textContent = fa(state.fx);
+  $('#fxRate').textContent = rateText(state.fx);
 }
 function runStep() {
   state.fx = Math.round(Engine.guardRate(state.fx, Engine.BASE_FX * (1 + Math.sin(state.step / 9) * .004)).rate / 10) * 10;
@@ -1615,7 +1817,7 @@ setInterval(() => { if (clock.playing && !document.hidden) tick(clock.speed); },
 $('#playBtn').addEventListener('click', () => {
   clock.playing = !clock.playing;
   $('#playBtn').innerHTML = icon(clock.playing ? 'pause' : 'play');
-  $('#playBtn').setAttribute('aria-label', clock.playing ? 'توقف ساعت' : 'ادامهٔ ساعت');
+  $('#playBtn').setAttribute('aria-label', clock.playing ? T('Pause the clock', 'توقف ساعت') : T('Resume the clock', 'ادامهٔ ساعت'));
 });
 $('#speedBtn').addEventListener('click', () => {
   clock.speed = clock.speed === 1 ? 5 : 1;
@@ -1624,7 +1826,7 @@ $('#speedBtn').addEventListener('click', () => {
 $('#nightBtn').addEventListener('click', () => {
   const minuteOfDay = (Engine.START_HOUR * 60 + clock.minute) % 1440;
   tick(1440 - minuteOfDay + 15);
-  toast(rules.night.on ? `نیمه‌شب شد. قانون شبانه قیمت‌ها را ${fa(rules.night.cut)}٪ پایین آورد.` : 'نیمه‌شب شد، ولی قانون شبانه خاموش است.');
+  toast(rules.night.on ? T(`It is past midnight. The night rule lowered bids by ${num(rules.night.cut)}%.`, `نیمه‌شب شد. قانون شبانه قیمت‌ها را ${num(rules.night.cut)}${PCT} پایین آورد.`) : T('It is past midnight, but the night rule is off.', 'نیمه‌شب شد، ولی قانون شبانه خاموش است.'));
 });
 
 /* ---------- navigation highlight ---------- */
@@ -1670,7 +1872,7 @@ function logLine(kind, tag, text, ms = kind === 'api' ? Math.round(55 + Math.ran
     if (stick) box.scrollTop = box.scrollHeight;
   }
   const p95 = [...latency].sort((a, b) => a - b)[Math.floor(latency.length * .95)] || 0;
-  $('#logStats').textContent = `${fa(apiCalls)} درخواست، p95: ${fa(p95)} میلی‌ثانیه`;
+  $('#logStats').textContent = T(`${num(apiCalls)} requests, p95: ${num(p95)} ms`, `${num(apiCalls)} درخواست، p95: ${num(p95)} میلی‌ثانیه`);
 }
 function drawLog() {
   $('#log').replaceChildren(...logs.filter(logMatches).slice(-300).map(logRow));
@@ -1679,8 +1881,8 @@ function drawLog() {
 }
 function logEvent(e, at) {
   if (e.type === 'bid') logLine('api', 'POST', `/api/v2/telegram-ads/campaigns/${e.campaign}/set-cpm (new: ${e.next.toFixed(2)}€, old: ${e.old.toFixed(2)}€)`, undefined, at);
-  if (e.type === 'budget') { logLine('event', 'EVENT', `rule_triggered: scale_winner ${e.campaign} (cpa: ${Math.round((e.cpa || 0) / 1000)}k T)`, 0, at); logLine('api', 'POST', `/api/v2/telegram-ads/campaigns/${e.campaign}/budget (daily: ${(e.budget / 1e6).toFixed(1)}M T)`, undefined, at); }
-  if (e.type === 'pause') logLine('alert', 'ALERT', `channel_paused: ${e.handle} (CPA reached ${Math.round(e.cpa / 1000)}k T${e.views ? `, ${e.joins.toFixed(1)} joins / ${Math.round(e.views)} views` : ''})`, 0, at);
+  if (e.type === 'budget') { logLine('event', 'EVENT', `rule_triggered: scale_winner ${e.campaign} (cpa: ${T(usd(e.cpa || 0), `${Math.round((e.cpa || 0) / 1000)}k T`)})`, 0, at); logLine('api', 'POST', `/api/v2/telegram-ads/campaigns/${e.campaign}/budget (daily: ${T(usd(e.budget), `${(e.budget / 1e6).toFixed(1)}M T`)})`, undefined, at); }
+  if (e.type === 'pause') logLine('alert', 'ALERT', `channel_paused: ${e.handle} (CPA reached ${T(usd(e.cpa), `${Math.round(e.cpa / 1000)}k T`)}${e.views ? `, ${e.joins.toFixed(1)} joins / ${Math.round(e.views)} views` : ''})`, 0, at);
   if (e.type === 'rebuild') { logLine('event', 'EVENT', `rule_triggered: audience_exhausted ${e.from}`, 0, at); logLine('api', 'POST', `/api/v2/telegram-ads/campaigns (copy_of: ${e.from}, new_id: ${e.campaign})`, undefined, at); }
   if (e.type === 'night') logLine('event', 'EVENT', `rule_triggered: night_mode_${e.on ? `applied (cpm: -${e.cut}%, latency: 89ms)` : 'released (latency: 76ms)'}`, 0, at);
 }
@@ -1700,7 +1902,7 @@ $('#logSearch').addEventListener('input', e => { logView.query = e.target.value.
 $('#logPause').addEventListener('click', () => {
   logView.paused = !logView.paused;
   $('#logPause').setAttribute('aria-pressed', String(logView.paused));
-  $('#logPause').textContent = logView.paused ? 'ادامهٔ پخش' : 'توقف پخش';
+  $('#logPause').textContent = logView.paused ? T('Resume log', 'ادامهٔ پخش') : T('Pause log', 'توقف پخش');
   if (!logView.paused) drawLog();
 });
 function download(name, parts, type) {
@@ -1716,7 +1918,7 @@ function download(name, parts, type) {
 $('#logSave').addEventListener('click', () => download('admetrics-engine.log', [logs.filter(logMatches).map(l => `${l.time} ${l.tag.padEnd(6)} ${l.text}${l.ms ? ` ${l.ms}ms` : ''}`).join('\n')], 'text/plain'));
 
 /* ---------- scenarios ---------- */
-const DAY_LABEL = 'مقایسه: همین اتفاق وقتی محافظ خاموش باشد';
+const DAY_LABEL = T('Compare: the same event with the protection off', 'مقایسه: همین اتفاق وقتی محافظ خاموش باشد');
 let run = 0;        // changes on every start, so an older run stops by itself
 let simChart = null;
 const SPEED = calm ? .15 : 1;
@@ -1736,19 +1938,19 @@ const toman = eur => eur * state.fx;
 
 const SCENARIOS = {
   bots: {
-    icon: 'shield-alert', rule: 'shield', title: 'شناسایی حملهٔ کلیک فیک و بات', tag: 'Bot Traffic Surge / 403', sub: '۵٬۰۰۰ کلیک نامعتبر در ۲ دقیقه از چند خوشهٔ آی‌پی',
+    icon: 'shield-alert', rule: 'shield', title: T('Detecting a bot and fake-click attack', 'شناسایی حملهٔ کلیک فیک و بات'), tag: 'Bot Traffic Surge / 403', sub: T('5,000 invalid clicks in 2 minutes from several IP ranges', '۵٬۰۰۰ کلیک نامعتبر در ۲ دقیقه از چند خوشهٔ آی‌پی'),
     async run(id, safe) {
       const c = state.campaigns.find(x => x.status !== 'paused' && x.cat === 'news') || state.campaigns[0];
       const VIEWS_PER_CLICK = 3, WINDOWS = 24, TOTAL = 5000;
       const price = c.target / 1000;
       const nets = [['203.0.113.0/24', .46], ['198.51.100.0/24', .33], ['192.0.2.0/24', .21]];
-      visual(`<div class="legend"><span><i style="--c:var(--cyan)"></i>کلیک واقعی</span><span><i style="--c:var(--rose)"></i>کلیک نامعتبر پذیرفته‌شده</span><span><i style="--c:#5b6b76"></i>بسته‌شده با ۴۰۳</span></div><div class="canvas"><canvas id="simCanvas" role="img" aria-label="کلیک در هر ۵ ثانیه"></canvas></div>
-        <table class="net"><thead><tr><th>خوشهٔ آی‌پی</th><th>کلیک</th><th>عضویت</th><th>وضعیت</th></tr></thead><tbody id="nets"></tbody></table>`);
+      visual(`<div class="legend"><span>${T(`<i style="--c:var(--cyan)"></i>Real clicks</span><span><i style="--c:var(--rose)"></i>Invalid clicks accepted</span><span><i style="--c:#5b6b76"></i>Blocked with 403</span>`, `<i style="--c:var(--cyan)"></i>کلیک واقعی</span><span><i style="--c:var(--rose)"></i>کلیک نامعتبر پذیرفته‌شده</span><span><i style="--c:#5b6b76"></i>بسته‌شده با ۴۰۳</span>`)}</div><div class="canvas"><canvas id="simCanvas" role="img" ${T(`aria-label="Clicks every 5 seconds"`, `aria-label="کلیک در هر ۵ ثانیه"`)}></canvas></div>
+        <table class="net"><thead><tr>${T(`<th>IP range</th><th>Clicks</th><th>Joins</th><th>Status</th>`, `<th>خوشهٔ آی‌پی</th><th>کلیک</th><th>عضویت</th><th>وضعیت</th>`)}</tr></thead><tbody id="nets"></tbody></table>`);
       steps(safe
-        ? [['جهش غیرعادی کلیک ثبت شد', 'clicks_per_5s z-score &gt; 6'], ['سه پنجرهٔ پشت‌سرهم با عضویت صفر؛ حمله تأیید شد', 'anomaly_confirmed'], ['مزایدهٔ کمپین یخ زد و خوشه‌ها بسته شدند', `POST /campaigns/${c.id}/freeze, 403 for 3 subnets`], ['پروندهٔ شواهد برای درخواست اعتبار برگشتی فرستاده شد', 'POST /refund-requests (status: pending)'], ['موج تمام شد و کمپین با قیمت قبلی برگشت', 'campaign_resumed']]
-        : [['جهش کلیک رخ داد ولی کسی نگاه نمی‌کند'], ['بودجه با هر نمایش فیک کم می‌شود'], ['حمله تمام شد؛ هزینه کامل پرداخت شد']]);
-      simChart = new Chart($('#simCanvas'), { type: 'bar', data: { labels: Array.from({ length: WINDOWS }, (_, i) => `${fa(i * 5)} ثانیه`), datasets: [['کلیک واقعی', css('--cyan')], ['نامعتبر پذیرفته‌شده', css('--rose')], ['بسته‌شده', '#5b6b76']].map(([label, color]) => ({ label, data: [], backgroundColor: color, maxBarThickness: 22, borderWidth: { top: 2 }, borderColor: css('--panel') })) },
-        options: { interaction: hover, animation: false, scales: axes(v => fa(v), { stacked: true, grid: { display: false } }, { stacked: true, suggestedMax: 330, ticks: { maxTicksLimit: 5, callback: v => fa(v) } }), plugins: { crosshair: { off: true }, tooltip: { callbacks: { label: x => ` ${fa(x.parsed.y)}  ${x.dataset.label}` } } } } });
+        ? [[T('An unusual spike in clicks was recorded', 'جهش غیرعادی کلیک ثبت شد'), 'clicks_per_5s z-score &gt; 6'], [T('Three windows in a row with no joins: attack confirmed', 'سه پنجرهٔ پشت‌سرهم با عضویت صفر؛ حمله تأیید شد'), 'anomaly_confirmed'], [T('Bidding was frozen, and the IP ranges were blocked', 'مزایدهٔ کمپین یخ زد و خوشه‌ها بسته شدند'), `POST /campaigns/${c.id}/freeze, 403 for 3 subnets`], [T('The evidence was sent with a refund request', 'پروندهٔ شواهد برای درخواست اعتبار برگشتی فرستاده شد'), 'POST /refund-requests (status: pending)'], [T('The wave ended, and the campaign resumed at its previous bid', 'موج تمام شد و کمپین با قیمت قبلی برگشت'), 'campaign_resumed']]
+        : [[T('Clicks spike, but nobody is watching', 'جهش کلیک رخ داد ولی کسی نگاه نمی‌کند')], [T('Every fake view eats into the budget', 'بودجه با هر نمایش فیک کم می‌شود')], [T('The attack is over, and the full cost was paid', 'حمله تمام شد؛ هزینه کامل پرداخت شد')]]);
+      simChart = new Chart($('#simCanvas'), { type: 'bar', data: { labels: Array.from({ length: WINDOWS }, (_, i) => T(`${num(i * 5)} s`, `${num(i * 5)} ثانیه`)), datasets: [[T('Real clicks', 'کلیک واقعی'), css('--cyan')], [T('Invalid, accepted', 'نامعتبر پذیرفته‌شده'), css('--rose')], [T('Blocked', 'بسته‌شده'), '#5b6b76']].map(([label, color]) => ({ label, data: [], backgroundColor: color, maxBarThickness: 22, borderWidth: { top: 2 }, borderColor: css('--panel') })) },
+        options: { interaction: hover, animation: false, scales: axes(v => num(v), { stacked: true, grid: { display: false } }, { stacked: true, suggestedMax: 330, ticks: { maxTicksLimit: 5, callback: v => num(v) } }), plugins: { crosshair: { off: true }, tooltip: { callbacks: { label: x => ` ${num(x.parsed.y)}  ${x.dataset.label}` } } } } });
       /* running mean and deviation from calm windows, then a z-score on each new window */
       const calmWindows = Array.from({ length: 12 }, (_, i) => 8 + (i * 7) % 5);
       const mean = calmWindows.reduce((a, b) => a + b) / 12;
@@ -1767,7 +1969,7 @@ const SCENARIOS = {
         d.data.push(frozen ? fake : 0);
         if (frozen) blocked += fake; else passed += fake;
         simChart.update();
-        $('#nets').innerHTML = nets.map(([net, share]) => `<tr><td class="ltr">${net}</td><td>${fa(sent * share)}</td><td>${fa(0)}</td><td class="${frozen ? 'good' : 'bad'}">${frozen ? 'بسته شد' : sent ? 'مشکوک' : 'بدون فعالیت'}</td></tr>`).join('');
+        $('#nets').innerHTML = nets.map(([net, share]) => `<tr><td class="ltr">${net}</td><td>${num(sent * share)}</td><td>${num(0)}</td><td class="${frozen ? 'good' : 'bad'}">${frozen ? T('Blocked', 'بسته شد') : sent ? T('Suspicious', 'مشکوک') : T('No activity', 'بدون فعالیت')}</td></tr>`).join('');
         if (safe && !frozen) {
           const z = (real + fake - mean) / dev;
           strikes = z > 6 ? strikes + 1 : 0;
@@ -1796,34 +1998,34 @@ const SCENARIOS = {
         c.status = 'active';
         logLine('event', 'EVENT', `campaign_resumed: ${c.id}`);
         addSaved(cost(blocked), cost(passed));
-        addFeed({ at: now(), icon: 'shield-check', tone: 'good', text: `حملهٔ بات به «${c.name}» بسته شد`, why: `${fa(blocked)} کلیک نامعتبر از ${fa(TOTAL)} تا` }, true);
-        result([['کلیک بسته‌شده', `${fa(blocked)} از ${fa(TOTAL)}`, 'good'], ['بودجهٔ نجات‌یافته', `${million(cost(blocked))} تومان`, 'good'], ['در انتظار بازگشت', `${fa(roundTo(cost(passed), 1000))} تومان`]]);
+        addFeed({ at: now(), icon: 'shield-check', tone: 'good', text: T(`Blocked a bot attack on “${c.name}”`, `حملهٔ بات به «${c.name}» بسته شد`), why: T(`${num(blocked)} of ${num(TOTAL)} invalid clicks`, `${num(blocked)} کلیک نامعتبر از ${num(TOTAL)} تا`) }, true);
+        result([[T('Clicks blocked', 'کلیک بسته‌شده'), T(`${num(blocked)} of ${num(TOTAL)}`, `${num(blocked)} از ${num(TOTAL)}`), 'good'], [T('Budget saved', 'بودجهٔ نجات‌یافته'), `${million(cost(blocked))}${UNIT}`, 'good'], [T('Refund pending', 'در انتظار بازگشت'), `${amount(cost(passed), 1000)}${UNIT}`]]);
       } else {
         mark(2, true);
         addSaved(0, cost(TOTAL));
         logLine('alert', 'ALERT', `spend_spike: ${c.id} ${TOTAL} clicks, 0 joins, shield is off`);
-        result([['کلیک بسته‌شده', fa(0), 'bad'], ['بودجهٔ سوخته', `${million(cost(TOTAL))} تومان`, 'bad'], ['عضو جدید', fa(0), 'bad']]);
+        result([[T('Clicks blocked', 'کلیک بسته‌شده'), num(0), 'bad'], [T('Budget burned', 'بودجهٔ سوخته'), `${million(cost(TOTAL))}${UNIT}`, 'bad'], [T('New members', 'عضو جدید'), num(0), 'bad']]);
       }
-      after('تلگرام ادز بابت نمایش پول می‌گیرد، نه کلیک. برای همین هزینه با ۳ نمایش به ازای هر کلیک حساب شده است. رد یا قبول اعتبار برگشتی با شبکهٔ تبلیغاتی است.');
+      after(T('Telegram Ads charges for views, not clicks, so the cost is based on 3 views per click. The ad network decides whether to grant a refund.', 'تلگرام ادز بابت نمایش پول می‌گیرد، نه کلیک. برای همین هزینه با ۳ نمایش به ازای هر کلیک حساب شده است. رد یا قبول اعتبار برگشتی با شبکهٔ تبلیغاتی است.'));
       renderAll();
     }
   },
   rate: {
-    icon: 'timer', rule: null, title: 'محدودیت تعداد درخواست تلگرام ادز', tag: 'Rate Limit 429', sub: '۴۰ تغییر قیمت هم‌زمان به سقف مجاز API می‌خورد',
+    icon: 'timer', rule: null, title: T('Telegram Ads rate limit', 'محدودیت تعداد درخواست تلگرام ادز'), tag: 'Rate Limit 429', sub: T('40 bid changes at once hit the API limit', '۴۰ تغییر قیمت هم‌زمان به سقف مجاز API می‌خورد'),
     async run(id) {
       const N = 40, RATE = 5, CAP = 10, TICK = .1;
       const kinds = Array.from({ length: N }, (_, i) => (i % 8 === 5 ? 0 : i % 3 === 0 ? 1 : 2));
       const lane = (key, title) => `<div class="lane"><h4>${title}<span id="${key}Info"></span></h4><div class="cells" id="${key}">${'<i></i>'.repeat(N)}</div></div>`;
-      visual(`<div class="legend"><span><i style="--c:#0b7a56"></i>انجام شد</span><span><i style="--c:#c22b4d"></i>خطای ۴۲۹</span><span><i style="--c:#8a5f06"></i>در صف یا در انتظار</span></div><div class="lanes">${lane('naive', 'ارسال هم‌زمان، بدون صف')}${lane('queued', 'صف AdMetrics')}</div>
-        <p class="muted" style="margin-top:14px">ژتون‌های آماده برای ارسال: <b id="tokenText"></b></p><div class="meter" style="margin-block:6px"><i id="tokenBar" style="transition:none"></i></div>`);
-      steps([['۴۰ درخواست در یک لحظه رسید', 'POST ×40 /set-cpm'], ['پاسخ ۴۲۹ آمد؛ صف با فاصلهٔ تصادفی عقب نشست', 'backoff 1s, 2s, 4s + jitter'], ['توقف کمپین‌ها زودتر از تغییر قیمت فرستاده شد', 'priority: pause &gt; lower &gt; raise'], ['همهٔ درخواست‌ها بدون جاافتادن انجام شد', 'queue_depth: 0']]);
+      visual(`<div class="legend"><span>${T(`<i style="--c:#0b7a56"></i>Done</span><span><i style="--c:#c22b4d"></i>Error 429</span><span><i style="--c:#8a5f06"></i>Queued or waiting</span>`, `<i style="--c:#0b7a56"></i>انجام شد</span><span><i style="--c:#c22b4d"></i>خطای ۴۲۹</span><span><i style="--c:#8a5f06"></i>در صف یا در انتظار</span>`)}</div><div class="lanes">${lane('naive', T('All at once, no queue', 'ارسال هم‌زمان، بدون صف'))}${lane('queued', T('AdMetrics queue', 'صف AdMetrics'))}</div>
+        <p class="muted" style="margin-top:14px">${T(`Tokens ready to send:`, `ژتون‌های آماده برای ارسال:`)} <b id="tokenText"></b></p><div class="meter" style="margin-block:6px"><i id="tokenBar" style="transition:none"></i></div>`);
+      steps([[T('40 requests arrived at the same moment', '۴۰ درخواست در یک لحظه رسید'), 'POST ×40 /set-cpm'], [T('429 came back, and the queue backed off with random delays', 'پاسخ ۴۲۹ آمد؛ صف با فاصلهٔ تصادفی عقب نشست'), 'backoff 1s, 2s, 4s + jitter'], [T('Campaign pauses were sent before bid changes', 'توقف کمپین‌ها زودتر از تغییر قیمت فرستاده شد'), 'priority: pause &gt; lower &gt; raise'], [T('Every request was completed; none were lost', 'همهٔ درخواست‌ها بدون جاافتادن انجام شد'), 'queue_depth: 0']]);
       const paint = (key, i, cls, text) => { const el = $(`#${key}`).children[i]; el.className = cls; el.textContent = text; };
       await wait(400, id);
       mark(0);
       const network = Engine.tokenBucket(RATE, CAP);
       let failed = 0;
-      for (let i = 0; i < N; i++) { const ok = network.take(0); if (!ok) failed += 1; paint('naive', i, ok ? 'ok' : 'no', ok ? '' : '۴۲۹'); }
-      $('#naiveInfo').textContent = `${fa(failed)} درخواست گم شد`;
+      for (let i = 0; i < N; i++) { const ok = network.take(0); if (!ok) failed += 1; paint('naive', i, ok ? 'ok' : 'no', ok ? '' : num(429)); }
+      $('#naiveInfo').textContent = T(`${num(failed)} requests lost`, `${num(failed)} درخواست گم شد`);
       logLine('alert', 'ALERT', `http_429: ${failed} of ${N} set-cpm calls rejected (naive mode)`);
       kinds.forEach((_, i) => paint('queued', i, 'wait', ''));
       /* our bucket starts out faster than the network allows, learns from the first 429s, then settles */
@@ -1846,7 +2048,7 @@ const SCENARIOS = {
             job.tries += 1;
             const delay = Math.min(60, 2 ** (job.tries - 1)) * (.5 + random());
             job.at = t + delay;
-            paint('queued', job.i, 'no', '۴۲۹');
+            paint('queued', job.i, 'no', num(429));
             mark(1);
             logLine('alert', '429', `Too Many Requests, retry ${job.tries} in ${delay.toFixed(2)}s (full queue kept)`);
             const el = $('#queued').children[job.i];
@@ -1854,31 +2056,31 @@ const SCENARIOS = {
           }
         }
         if (!pausesDone && !jobs.some(j => j.kind === 0)) { pausesDone = true; mark(2); logLine('event', 'EVENT', 'queue: all pause jobs sent first'); }
-        $('#tokenText').textContent = fa(Math.floor(server.level()));
+        $('#tokenText').textContent = num(Math.floor(server.level()));
         $('#tokenBar').style.width = `${server.level() / CAP * 100}%`;
-        $('#queuedInfo').textContent = `${fa(done)} از ${fa(N)}، زمان ${fa(t, 1)} ثانیه`;
+        $('#queuedInfo').textContent = T(`${num(done)} of ${num(N)}, ${num(t, 1)} s`, `${num(done)} از ${num(N)}، زمان ${num(t, 1)} ثانیه`);
         await wait(70, id);
         t += TICK;
       }
       mark(1); mark(3);
       logLine('event', 'EVENT', `queue_drained: ${done}/${N} in ${t.toFixed(1)}s, retries: ${hits}`);
-      result([['انجام‌شده با صف', `${fa(done)} از ${fa(N)}`, 'good'], ['انجام‌شده بدون صف', `${fa(N - failed)} از ${fa(N)}`, 'bad'], ['زمان کل صف', `${fa(t, 1)} ثانیه`]]);
-      after('سقف نمونه: ۱۰ درخواست هم‌زمان و ۵ درخواست در ثانیه. همین منطق با Redis و تست خودکار در پوشهٔ server پروژه هست.');
+      result([[T('Done with the queue', 'انجام‌شده با صف'), T(`${num(done)} of ${num(N)}`, `${num(done)} از ${num(N)}`), 'good'], [T('Done without it', 'انجام‌شده بدون صف'), T(`${num(N - failed)} of ${num(N)}`, `${num(N - failed)} از ${num(N)}`), 'bad'], [T('Total queue time', 'زمان کل صف'), T(`${num(t, 1)} s`, `${num(t, 1)} ثانیه`)]]);
+      after(T('Sample limit: 10 requests at once and 5 per second. The same logic, with Redis and automated tests, is in the project’s server folder.', 'سقف نمونه: ۱۰ درخواست هم‌زمان و ۵ درخواست در ثانیه. همین منطق با Redis و تست خودکار در پوشهٔ server پروژه هست.'));
     }
   },
   war: {
-    icon: 'swords', rule: 'ceiling', title: 'جنگ مزایده و افزایش ناگهانی رقبا', tag: 'Bid War / High CPM Guard', sub: 'رقیب قیمتش را ۲٫۵ برابر می‌کند تا کانال را بگیرد',
+    icon: 'swords', rule: 'ceiling', title: T('Bidding war and sudden competitor raise', 'جنگ مزایده و افزایش ناگهانی رقبا'), tag: 'Bid War / High CPM Guard', sub: T('A competitor bids 2.5 times as much to take the channel', 'رقیب قیمتش را ۲٫۵ برابر می‌کند تا کانال را بگیرد'),
     async run(id, safe) {
       const c = state.campaigns.find(x => x.baseId === 'CMP-882');
       const MIN = 24, max = rules.ceiling.max, base = c.market, start = Math.min(c.target, max);
       const history = { rival: [], ours: [], blind: [] };
       let ours = start, blind = start, cost = 0, blindCost = 0;
-      visual(`<div class="canvas"><canvas id="simCanvas" role="img" aria-label="قیمت ما و رقیب در زمان"></canvas></div>`);
+      visual(`<div class="canvas"><canvas id="simCanvas" role="img" aria-label="${T(`Our bid and the competitor’s over time`, `قیمت ما و رقیب در زمان`)}"></canvas></div>`);
       steps(safe
-        ? [['رقیب قیمت را ۲٫۵ برابر کرد', `market: ${base.toFixed(2)}€ to ${(base * 2.5).toFixed(2)}€`], ['قیمت ما بالا رفت و پشت سقف مجاز ایستاد', `max_bid: ${max.toFixed(2)}€`], ['بودجه موقتاً به کانال‌های ارزان‌تر رفت', 'reallocate: cpa_first'], ['رقیب خسته شد و قیمت به حالت عادی برگشت', 'bid_war_over']]
-        : [['رقیب قیمت را ۲٫۵ برابر کرد', `market: ${base.toFixed(2)}€ to ${(base * 2.5).toFixed(2)}€`], ['سقف خاموش است؛ ربات دنبال رقیب بالا رفت'], ['جنگ تمام شد و پولش از حساب شما رفت']]);
-      simChart = new Chart($('#simCanvas'), { type: 'line', data: { labels: [], datasets: [lineSet('رقیب', [], css('--rose'), { stepped: true }), lineSet(safe ? 'قیمت ما' : 'قیمت ما بدون سقف', [], safe ? css('--cyan') : css('--amber'), { cubicInterpolationMode: 'default' })] },
-        options: { interaction: hover, animation: false, scales: axes(v => `${fa(v, 1)} €`, {}, { min: 0, suggestedMax: base * 2.9 }), plugins: { legend: { display: true, rtl: true, textDirection: 'rtl', align: 'start', labels: { boxWidth: 16, boxHeight: 2 } }, refLine: safe ? { value: max, label: `سقف مجاز ${fa(max, 2)} یورو` } : {}, tooltip: { callbacks: { label: x => ` ${fa(x.parsed.y, 2)} یورو  ${x.dataset.label}` } } } } });
+        ? [[T('The competitor raised its bid 2.5 times', 'رقیب قیمت را ۲٫۵ برابر کرد'), `market: ${base.toFixed(2)}€ to ${(base * 2.5).toFixed(2)}€`], [T('Our bid rose and stopped at the ceiling', 'قیمت ما بالا رفت و پشت سقف مجاز ایستاد'), `max_bid: ${max.toFixed(2)}€`], [T('The budget moved to cheaper channels for now', 'بودجه موقتاً به کانال‌های ارزان‌تر رفت'), 'reallocate: cpa_first'], [T('The competitor gave up, and prices returned to normal', 'رقیب خسته شد و قیمت به حالت عادی برگشت'), 'bid_war_over']]
+        : [[T('The competitor raised its bid 2.5 times', 'رقیب قیمت را ۲٫۵ برابر کرد'), `market: ${base.toFixed(2)}€ to ${(base * 2.5).toFixed(2)}€`], [T('The ceiling is off, so the bot chased the competitor', 'سقف خاموش است؛ ربات دنبال رقیب بالا رفت')], [T('The war is over, and you paid for it', 'جنگ تمام شد و پولش از حساب شما رفت')]]);
+      simChart = new Chart($('#simCanvas'), { type: 'line', data: { labels: [], datasets: [lineSet(T('Competitor', 'رقیب'), [], css('--rose'), { stepped: true }), lineSet(safe ? T('Our bid', 'قیمت ما') : T('Our bid, no ceiling', 'قیمت ما بدون سقف'), [], safe ? css('--cyan') : css('--amber'), { cubicInterpolationMode: 'default' })] },
+        options: { interaction: hover, animation: false, scales: axes(v => T(`€${num(v, 1)}`, `${num(v, 1)} €`), {}, { min: 0, suggestedMax: base * 2.9 }), plugins: { legend: { display: true, rtl: isFa, textDirection: T('ltr', 'rtl'), align: 'start', labels: { boxWidth: 16, boxHeight: 2 } }, refLine: safe ? { value: max, label: T(`Ceiling €${num(max, 2)}`, `سقف مجاز ${num(max, 2)} یورو`) } : {}, tooltip: { callbacks: { label: x => T(` €${num(x.parsed.y, 2)}  ${x.dataset.label}`, ` ${num(x.parsed.y, 2)} یورو  ${x.dataset.label}`) } } } } });
       for (let m = 0; m < MIN; m++) {
         await wait(230, id);
         const war = m >= 4 && m < 19 ? 2.5 : 1;
@@ -1888,7 +2090,7 @@ const SCENARIOS = {
         ours = Math.min(max, chase(ours));
         const viewsAt = bid => 60 * bid ** 3 / (bid ** 3 + rival ** 3);
         if (m >= 4 && m < 19) { cost += viewsAt(ours) * ours / 1000; blindCost += viewsAt(blind) * blind / 1000; history.ours.push(viewsAt(ours)); history.blind.push(viewsAt(blind)); }
-        simChart.data.labels.push(`دقیقهٔ ${fa(m)}`);
+        simChart.data.labels.push(T(`Min ${num(m)}`, `دقیقهٔ ${num(m)}`));
         simChart.data.datasets[0].data.push(rival);
         simChart.data.datasets[1].data.push(safe ? ours : blind);
         simChart.update();
@@ -1903,27 +2105,27 @@ const SCENARIOS = {
       if (safe) {
         mark(1); mark(3);
         logLine('event', 'EVENT', `bid_war_over: ${c.id} back to ${start.toFixed(2)}€`);
-        addFeed({ at: now(), icon: 'gauge', tone: 'good', text: `«${c.name}» وارد جنگ قیمت نشد`, why: `سقف ${fa(max, 2)} یورو نگه داشت` }, true);
-        result([['خرج در این جنگ', `${fa(roundTo(toman(cost), 1000))} تومان`, 'good'], ['خرج اگر سقف نبود', `${fa(roundTo(toman(blindCost), 1000))} تومان`, 'bad'], ['قیمت هر ۱۰۰۰ نمایش', `${fa(oursCpm, 2)} به‌جای ${fa(blindCpm, 2)} یورو`, 'good']]);
+        addFeed({ at: now(), icon: 'gauge', tone: 'good', text: T(`Kept “${c.name}” out of a bidding war`, `«${c.name}» وارد جنگ قیمت نشد`), why: T(`Held at the €${num(max, 2)} ceiling`, `سقف ${num(max, 2)} یورو نگه داشت`) }, true);
+        result([[T('Spent in this war', 'خرج در این جنگ'), `${amount(toman(cost), 1000)}${UNIT}`, 'good'], [T('Without a ceiling', 'خرج اگر سقف نبود'), `${amount(toman(blindCost), 1000)}${UNIT}`, 'bad'], [T('Price per 1,000 views', 'قیمت هر ۱۰۰۰ نمایش'), T(`€${num(oursCpm, 2)}, not €${num(blindCpm, 2)}`, `${num(oursCpm, 2)} به‌جای ${num(blindCpm, 2)} یورو`), 'good']]);
       } else {
         mark(1, true); mark(2, true);
-        result([['خرج در این جنگ', `${fa(roundTo(toman(blindCost), 1000))} تومان`, 'bad'], ['خرج با سقف مجاز', `${fa(roundTo(toman(cost), 1000))} تومان`, 'good'], ['قیمت هر ۱۰۰۰ نمایش', `${fa(blindCpm, 2)} یورو`, 'bad']]);
+        result([[T('Spent in this war', 'خرج در این جنگ'), `${amount(toman(blindCost), 1000)}${UNIT}`, 'bad'], [T('With the ceiling', 'خرج با سقف مجاز'), `${amount(toman(cost), 1000)}${UNIT}`, 'good'], [T('Price per 1,000 views', 'قیمت هر ۱۰۰۰ نمایش'), T(`€${num(blindCpm, 2)}`, `${num(blindCpm, 2)} یورو`), 'bad']]);
       }
-      after('سقف مجاز یعنی مدتی نمایش کمتر در آن کانال، در عوض قیمت هیچ‌وقت از حد مجاز شما رد نمی‌شود. سقف را از بخش قوانین عوض کنید و دوباره اجرا کنید.');
+      after(T('A ceiling means fewer views in that channel for a while, but the price never goes above your limit. Change the ceiling in the rules section and run this again.', 'سقف مجاز یعنی مدتی نمایش کمتر در آن کانال، در عوض قیمت هیچ‌وقت از حد مجاز شما رد نمی‌شود. سقف را از بخش قوانین عوض کنید و دوباره اجرا کنید.'));
     }
   },
   rebuild: {
-    icon: 'copy-plus', rule: 'rebuild', title: 'پایان زودهنگام کمپین و بازسازی خودکار', tag: 'Auto-Rebuild Exhausted Campaign', sub: 'مخاطب کمپین تمام شده و آگهی دیگر دیده نمی‌شود',
+    icon: 'copy-plus', rule: 'rebuild', title: T('Exhausted audience and automatic rebuild', 'پایان زودهنگام کمپین و بازسازی خودکار'), tag: 'Auto-Rebuild Exhausted Campaign', sub: T('The campaign has run out of audience, and the ad is no longer seen', 'مخاطب کمپین تمام شده و آگهی دیگر دیده نمی‌شود'),
     async run(id, safe) {
       const c = state.campaigns.find(x => x.baseId === 'CMP-887');
       const DAYS = 14, oldId = c.id, nextId = `${c.baseId}-R${c.generation + 1}`;
       const audience = c.audience, daily = audience * .15;
-      visual(`<div class="legend"><span><i style="--c:var(--cyan)"></i>${safe ? 'کمپین فعلی' : 'کمپین'} <span class="ltr">${oldId}</span></span>${safe ? `<span><i style="--c:var(--green)"></i>نسخهٔ تازه <span class="ltr">${nextId}</span></span>` : ''}</div><div class="canvas"><canvas id="simCanvas" role="img" aria-label="بازدید روزانهٔ کمپین قدیمی و تازه"></canvas></div><p class="muted">مخاطب باقی‌مانده: <b id="leftText"></b></p><div class="meter" style="margin-block:6px"><i id="leftBar" style="width:100%"></i></div>`);
+      visual(`<div class="legend"><span><i style="--c:var(--cyan)"></i>${T(`${safe ? 'Current campaign' : 'Campaign'}`, `${safe ? T('Current campaign', 'کمپین فعلی') : 'کمپین'}`)} <span class="ltr">${oldId}</span></span>${safe ? `<span><i style="--c:var(--green)">${T(`</i>New copy`, `</i>نسخهٔ تازه`)} <span class="ltr">${nextId}</span></span>` : ''}</div><div class="canvas"><canvas id="simCanvas" role="img" aria-label="${T(`Daily views of the old and new campaigns`, `بازدید روزانهٔ کمپین قدیمی و تازه`)}"></canvas></div><p class="muted">${T(`Audience left:`, `مخاطب باقی‌مانده:`)} <b id="leftText"></b></p><div class="meter" style="margin-block:6px"><i id="leftBar" style="width:100%"></i></div>`);
       steps(safe
-        ? [['مخاطب باقی‌مانده به زیر ۲۰٪ رسید', `audience_left &lt; 20% on ${oldId}`], ['کانال‌های مشابه بدون هم‌پوشانی انتخاب شد', 'target_bucket: auto-lookalike-b (18 channels)'], ['کپی تازه با همان متن ساخته شد', `POST /campaigns (copy_of: ${oldId})`], ['بودجهٔ مانده منتقل و کمپین قدیمی بایگانی شد', `archive ${oldId}, start ${nextId}`]]
-        : [['مخاطب باقی‌مانده به زیر ۲۰٪ رسید'], ['بازسازی خاموش است؛ بازدید هر روز کمتر می‌شود'], ['کمپین بدون خبر خاموش ماند']]);
-      simChart = new Chart($('#simCanvas'), { type: 'bar', data: { labels: Array.from({ length: DAYS }, (_, i) => `روز ${fa(i + 1)}`), datasets: [{ label: 'کمپین فعلی', data: [], backgroundColor: css('--cyan'), maxBarThickness: 22, borderWidth: { top: 2 }, borderColor: css('--panel') }, { label: 'نسخهٔ تازه', data: [], backgroundColor: css('--green'), maxBarThickness: 22, borderRadius: { topLeft: 4, topRight: 4 } }] },
-        options: { interaction: hover, animation: false, scales: axes(v => fa(v), { stacked: true, grid: { display: false } }, { stacked: true, suggestedMax: daily * 1.15, ticks: { maxTicksLimit: 5, callback: v => fa(v) } }), plugins: { crosshair: { off: true }, tooltip: { callbacks: { label: x => ` ${fa(x.parsed.y)} بازدید  ${x.dataset.label}` } } } } });
+        ? [[T('Less than 20% of the audience is left', 'مخاطب باقی‌مانده به زیر ۲۰٪ رسید'), `audience_left &lt; 20% on ${oldId}`], [T('Similar channels with no overlap were chosen', 'کانال‌های مشابه بدون هم‌پوشانی انتخاب شد'), 'target_bucket: auto-lookalike-b (18 channels)'], [T('A new copy was created with the same text', 'کپی تازه با همان متن ساخته شد'), `POST /campaigns (copy_of: ${oldId})`], [T('The remaining budget was moved, and the old campaign was archived', 'بودجهٔ مانده منتقل و کمپین قدیمی بایگانی شد'), `archive ${oldId}, start ${nextId}`]]
+        : [[T('Less than 20% of the audience is left', 'مخاطب باقی‌مانده به زیر ۲۰٪ رسید')], [T('Rebuilding is off, and views drop every day', 'بازسازی خاموش است؛ بازدید هر روز کمتر می‌شود')], [T('The campaign died without any warning', 'کمپین بدون خبر خاموش ماند')]]);
+      simChart = new Chart($('#simCanvas'), { type: 'bar', data: { labels: Array.from({ length: DAYS }, (_, i) => T(`Day ${num(i + 1)}`, `روز ${num(i + 1)}`)), datasets: [{ label: T('Current campaign', 'کمپین فعلی'), data: [], backgroundColor: css('--cyan'), maxBarThickness: 22, borderWidth: { top: 2 }, borderColor: css('--panel') }, { label: T('New copy', 'نسخهٔ تازه'), data: [], backgroundColor: css('--green'), maxBarThickness: 22, borderRadius: { topLeft: 4, topRight: 4 } }] },
+        options: { interaction: hover, animation: false, scales: axes(v => num(v), { stacked: true, grid: { display: false } }, { stacked: true, suggestedMax: daily * 1.15, ticks: { maxTicksLimit: 5, callback: v => num(v) } }), plugins: { crosshair: { off: true }, tooltip: { callbacks: { label: x => T(` ${num(x.parsed.y)} views  ${x.dataset.label}`, ` ${num(x.parsed.y)} بازدید  ${x.dataset.label}`) } } } } });
       let left = audience, total = 0, alone = 0, rebuilt = -1;
       for (let d = 0; d < DAYS; d++) {
         await wait(330, id);
@@ -1938,7 +2140,7 @@ const SCENARIOS = {
         simChart.update();
         const shown = archived ? 1 - (d - rebuilt) * .08 : left / audience;
         $('#leftBar').style.width = `${shown * 100}%`;
-        $('#leftText').textContent = `${fa(shown * 100)}٪${archived ? ' از مخاطب تازه' : ''}`;
+        $('#leftText').textContent = `${num(shown * 100)}${PCT}${archived ? T(' of the new audience', ' از مخاطب تازه') : ''}`;
         if (left / audience < .2 && rebuilt < 0) {
           rebuilt = d;
           if (safe) {
@@ -1955,9 +2157,9 @@ const SCENARIOS = {
       }
       if (!safe) mark(2, true);
       result(safe
-        ? [['بازدید در ۱۴ روز', fa(roundTo(total, 100)), 'good'], ['بازدید بدون بازسازی', fa(roundTo(alone, 100)), 'bad'], ['نسخهٔ تازه', `<span class="ltr">${c.id}</span>`, 'good']]
-        : [['بازدید در ۱۴ روز', fa(roundTo(alone, 100)), 'bad'], ['بازدید روز آخر', fa(roundTo(simChart.data.datasets[0].data[DAYS - 1], 10)), 'bad'], ['هشدار به شما', 'هیچ', 'bad']]);
-      after('در تلگرام ادز کانال‌های هدف بعد از ساخت آگهی قابل ویرایش نیست؛ به همین دلیل راه درست، ساخت آگهی مشابه با هدف تازه است، نه ویرایش قبلی.');
+        ? [[T('Views in 14 days', 'بازدید در ۱۴ روز'), num(roundTo(total, 100)), 'good'], [T('Views without a rebuild', 'بازدید بدون بازسازی'), num(roundTo(alone, 100)), 'bad'], [T('New copy', 'نسخهٔ تازه'), `<span class="ltr">${c.id}</span>`, 'good']]
+        : [[T('Views in 14 days', 'بازدید در ۱۴ روز'), num(roundTo(alone, 100)), 'bad'], [T('Views on the last day', 'بازدید روز آخر'), num(roundTo(simChart.data.datasets[0].data[DAYS - 1], 10)), 'bad'], [T('Alerts sent to you', 'هشدار به شما'), T('None', 'هیچ'), 'bad']]);
+      after(T('In Telegram Ads, target channels cannot be edited after an ad is created. The right fix is a similar ad with a new target, not an edit.', 'در تلگرام ادز کانال‌های هدف بعد از ساخت آگهی قابل ویرایش نیست؛ به همین دلیل راه درست، ساخت آگهی مشابه با هدف تازه است، نه ویرایش قبلی.'));
       renderAll();
     }
   }
@@ -1971,7 +2173,7 @@ async function startScenario(id) {
   if (simChart) { simChart.destroy(); simChart = null; }
   state.campaigns.forEach(c => { if (c.status === 'frozen') { c.status = 'active'; c.frozenUntil = -1; } });
   press($('#simList'), $(`[data-sim=${id}]`));
-  $('#stage').innerHTML = `<div class="stage-head"><div><h3>${s.title}</h3><p class="muted">${s.sub}</p></div><div class="guard">${s.rule ? `<span>${safe ? 'محافظ روشن' : 'محافظ خاموش'}</span><button type="button" class="switch" role="switch" id="guardBtn" aria-checked="${safe}" aria-label="محافظ این بحران"></button>` : ''}<button class="mini" type="button" id="againBtn">${icon('refresh-cw')}<span>اجرای دوباره</span></button></div></div>
+  $('#stage').innerHTML = `<div class="stage-head"><div><h3>${s.title}</h3><p class="muted">${s.sub}</p></div><div class="guard">${s.rule ? `<span>${safe ? T('Protection on', 'محافظ روشن') : T('Protection off', 'محافظ خاموش')}</span><button type="button" class="switch" role="switch" id="guardBtn" aria-checked="${safe}" aria-label="${T(`Protection for this crisis`, `محافظ این بحران`)}"></button>` : ''}<button class="mini" type="button" id="againBtn">${icon('refresh-cw')}<span>${T(`Run again`, `اجرای دوباره`)}</span></button></div></div>
     <div class="stage-body"><div><div id="visual"></div><div id="simResult" aria-live="polite"></div><p class="after" id="simAfter"></p></div><ol class="steps" id="steps"></ol></div>`;
   $('#againBtn').addEventListener('click', () => startScenario(id));
   if (s.rule) {
@@ -1984,12 +2186,12 @@ $('#simList').addEventListener('click', e => { const b = e.target.closest('butto
 
 /* ---------- code comparison ---------- */
 const DIFFS = [
-  { file: 'rate_limiter', tab: 'صف درخواست‌ها و خطای ۴۲۹', why: 'ارسال هم‌زمان همهٔ تغییر قیمت‌ها حساب را پشت خطای ۴۲۹ نگه می‌دارد. سطل ژتون در Redis بین همهٔ سرورها مشترک است، توقف کمپین جلوتر از بقیه می‌رود و هیچ درخواستی گم نمی‌شود.',
-    button: '۴۰ درخواست بفرست', proof: () => { const b = Engine.tokenBucket(5, 10); let ok = 0; for (let i = 0; i < 40; i++) ok += b.take(0) ? 1 : 0; return `کد اشتباه: <b class="bad">${fa(40 - ok)} خطای ۴۲۹</b>. کد اصلاح‌شده: <b class="good">صفر درخواست گم‌شده</b> در حدود ${fa((40 - 10) / 5)} ثانیه.`; } },
-  { file: 'fx_guard', tab: 'نرخ یورو', why: 'با نرخ ثابت، CPA کم‌کم غلط می‌شود و کمپین گران ارزان به نظر می‌رسد. نرخ صرافی ۵ دقیقه کش می‌شود و اگر بیش از ۵٪ بپرد، اتوماسیون تا تأیید یک نفر صبر می‌کند.',
-    button: 'یک نرخ تازه بفرست', proof: () => { DIFFS[1].n = ((DIFFS[1].n || 0) + 1) % 4; const jump = [.012, .07, -.02, .31][DIFFS[1].n]; const g = Engine.guardRate(Engine.BASE_FX, Engine.BASE_FX * (1 + jump)); return `نرخ تازه: ${fa(Engine.BASE_FX * (1 + jump))} تومان (${jump > 0 ? 'رشد' : 'افت'} ${fa(Math.abs(jump) * 100, 1)}٪). ${g.accepted ? '<b class="good">پذیرفته شد.</b>' : `<b class="bad">قفل شد.</b> نرخ امن ${fa(g.rate)} تومان ماند و هشدار رفت.`}`; } },
-  { file: 'tehran_time', tab: 'ساعت و تقویم تهران', why: 'وقتی سرور در اروپا یا روی UTC است، عضویت‌های بعد از نیمه‌شب تهران در گزارش روز قبل می‌نشیند. زمان با منطقهٔ زمانی ذخیره و روز همیشه با ساعت تهران حساب می‌شود.',
-    button: 'یک عضویت بامداد بسنج', proof: () => { const at = OPEN_AT + 4.75 * 3600000; const utc = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { timeZone: 'UTC', day: 'numeric', month: 'long' }).format(at); return `عضویت ساعت ${fmtTime(at)} به وقت تهران: سرور UTC آن را <b class="bad">${utc}</b> ثبت می‌کند، کد اصلاح‌شده <b class="good">${fmtDate(at)}</b>.`; } }
+  { file: 'rate_limiter', tab: T('Request queue and error 429', 'صف درخواست‌ها و خطای ۴۲۹'), why: T('Sending every bid change at once leaves the account stuck behind error 429. The token bucket in Redis is shared by all servers, campaign pauses go first, and no request is lost.', 'ارسال هم‌زمان همهٔ تغییر قیمت‌ها حساب را پشت خطای ۴۲۹ نگه می‌دارد. سطل ژتون در Redis بین همهٔ سرورها مشترک است، توقف کمپین جلوتر از بقیه می‌رود و هیچ درخواستی گم نمی‌شود.'),
+    button: T('Send 40 requests', '۴۰ درخواست بفرست'), proof: () => { const b = Engine.tokenBucket(5, 10); let ok = 0; for (let i = 0; i < 40; i++) ok += b.take(0) ? 1 : 0; return T(`Wrong code: <b class="bad">${num(40 - ok)} calls rejected with 429</b>. Fixed code: <b class="good">no lost requests</b>, in about ${num((40 - 10) / 5)} seconds.`, `کد اشتباه: <b class="bad">${num(40 - ok)} خطای ۴۲۹</b>. کد اصلاح‌شده: <b class="good">صفر درخواست گم‌شده</b> در حدود ${num((40 - 10) / 5)} ثانیه.`); } },
+  { file: 'fx_guard', tab: T('Euro rate', 'نرخ یورو'), why: T('With a hard-coded rate, the CPA slowly becomes wrong, and expensive campaigns look cheap. The exchange rate is cached for 5 minutes. If it jumps by more than 5%, automation waits for a person to approve it.', 'با نرخ ثابت، CPA کم‌کم غلط می‌شود و کمپین گران ارزان به نظر می‌رسد. نرخ صرافی ۵ دقیقه کش می‌شود و اگر بیش از ۵٪ بپرد، اتوماسیون تا تأیید یک نفر صبر می‌کند.'),
+    button: T('Send a new rate', 'یک نرخ تازه بفرست'), proof: () => { DIFFS[1].n = ((DIFFS[1].n || 0) + 1) % 4; const jump = [.012, .07, -.02, .31][DIFFS[1].n]; const g = Engine.guardRate(Engine.BASE_FX, Engine.BASE_FX * (1 + jump)); return T(`New rate: ${rateText(Engine.BASE_FX * (1 + jump))} (${jump > 0 ? 'up' : 'down'} ${num(Math.abs(jump) * 100, 1)}%). ${g.accepted ? '<b class="good">Accepted.</b>' : `<b class="bad">Locked.</b> The safe rate of ${rateText(g.rate)} stays in place, and an alert was sent.`}`, `نرخ تازه: ${rateText(Engine.BASE_FX * (1 + jump))}${UNIT} (${jump > 0 ? 'رشد' : 'افت'} ${num(Math.abs(jump) * 100, 1)}${PCT}). ${g.accepted ? '<b class="good">پذیرفته شد.</b>' : `<b class="bad">قفل شد.</b> نرخ امن ${rateText(g.rate)}${UNIT} ماند و هشدار رفت.`}`); } },
+  { file: 'tehran_time', tab: T('Time zones and report days', 'ساعت و تقویم تهران'), why: T('When the server is in Europe or runs on UTC, joins after midnight in Tehran end up in the previous day’s report. Times are stored with their time zone, and the day always follows Tehran time.', 'وقتی سرور در اروپا یا روی UTC است، عضویت‌های بعد از نیمه‌شب تهران در گزارش روز قبل می‌نشیند. زمان با منطقهٔ زمانی ذخیره و روز همیشه با ساعت تهران حساب می‌شود.'),
+    button: T('Test a join after midnight', 'یک عضویت بامداد بسنج'), proof: () => { const at = OPEN_AT + 4.75 * 3600000; const utc = new Intl.DateTimeFormat(T('en-US', 'fa-IR-u-ca-persian'), { timeZone: 'UTC', day: 'numeric', month: 'long' }).format(at); return T(`A join at ${fmtTime(at)} Tehran time: a UTC server records it on <b class="bad">${utc}</b>, the fixed code on <b class="good">${fmtDate(at)}</b>.`, `عضویت ساعت ${fmtTime(at)} به وقت تهران: سرور UTC آن را <b class="bad">${utc}</b> ثبت می‌کند، کد اصلاح‌شده <b class="good">${fmtDate(at)}</b>.`); } }
 ];
 const escapeHtml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 function paintCode(code) {
@@ -2004,8 +2206,8 @@ function paintCode(code) {
 function showDiff(i) {
   const d = DIFFS[i];
   press($('#diffSeg'), $$('#diffSeg button')[i]);
-  $('#diff').innerHTML = `<p class="diff-why">${d.why}</p><div class="proof"><button class="btn" type="button" id="proofBtn">${d.button}</button><p id="proof" aria-live="polite" class="muted">نتیجهٔ همین منطق را زنده ببینید.</p></div>
-    <div class="diff-cols"><div class="code wrong"><h4><span class="bad">${icon('circle-x')}</span>کد اشتباه</h4><pre tabindex="0">${paintCode(CODE[d.file].bad)}</pre></div><div class="code right"><h4><span class="good">${icon('circle-check')}</span>کد اصلاح‌شده <span class="muted ltr">server/${d.file}.py</span></h4><pre tabindex="0">${paintCode(CODE[d.file].good)}</pre></div></div>`;
+  $('#diff').innerHTML = `<p class="diff-why">${d.why}</p><div class="proof"><button class="btn" type="button" id="proofBtn">${d.button}</button><p id="proof" aria-live="polite" class="muted">${T(`See the result of this logic live.`, `نتیجهٔ همین منطق را زنده ببینید.`)}</p></div>
+    <div class="diff-cols"><div class="code wrong"><h4><span class="bad">${icon('circle-x')}${T(`</span>Wrong code</h4>`, `</span>کد اشتباه</h4>`)}<pre tabindex="0">${paintCode(CODE[d.file].bad)}</pre></div><div class="code right"><h4><span class="good">${icon('circle-check')}${T(`</span>Fixed code <span`, `</span>کد اصلاح‌شده <span`)} class="muted ltr">server/${d.file}.py</span></h4><pre tabindex="0">${paintCode(CODE[d.file].good)}</pre></div></div>`;
   $('#proofBtn').addEventListener('click', () => { $('#proof').className = ''; $('#proof').innerHTML = d.proof(); });
 }
 $('#diffSeg').innerHTML = DIFFS.map((d, i) => `<button type="button" data-i="${i}" aria-pressed="${!i}">${d.tab}</button>`).join('');
@@ -2024,7 +2226,7 @@ function openTab(id) {
 }
 tabs.forEach(t => t.addEventListener('click', () => openTab(t.id)));
 $('.tabs').addEventListener('keydown', e => {
-  const move = { ArrowLeft: 1, ArrowRight: -1 }[e.key];
+  const move = { ArrowLeft: T(-1, 1), ArrowRight: T(1, -1) }[e.key];
   if (!move) return;
   const next = tabs[(tabs.indexOf(document.activeElement) + move + tabs.length) % tabs.length];
   openTab(next.id);
@@ -2045,11 +2247,11 @@ $('#heroAttack').addEventListener('click', () => openConsole('bots'));
 
 /* ---------- short tour ---------- */
 const TOUR = [
-  ['.kpis', 'وضعیت در یک نگاه', 'بودجه، هزینهٔ هر عضو و پولی که از بات نجات پیدا کرده. بازهٔ زمانی بالای کارت‌ها همهٔ عددها را عوض می‌کند.'],
-  ['.feed-panel', 'ربات دلیل می‌آورد', 'هر تغییر قیمت یا توقف، با علت و ساعت ثبت می‌شود. بالای صفحه می‌توانید ساعت را به نیمه‌شب ببرید و قانون شبانه را زنده ببینید.'],
-  ['#bidder', 'قیمت را خودتان جابه‌جا کنید', 'با کشیدن نوار، بازدید روزانه و هزینهٔ هر عضو قبل از خرج‌کردن پیش‌بینی می‌شود.'],
-  ['.rules-split', 'قانون را قبل از اجرا آزمایش کنید', 'هر قانون را خاموش یا عوض کنید تا اثرش روی ۷ روز گذشته حساب شود. قانون تازه هم می‌توانید بسازید.'],
-  ['.fab', 'بحران بسازید', 'از این کنسول حملهٔ بات، خطای ۴۲۹، جنگ قیمت و پایان مخاطب را اجرا کنید و ببینید با محافظ خاموش چه می‌شود.']
+  ['.kpis', T('The big picture', 'وضعیت در یک نگاه'), T('Your budget, the cost per member, and the money saved from bots. The time range above the cards changes every number.', 'بودجه، هزینهٔ هر عضو و پولی که از بات نجات پیدا کرده. بازهٔ زمانی بالای کارت‌ها همهٔ عددها را عوض می‌کند.')],
+  ['.feed-panel', T('The bot explains itself', 'ربات دلیل می‌آورد'), T('Every bid change or pause is recorded with its reason and time. At the top of the page, you can skip to midnight and watch the night rule at work.', 'هر تغییر قیمت یا توقف، با علت و ساعت ثبت می‌شود. بالای صفحه می‌توانید ساعت را به نیمه‌شب ببرید و قانون شبانه را زنده ببینید.')],
+  ['#bidder', T('Move the bid yourself', 'قیمت را خودتان جابه‌جا کنید'), T('Drag the slider to forecast daily views and the cost per member before you spend anything.', 'با کشیدن نوار، بازدید روزانه و هزینهٔ هر عضو قبل از خرج‌کردن پیش‌بینی می‌شود.')],
+  ['.rules-split', T('Test a rule before you use it', 'قانون را قبل از اجرا آزمایش کنید'), T('Turn off or change any rule to see its effect on the past 7 days. You can also build your own.', 'هر قانون را خاموش یا عوض کنید تا اثرش روی ۷ روز گذشته حساب شود. قانون تازه هم می‌توانید بسازید.')],
+  ['.fab', T('Cause a crisis', 'بحران بسازید'), T('Use this console to run a bot attack, a 429 error, a bidding war, and an exhausted audience, and see what happens with the protection off.', 'از این کنسول حملهٔ بات، خطای ۴۲۹، جنگ قیمت و پایان مخاطب را اجرا کنید و ببینید با محافظ خاموش چه می‌شود.')]
 ];
 let tourAt = -1;
 function tourGo(i) {
@@ -2058,10 +2260,10 @@ function tourGo(i) {
   $('#tour').hidden = i < 0 || i >= TOUR.length;
   if ($('#tour').hidden) { tourAt = -1; $('#tourBtn').focus({ preventScroll: true }); return; }
   const [target, title, text] = TOUR[i];
-  $('#tourStep').textContent = `${fa(i + 1)} از ${fa(TOUR.length)}`;
+  $('#tourStep').textContent = T(`${num(i + 1)} of ${num(TOUR.length)}`, `${num(i + 1)} از ${num(TOUR.length)}`);
   $('#tourTitle').textContent = title;
   $('#tourText').textContent = text;
-  $('#tourNext').textContent = i === TOUR.length - 1 ? 'باز کردن کنسول' : 'بعدی';
+  $('#tourNext').textContent = i === TOUR.length - 1 ? T('Open the console', 'باز کردن کنسول') : T('Next', 'بعدی');
   $(target).classList.add('spot');
   if (target !== '.fab') $(target).scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: innerHeight < 900 ? 'start' : 'center' });
   $('#tourNext').focus({ preventScroll: true });
@@ -2082,42 +2284,44 @@ function reportData() {
   const best = channels[0].c;
   return {
     from: fmtDate(timeOf(state.totals[0].step)), to: fmtFull(now()), total, cats, channels, cpa, roas, hand,
-    kpis: [['کل هزینه', `${million(total.spend)} تومان`], ['ارزش ایجادشده', `${million(total.value)} تومان`], ['بازگشت سرمایه (ROI)', `${fa((roas - 1) * 100)}٪`], ['هزینهٔ هر عضو', `${fa(roundTo(cpa, 100))} تومان`]],
+    kpis: [[T('Total spend', 'کل هزینه'), `${million(total.spend)}${UNIT}`], [T('Value created', 'ارزش ایجادشده'), `${million(total.value)}${UNIT}`], [T('Return on investment', 'بازگشت سرمایه (ROI)'), `${num((roas - 1) * 100)}${PCT}`], [T('Cost per member', 'هزینهٔ هر عضو'), `${amount(cpa, 100)}${UNIT}`]],
     checks: [
-      [cpa <= Engine.TARGET_CPA, `هزینهٔ هر عضو ${fa(roundTo(cpa, 100))} تومان، هدف ${fa(Engine.TARGET_CPA)} تومان`],
-      [botShare < 3, `سهم خرج روی بات ${fa(botShare, 1)}٪، حد مجاز ${fa(3)}٪`],
-      [total.spend <= Engine.WEEK_BUDGET, `${fa(total.spend / Engine.WEEK_BUDGET * 100)}٪ از بودجهٔ هفته خرج شده است`],
-      [paused.length === 0, paused.length ? `کمپین متوقف: ${paused.map(c => c.name).join('، ')}` : 'هیچ کمپینی متوقف نیست']
+      [cpa <= Engine.TARGET_CPA, T(`Cost per member is ${amount(cpa)}; the target is ${amount(Engine.TARGET_CPA)}`, `هزینهٔ هر عضو ${amount(cpa, 100)}${UNIT}، هدف ${amount(Engine.TARGET_CPA)}${UNIT}`)],
+      [botShare < 3, T(`${num(botShare, 1)}% of spend went to bots; the limit is ${num(3)}%`, `سهم خرج روی بات ${num(botShare, 1)}${PCT}، حد مجاز ${num(3)}${PCT}`)],
+      [total.spend <= Engine.WEEK_BUDGET, T(`${num(total.spend / Engine.WEEK_BUDGET * 100)}% of the weekly budget has been spent`, `${num(total.spend / Engine.WEEK_BUDGET * 100)}${PCT} از بودجهٔ هفته خرج شده است`)],
+      [paused.length === 0, paused.length ? T(`Paused campaign${paused.length > 1 ? 's' : ''}: ${paused.map(c => c.name).join(T(', ', '، '))}`, `کمپین متوقف: ${paused.map(c => c.name).join(T(', ', '، '))}`) : T('No campaigns are paused', 'هیچ کمپینی متوقف نیست')]
     ],
-    advice: [`بودجهٔ «${best.name}» جای رشد دارد؛ بالاترین بازدهی هفته از کانال ${best.channel} آمده است.`, paused.length ? `برای «${paused[0].name}» به‌جای روشن‌کردن دوباره، متن و کانال تازه آزمایش شود.` : 'قوانین فعلی را یک هفتهٔ دیگر نگه دارید و دوباره بسنجید.', versusLine(total, hand)]
+    advice: [T(`There is room to raise the budget for “${best.name}.” The week’s best return came from the ${best.channel} channel.`, `بودجهٔ «${best.name}» جای رشد دارد؛ بالاترین بازدهی هفته از کانال ${best.channel} آمده است.`), paused.length ? T(`For “${paused[0].name},” test new text and a new channel instead of turning it back on.`, `برای «${paused[0].name}» به‌جای روشن‌کردن دوباره، متن و کانال تازه آزمایش شود.`) : T('Keep the current rules for another week, then review them again.', 'قوانین فعلی را یک هفتهٔ دیگر نگه دارید و دوباره بسنجید.'), versusLine(total, hand)]
   };
 }
-const REPORT_NOTE = 'گزارش نمایشی با دادهٔ شبیه‌سازی‌شده';
+const REPORT_NOTE = T('Demo report with simulated data', 'گزارش نمایشی با دادهٔ شبیه‌سازی‌شده');
 
 function openReport() {
   const r = reportData(), top = r.cats[0].spend;
-  $('#paper').innerHTML = `<div class="p-head"><div><h3>گزارش هفتگی تبلیغات تلگرام</h3><p class="dim">از ${r.from} تا ${r.to}</p></div><p class="dim ltr">AdMetrics AI Pro</p></div>
+  $('#paper').innerHTML = `<div class="p-head"><div>${T(`<h3>Weekly Telegram Ads Report</h3>`, `<h3>گزارش هفتگی تبلیغات تلگرام</h3>`)}${T(`<p class="dim">${r.from} to ${r.to}</p>`, `<p class="dim">از ${r.from} تا ${r.to}</p>`)}</div><p class="dim ltr">AdMetrics AI Pro</p></div>
     <dl class="p-kpi">${r.kpis.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
-    <h4>سلامت کمپین‌ها</h4><ul class="p-check">${r.checks.map(([ok, text]) => `<li><span class="${ok ? 'good' : 'warn'}">${icon(ok ? 'circle-check' : 'triangle-alert')}</span><span>${text}</span></li>`).join('')}</ul>
-    <h4>هزینه به تفکیک دسته</h4>${r.cats.map(c => `<div class="p-bar"><span>${c.name}</span><div><i style="width:${c.spend / top * 60}%"></i><span>${million(c.spend)} (${fa(c.spend / r.total.spend * 100)}٪)</span></div></div>`).join('')}
-    <h4>پنج کانال برتر</h4><table><thead><tr><th>کانال</th><th>هزینه</th><th>عضو</th><th>CPA</th><th>ROAS</th></tr></thead><tbody>${r.channels.slice(0, 5).map(({ c, s }) => `<tr><td>${c.channel}</td><td>${million(s.spend)}</td><td>${fa(s.joins)}</td><td>${fa(roundTo(s.spend / s.joins, 100))}</td><td><span class="ltr">${fa(s.value / s.spend, 1)}×</span></td></tr>`).join('')}</tbody></table>
-    <h4>پیشنهاد برای هفتهٔ بعد</h4><ul>${r.advice.map(a => `<li>${a}</li>`).join('')}</ul>
+    ${T(`<h4>Campaign health</h4>`, `<h4>سلامت کمپین‌ها</h4>`)}<ul class="p-check">${r.checks.map(([ok, text]) => `<li><span class="${ok ? 'good' : 'warn'}">${icon(ok ? 'circle-check' : 'triangle-alert')}</span><span>${text}</span></li>`).join('')}</ul>
+    ${T(`<h4>Spend by category</h4>`, `<h4>هزینه به تفکیک دسته</h4>`)}${r.cats.map(c => `<div class="p-bar"><span>${c.name}</span><div><i style="width:${c.spend / top * 60}%"></i><span>${million(c.spend)} (${num(c.spend / r.total.spend * 100)}${PCT})</span></div></div>`).join('')}
+    ${T(`<h4>Top five channels</h4>`, `<h4>پنج کانال برتر</h4>`)}<table><thead><tr>${T(`<th>Channel</th><th>Spend</th><th>Members</th>`, `<th>کانال</th><th>هزینه</th><th>عضو</th>`)}<th>CPA</th><th>ROAS</th></tr></thead><tbody>${r.channels.slice(0, 5).map(({ c, s }) => `<tr><td>${c.channel}</td><td>${million(s.spend)}</td><td>${num(s.joins)}</td><td>${amount(s.spend / s.joins, 100)}</td><td><span class="ltr">${num(s.value / s.spend, 1)}×</span></td></tr>`).join('')}</tbody></table>
+    ${T(`<h4>Suggestions for next week</h4>`, `<h4>پیشنهاد برای هفتهٔ بعد</h4>`)}<ul>${r.advice.map(a => `<li>${a}</li>`).join('')}</ul>
     <p class="dim" style="margin-top:22px">${REPORT_NOTE}</p>`;
   $('#report').showModal();
   $('.paper-wrap').scrollTop = 0;
 }
 $('#printBtn').addEventListener('click', () => window.print());
 
-/* The PDF is drawn on a canvas, so the browser shapes the Persian text and no PDF library is needed. */
+/* The PDF is drawn on a canvas, so the browser shapes the Persian text and no PDF library is needed.
+   Positions are measured for Persian, from the right; the English page mirrors them. */
 async function reportCanvas() {
-  await Promise.all(['400 20px Vazirmatn', '700 20px Vazirmatn', '800 20px Vazirmatn'].map(f => document.fonts.load(f, 'گزارش ۱۲۳ AdMetrics')));
+  await Promise.all(['400 20px Vazirmatn', '700 20px Vazirmatn', '800 20px Vazirmatn'].map(f => document.fonts.load(f, T('Report 123 AdMetrics', 'گزارش ۱۲۳ AdMetrics'))));
   const r = reportData(), S = 2, W = 794, H = 1123, M = 52, R = W - M;
+  const X = x => (isFa ? x : W - x);
   const canvas = Object.assign(document.createElement('canvas'), { width: W * S, height: H * S });
   const g = canvas.getContext('2d');
   g.scale(S, S);
   g.fillStyle = '#fff';
   g.fillRect(0, 0, W, H);
-  const text = (value, x, y, { size = 13.5, weight = 400, color = '#14191d', align = 'right', dir = 'rtl' } = {}) => { g.font = `${weight} ${size}px Vazirmatn`; g.fillStyle = color; g.textAlign = align; g.direction = dir; g.fillText(value, x, y); };
+  const text = (value, x, y, { size = 13.5, weight = 400, color = '#14191d', align = T('left', 'right'), dir = T('ltr', 'rtl') } = {}) => { g.font = `${weight} ${size}px Vazirmatn`; g.fillStyle = color; g.textAlign = align; g.direction = dir; g.fillText(value, X(x), y); };
   const rule = (y, color = '#dde3e6', h = 1) => { g.fillStyle = color; g.fillRect(M, y, W - 2 * M, h); };
   const dim = { color: '#56636c', size: 12.5 };
   const wrap = (value, x, y, width) => {
@@ -2129,46 +2333,46 @@ async function reportCanvas() {
     text(line, x, y);
     return y + 26;
   };
-  text('گزارش هفتگی تبلیغات تلگرام', R, 74, { size: 23, weight: 800 });
-  text(`از ${r.from} تا ${r.to}`, R, 100, dim);
-  text('AdMetrics AI Pro', M, 100, { ...dim, align: 'left', dir: 'ltr' });
+  text(T('Weekly Telegram Ads Report', 'گزارش هفتگی تبلیغات تلگرام'), R, 74, { size: 23, weight: 800 });
+  text(T(`${r.from} to ${r.to}`, `از ${r.from} تا ${r.to}`), R, 100, dim);
+  text('AdMetrics AI Pro', M, 100, { ...dim, align: T('right', 'left'), dir: 'ltr' });
   rule(114, '#14191d', 2);
   r.kpis.forEach(([k, v], i) => { const x = R - i * 174; text(k, x, 148, dim); text(v, x, 176, { size: 17.5, weight: 700 }); });
   let y = 222;
   const head = title => { text(title, R, y, { size: 15.5, weight: 700 }); y += 28; };
-  head('سلامت کمپین‌ها');
+  head(T('Campaign health', 'سلامت کمپین‌ها'));
   for (const [ok, label] of r.checks) {
     const color = ok ? '#08744f' : '#8f5a00';
-    g.strokeStyle = color; g.lineWidth = 1.8; g.beginPath(); g.arc(R - 7, y - 5, 7, 0, 7);
-    if (ok) { g.moveTo(R - 10.5, y - 5); g.lineTo(R - 8, y - 2.5); g.lineTo(R - 3.5, y - 7.5); } else { g.moveTo(R - 7, y - 9); g.lineTo(R - 7, y - 4.5); g.moveTo(R - 7, y - 2.2); g.lineTo(R - 7, y - 1.6); }
+    g.strokeStyle = color; g.lineWidth = 1.8; g.beginPath(); const cx = X(R - 7); g.arc(cx, y - 5, 7, 0, 7);
+    if (ok) { g.moveTo(cx - 3.5, y - 5); g.lineTo(cx - 1, y - 2.5); g.lineTo(cx + 3.5, y - 7.5); } else { g.moveTo(cx, y - 9); g.lineTo(cx, y - 4.5); g.moveTo(cx, y - 2.2); g.lineTo(cx, y - 1.6); }
     g.stroke();
     text(label, R - 24, y);
     rule(y + 9);
     y += 29;
   }
   y += 16;
-  head('هزینه به تفکیک دسته');
+  head(T('Spend by category', 'هزینه به تفکیک دسته'));
   for (const c of r.cats) {
     const w = c.spend / r.cats[0].spend * 400;
     text(c.name, R, y);
-    g.fillStyle = '#0b7f99'; g.beginPath(); g.roundRect(R - 74 - w, y - 12, w, 14, [4, 0, 0, 4]); g.fill();
-    text(`${million(c.spend)} (${fa(c.spend / r.total.spend * 100)}٪)`, R - 84 - w, y);
+    g.fillStyle = '#0b7f99'; g.beginPath(); g.roundRect(isFa ? R - 74 - w : M + 74, y - 12, w, 14, T([0, 4, 4, 0], [4, 0, 0, 4])); g.fill();
+    text(`${million(c.spend)} (${num(c.spend / r.total.spend * 100)}${PCT})`, R - 84 - w, y);
     y += 26;
   }
   y += 18;
-  head('پنج کانال برتر');
+  head(T('Top five channels', 'پنج کانال برتر'));
   const cols = [R, R - 230, R - 370, R - 470, R - 600];
-  ['کانال', 'هزینه', 'عضو', 'CPA', 'ROAS'].forEach((h, i) => text(h, cols[i], y, dim));
+  [T('Channel', 'کانال'), T('Spend', 'هزینه'), T('Members', 'عضو'), 'CPA', 'ROAS'].forEach((h, i) => text(h, cols[i], y, dim));
   rule(y + 9);
   y += 28;
   for (const { c, s } of r.channels.slice(0, 5)) {
-    [c.channel, million(s.spend), fa(s.joins), fa(roundTo(s.spend / s.joins, 100)), `${fa(s.value / s.spend, 1)} برابر`].forEach((v, i) => text(v, cols[i], y));
+    [c.channel, million(s.spend), num(s.joins), amount(s.spend / s.joins, 100), T(`${num(s.value / s.spend, 1)}×`, `${num(s.value / s.spend, 1)} برابر`)].forEach((v, i) => text(v, cols[i], y));
     rule(y + 9);
     y += 28;
   }
   y += 18;
-  head('پیشنهاد برای هفتهٔ بعد');
-  for (const line of r.advice) { g.fillStyle = '#14191d'; g.beginPath(); g.arc(R - 4, y - 5, 2.4, 0, 7); g.fill(); y = wrap(line, R - 18, y, W - 2 * M - 20); }
+  head(T('Suggestions for next week', 'پیشنهاد برای هفتهٔ بعد'));
+  for (const line of r.advice) { g.fillStyle = '#14191d'; g.beginPath(); g.arc(X(R - 4), y - 5, 2.4, 0, 7); g.fill(); y = wrap(line, R - 18, y, W - 2 * M - 20); }
   text(REPORT_NOTE, R, H - 44, dim);
   return canvas;
 }
@@ -2192,12 +2396,12 @@ $('#pdfBtn').addEventListener('click', async () => {
   const canvas = await reportCanvas();
   const binary = atob(canvas.toDataURL('image/jpeg', .93).split(',')[1]);
   download('admetrics-weekly-report.pdf', pdfFromJpeg(Uint8Array.from(binary, ch => ch.charCodeAt(0)), canvas.width, canvas.height), 'application/pdf');
-  toast('فایل PDF دانلود شد.');
+  toast(T('PDF downloaded.', 'فایل PDF دانلود شد.'));
 });
 $('#csvBtn').addEventListener('click', () => {
-  const rows = [['کد', 'کمپین', 'کانال', 'دسته', 'هزینه (تومان)', 'نمایش', 'کلیک', 'عضو', 'CPA', 'ROAS'], ...reportData().channels.map(({ c, s }) => [c.id, c.name, c.channel, Engine.CATEGORIES[c.cat], Math.round(s.spend), Math.round(s.views), Math.round(s.clicks), Math.round(s.joins), Math.round(s.spend / s.joins), (s.value / s.spend).toFixed(2)])];
+  const rows = [[T('ID', 'کد'), T('Campaign', 'کمپین'), T('Channel', 'کانال'), T('Category', 'دسته'), T('Spend (USD)', 'هزینه (تومان)'), T('Views', 'نمایش'), T('Clicks', 'کلیک'), T('Members', 'عضو'), 'CPA', 'ROAS'], ...reportData().channels.map(({ c, s }) => [c.id, c.name, c.channel, Engine.CATEGORIES[c.cat], T((s.spend / TOMAN_PER_USD).toFixed(2), Math.round(s.spend)), Math.round(s.views), Math.round(s.clicks), Math.round(s.joins), T((s.spend / s.joins / TOMAN_PER_USD).toFixed(2), Math.round(s.spend / s.joins)), (s.value / s.spend).toFixed(2)])];
   download('admetrics-weekly-report.csv', ['\ufeff', rows.map(r => r.map(v => `"${v}"`).join(',')).join('\r\n')], 'text/csv');
-  toast('فایل CSV دانلود شد؛ با اکسل باز می‌شود.');
+  toast(T('CSV downloaded. You can open it in Excel.', 'فایل CSV دانلود شد؛ با اکسل باز می‌شود.'));
 });
 
 /* ---------- start ---------- */

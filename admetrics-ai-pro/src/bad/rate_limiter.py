@@ -1,5 +1,5 @@
 async def update_all(campaigns):
-    # همهٔ درخواست‌ها هم‌زمان و بدون صف
+    # every request at once, with no queue
     await asyncio.gather(*[
         client.post(
             f"/campaigns/{c.id}/set-cpm",
@@ -7,5 +7,5 @@ async def update_all(campaigns):
         )
         for c in campaigns
     ])
-    # پاسخ ۴۲۹ اصلاً بررسی نمی‌شود؛ بخشی از
-    # قیمت‌ها قدیمی می‌ماند و کسی خبردار نمی‌شود
+    # 429 responses are never checked, so some
+    # bids stay outdated and nobody notices

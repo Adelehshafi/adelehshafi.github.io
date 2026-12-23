@@ -6,7 +6,9 @@
   --cyan-t: #5fd3ea; --green-t: #4fd6a4; --amber-t: #f3bd4d; --rose-t: #ff8fa6;
   --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Roboto Mono", "Liberation Mono", "DejaVu Sans Mono", Vazirmatn, monospace;
   --gap: 12px;
+  --forward: to right;
 }
+[dir=rtl] { --forward: to left; }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 150px; }
 body { background: var(--bg); color: var(--ink); font: 400 15px/1.75 Vazirmatn, Tahoma, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; padding-bottom: 88px; }
@@ -138,7 +140,7 @@ table { border-collapse: collapse; width: 100%; }
 .heat > button { height: 27px; border: 0; border-radius: 3px; padding: 0; background: var(--c); }
 .heat > button:hover { outline: 2px solid var(--ink); }
 .heat-key { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; color: var(--soft); }
-.heat-key i { width: 130px; height: 9px; border-radius: 3px; background: linear-gradient(to left, #7fe3f5, #12a5c4, #0f3944); }
+.heat-key i { width: 130px; height: 9px; border-radius: 3px; background: linear-gradient(var(--forward), #0f3944, #12a5c4, #7fe3f5); }
 
 /* campaigns */
 .roster { grid-template-columns: minmax(0, 2.3fr) minmax(330px, 1fr); align-items: start; margin-top: 0; }
@@ -168,8 +170,8 @@ table { border-collapse: collapse; width: 100%; }
 .bid-now { display: flex; align-items: baseline; justify-content: space-between; margin-top: 12px; }
 .bid-now b { font-size: 30px; font-weight: 750; }
 input[type=range] { appearance: none; width: 100%; height: 28px; background: none; margin: 4px 0; cursor: pointer; touch-action: pan-y; }
-input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to left, var(--cyan) var(--p, 50%), var(--line) var(--p, 50%)); }
-input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(to left, var(--cyan) var(--p, 50%), var(--line) var(--p, 50%)); }
+input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(var(--forward), var(--cyan) var(--p, 50%), var(--line) var(--p, 50%)); }
+input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(var(--forward), var(--cyan) var(--p, 50%), var(--line) var(--p, 50%)); }
 input[type=range]::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); border: 4px solid var(--cyan); margin-top: -8px; }
 input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--ink); border: 4px solid var(--cyan); }
 .outlook { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border-block: 1px solid var(--line); margin-top: 10px; }
@@ -361,6 +363,22 @@ dialog::backdrop { background: #04070ac7; }
   .diff-pane { padding: 12px; } #diffSeg { width: 100%; } #diffSeg button { white-space: normal; line-height: 1.5; font-size: 13px; }
   .paper-wrap { padding: 8px; } .paper { padding: 20px 14px; } .p-kpi { grid-template-columns: 1fr 1fr; } .paper h3 { font-size: 19px; }
   .toasts { inset-block-start: 12px; inset-inline: 12px; }
+}
+/* English reads from left to right */
+[dir=ltr] body { line-height: 1.6; }
+[dir=ltr] .rule .say { line-height: 2.1; }
+[dir=ltr] .ticker span { direction: ltr; }
+[dir=ltr] .heat > span.day { direction: ltr; }
+[dir=ltr] :is(.vs-bars, .p-bar) i { border-radius: 0 4px 4px 0; }
+[dir=ltr] .camps tbody tr.sel { box-shadow: inset 3px 0 var(--cyan-t); }
+[dir=ltr] :is(.camps, .steps) small { text-align: left; }
+[dir=ltr] .camps td.n small { direction: ltr; }
+[dir=ltr] .rule input.short { width: 4.6em; }
+[dir=ltr] abbr::before { content: "("; } [dir=ltr] abbr::after { content: ")"; }
+#langBtn { font-weight: 500; }
+@media (max-width: 720px) {
+  [dir=ltr] .camps small { margin: 0 0 0 10px; }
+  .top-row .brand { margin-inline-end: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }

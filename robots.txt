@@ -1,4 +1,4 @@
-# The home page and the ten portfolio demos are open to search engines.
+# The home page and all portfolio demos are open to search engines.
 # Other folders are redesign proposals and stay out.
 User-agent: *
 Allow: /$
@@ -14,6 +14,15 @@ Allow: /meridian-wholesale/
 Allow: /fleet-dispatch-demo/
 Allow: /farshid/
 Allow: /ninikolah/
+Allow: /ridgeline-roofing/
+Allow: /messenger-bot-demo/
+Allow: /scopeledger/
+Allow: /nexusops-ai-demo/
+Allow: /peyvand-app-demo/
+Allow: /aram-yad-demo/
+Allow: /rahtalaei-demo/
+Allow: /amlak-demo/
+Allow: /docs/
 Disallow: /
 
 Sitemap: https://adelehshafi.github.io/sitemap.xml

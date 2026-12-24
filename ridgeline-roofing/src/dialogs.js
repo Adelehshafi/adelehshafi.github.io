@@ -49,14 +49,14 @@ function strayText() {
 function audit() {
   const named = e => (e.getAttribute('aria-label') || (e.getAttribute('aria-labelledby') || '').split(' ').map(i => document.getElementById(i)?.textContent || '').join('') || (e.labels && [...e.labels].map(l => l.textContent).join('')) || e.textContent || '').trim();
   const bad = $$('button,a[href],input,select,textarea,[role=button],[role=slider]').filter(e => visible(e) && !e.closest('.hp') && !named(e)), im = $$('img'), noAlt = im.filter(i => !i.hasAttribute('alt')), ready = im.filter(i => i.complete && i.naturalWidth).length, fb = $$('[data-was=img]').length;
-  const d = document.documentElement, over = d.scrollWidth - d.clientWidth, stray = strayText(), size = new Blob([localStorage.getItem(KEY) || '']).size, dir = S.lang === 'fa' ? 'rtl' : 'ltr', csp = $('meta[http-equiv="Content-Security-Policy"]'), closed = !!csp && /connect-src 'none'/.test(csp.content), noindex = /noindex/.test($('meta[name=robots]')?.content || '');
+  const d = document.documentElement, over = d.scrollWidth - d.clientWidth, stray = strayText(), size = new Blob([localStorage.getItem(KEY) || '']).size, dir = S.lang === 'fa' ? 'rtl' : 'ltr', csp = $('meta[http-equiv="Content-Security-Policy"]'), closed = !!csp && /connect-src 'none'/.test(csp.content);
   return [
     { ok: !bad.length, t: L('Every control has a name', 'همهٔ دکمه‌ها نام دارند'), d: bad.length ? h`<bdi class="mono">${bad.slice(0, 3).map(e => e.tagName + '#' + e.id).join(' ')}</bdi>` : L('Buttons, links, and inputs checked', 'دکمه، پیوند و ورودی بررسی شد') },
     { ok: !noAlt.length, t: L('Images have alt text', 'تصویرها متن جایگزین دارند'), d: L(`${ready} loaded, ${im.length - ready} waiting to scroll into view, ${fb} replaced by a drawing`, `${num(ready)} بارگذاری‌شده، ${num(im.length - ready)} در انتظار نمایش، ${num(fb)} جایگزین با طرح`) },
     { ok: over <= 0, t: L('No sideways scroll', 'بدون اسکرول افقی'), d: L(`${innerWidth} px wide, ${Math.max(0, over)} px over`, `عرض ${num(innerWidth)} پیکسل، ${num(Math.max(0, over))} پیکسل اضافه`) },
     { ok: d.lang === S.lang && d.dir === dir && !stray.length, t: L('Language and direction match', 'زبان و جهت هماهنگ است'), d: stray.length ? h`${L('Not translated: ', 'ترجمه‌نشده: ')}<bdi class="mono">${stray.slice(0, 3).join(' · ')}</bdi>` : h`<bdi class="mono">lang=${d.lang} dir=${d.dir}</bdi>` },
     { ok: size < 100000, t: L('Saved data is small', 'دادهٔ ذخیره‌شده کم است'), d: L(`${num(size)} bytes in this browser`, `${num(size)} بایت در این مرورگر`) },
-    { ok: noindex && closed, t: L('Honest demo', 'نمایشی بودن شفاف است'), d: noindex && closed ? L('Hidden from search engines. The page is not allowed to send data anywhere.', 'از موتور جستجو پنهان است. صفحه اجازهٔ ارسال داده به هیچ جا ندارد.') : L('The noindex tag or the content policy is missing', 'برچسب noindex یا سیاست محتوا نیست') },
+    { ok: closed, t: L('Honest demo', 'نمایشی بودن شفاف است'), d: closed ? L('The page is not allowed to send data anywhere.', 'صفحه اجازهٔ ارسال داده به هیچ جا ندارد.') : L('The content policy is missing', 'سیاست محتوا نیست') },
   ];
 }
 const DRAWER = ['inspector', 'spec', 'menu'];

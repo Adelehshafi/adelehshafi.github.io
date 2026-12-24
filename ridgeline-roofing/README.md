@@ -38,7 +38,7 @@ A roof replacement estimator and inspection booking site for US homeowners, set 
 - A repeated booking request returns the same booking. If the slot is gone, the page offers the next open one. If the server is down, the request waits on the device and is sent again.
 - A Content Security Policy allows the script by its hash. Typed text is only ever shown as text, and CSV cells cannot start a formula.
 
-A real company needs these checks on a real server. The simulation shows the behaviour; it is not a security control. The page asks search engines not to index it, because the company is not real.
+A real company needs these checks on a real server. The simulation shows the behaviour; it is not a security control. The company is not real, and the page says so.
 
 ## Editing
 

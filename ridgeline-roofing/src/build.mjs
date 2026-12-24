@@ -19,7 +19,8 @@ const html = `<!DOCTYPE html>
 <title>${title}</title>
 <meta name="description" content="${desc}">
 <!-- This is a demo with a fictional brand, so search engines are asked to stay away. For a real client launch, change the next line to content="index, follow". -->
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://adelehshafi.github.io/ridgeline-roofing/">
 <meta name="theme-color" content="#F7F5F0">
 <!-- Only fonts and photos may load from outside, and nothing can be sent out. After editing a script by hand, run the build again so its hash matches. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src ${sha(early)} ${sha(js)}; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: blob: https://images.unsplash.com; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">

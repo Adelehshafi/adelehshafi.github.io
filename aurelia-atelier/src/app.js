@@ -12,12 +12,14 @@
   const photo = (id, w, hgt, fx = '&crop=faces,entropy') => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop${fx}&w=${w}&h=${hgt}&q=80`;
   /** Photo with a drawn fallback, so a broken image icon can never appear. */
   function pic(id, alt, w, hgt, sizes, kind, fx) {
-    if (!id) return art(kind);
+    if (!id) return art(kind, alt);
     const img = h('img', { alt, width: w, height: hgt, loading: 'lazy', decoding: 'async', sizes, srcset: [.6, 1, 1.8].map(k => `${photo(id, Math.round(w * k), Math.round(hgt * k), fx)} ${Math.round(w * k)}w`).join(', ') });
-    img.addEventListener('error', () => img.replaceWith(art(kind)), { once: true });
+    img.addEventListener('error', () => img.replaceWith(art(kind, img.alt)), { once: true });
     img.src = photo(id, w, hgt, fx);
     return img;
   }
+  const lookOf = d => `${T(d.name)}${fa() ? '، ' : ', '}${T(d.look)}`;
+  const pct = n => num(n) + (fa() ? '٪' : '%');
   const slideTo = box => requestAnimationFrame(() => {
     const on = $('[aria-pressed=true]', box);
     let s = $('.sl', box);
@@ -42,7 +44,7 @@
   }
   const openDlg = id => { const d = $('#' + id); if (!d.open) d.showModal(); return d; };
   const closeDlg = id => $('#' + id).open && $('#' + id).close();
-  const head = (id, title) => h('div', { class: 'dh' }, h('h2', { id: id + 'T' }, title), h('button', { class: 'ico', type: 'button', 'aria-label': t('close'), 'data-k': 'x', click: () => closeDlg(id) }, icon(X)));
+  const head = (id, title, extra) => h('div', { class: 'dh' }, h('h2', { id: id + 'T' }, title), extra, h('button', { class: 'ico', type: 'button', 'aria-label': t('close'), 'data-k': 'x', click: () => closeDlg(id) }, icon(X)));
 
   /* ───────────── RENDER: page sections ───────────── */
   function renderStatic() {
@@ -51,11 +53,12 @@
     document.title = t('title');
     $('meta[name=description]').content = t('desc');
     $('meta[property="og:title"]').content = t('title'); $('meta[property="og:description"]').content = t('desc');
+    $('meta[property="og:locale"]').content = fa() ? 'fa_IR' : 'en_US'; $('meta[property="og:locale:alternate"]').content = fa() ? 'en_US' : 'fa_IR'; $('meta[property="og:image:alt"]').content = t('heroAlt');
     $('meta[name=theme-color]').content = S.theme === 'dark' ? '#0E0F11' : '#FAF8F5';
     $$('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
     $$('[data-ta]').forEach(e => e.setAttribute('aria-label', t(e.dataset.ta)));
     $$('[data-tp]').forEach(e => { e.placeholder = t(e.dataset.tp); });
-    $$('[data-talt]').forEach(e => { e.alt = t(e.dataset.talt); });
+    $$('[data-talt]').forEach(e => { if (e instanceof HTMLImageElement) e.alt = t(e.dataset.talt); else e.setAttribute('aria-label', t(e.dataset.talt)); });
     $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.act === S.lang));
     $('#loc').replaceChildren(...Object.entries(DATA.locs).map(([id, l]) => h('option', { value: id }, T(l.name))));
     $('#loc').value = S.loc;
@@ -71,7 +74,7 @@
         n && h('b', null, `${t('nextAv')}: ${n.date === addDays(w.iso, 1) ? t('tomorrow') : longDate(n.date)}${fa() ? '، ' : ', '}${clock(n.time)}`)));
     const m = S.appts.find(a => a.status !== 'x');
     $('#mine').hidden = !m;
-    if (m) { $('#mine').textContent = `${dateFmt(m.date, { month: 'short', day: 'numeric' })}${fa() ? '، ' : ', '}${clock(m.time)}`; $('#mine').setAttribute('aria-label', `${t('mineT')}: ${longDate(m.date)} ${clock(m.time)}`); }
+    if (m) { $('#mineD').textContent = `${dateFmt(m.date, { month: 'short', day: 'numeric' })}${fa() ? '، ' : ', '}${clock(m.time)}`; }
   }
 
   function matchPlan() {
@@ -118,7 +121,7 @@
     const list = shown(), wide = S.sort === 'rec' && list.length === DATA.treatments.length;
     $('#count').textContent = `${num(list.length)} ${t('found')}`;
     paint($('#cards'), list.length ? list.map((x, i) => h('article', { class: 'card' + (wide && (i === 0 || i === 5) ? ' wide' : ''), 'data-id': x.id },
-      h('div', { class: 'im' }, pic(x.img, '', wide && (i === 0 || i === 5) ? 860 : 440, wide && (i === 0 || i === 5) ? 430 : 400, wide && (i === 0 || i === 5) ? '(max-width:640px) 100vw, 860px' : '(max-width:640px) 100vw, 440px', x.art, x.fx)),
+      h('div', { class: 'im' }, pic(x.img, T(x.alt), wide && (i === 0 || i === 5) ? 860 : 440, wide && (i === 0 || i === 5) ? 430 : 400, wide && (i === 0 || i === 5) ? '(max-width:640px) 100vw, 860px' : '(max-width:640px) 100vw, 440px', x.art, x.fx)),
       h('h3', null, btn('', T(x.name), () => openProto(x.id), { 'data-k': 'v' + x.id })),
       h('p', { class: 'd' }, T(x.d)), h('div', { class: 'tags' }, h('span', { class: 'tag' }, T(x.out))),
       h('dl', { class: 'meta num' }, dl([[t('from'), money(x.price)], [t('time'), dur(x.mins)], [t('rec'), down(x.down)]])),
@@ -144,13 +147,13 @@
     const box = $('#ba'), k = $('.knob', box);
     box.style.setProperty('--p', baPos + '%');
     k.setAttribute('aria-valuenow', Math.round(baPos));
-    k.setAttribute('aria-valuetext', `${t('before')} ${num(Math.round(baPos))}%`);
+    k.setAttribute('aria-valuetext', `${t('before')} ${pct(Math.round(baPos))}`);
     $('.cap.l', box).style.opacity = baPos > 16 ? 1 : 0; $('.cap.r', box).style.opacity = baPos < 84 ? 1 : 0;
   }
   function renderGallery() {
     const list = DATA.cases.filter(c => S.gcat === 'all' || c.cat === S.gcat);
     if (!list.some(c => c.id === S.gcase)) S.gcase = list[0].id;
-    const c = DATA.cases.find(x => x.id === S.gcase), lab = k => `${t(k)}: ${T(c.t)}`;
+    const c = DATA.cases.find(x => x.id === S.gcase), lab = k => `${t('fig')}${fa() ? '، ' : ', '}${fa() ? t(k) : t(k).toLowerCase()}: ${T(c.alt[+(k === 'after')])}`;
     const [a, b] = c.kind === 'smile' ? [smile(c.a, lab('before')).svg, smile(c.b, lab('after')).svg] : c.kind === 'skin' ? [skin({ tone: 0, red: c.red, seed: c.seed }, lab('before')), skin({ tone: 1, red: c.red, seed: c.seed }, lab('after'))] : [profile({ v: 0 }, lab('before')), profile({ v: 1 }, lab('after'))];
     b.classList.add('aft');
     const knob = h('div', { class: 'knob', role: 'slider', tabindex: 0, 'aria-label': t('baLabel'), 'aria-valuemin': 0, 'aria-valuemax': 100, 'data-k': 'knob',
@@ -167,18 +170,18 @@
   const SHADES = ['A3.5', 'A3', 'A2', 'A1', 'B1', 'BL4', 'BL3', 'BL2', 'BL1'];
   const shadeName = () => SHADES[Math.min(8, Math.floor(S.studio.shade / 100 * 9))];
   function renderStudio() {
-    studio = smile(studioParams(), t('sH'));
+    studio = smile(studioParams(), t('studioAlt'));
     paint($('#stage'), studio.svg);
     paint($('#rngs'), [['shade', 'r1'], ['align', 'r2'], ['width', 'r3'], ['length', 'r4']].map(([k, l]) => {
-      const val = () => k === 'shade' ? shadeName() : num(S.studio[k]) + (fa() ? '٪' : '%');
+      const val = () => k === 'shade' ? shadeName() : pct(S.studio[k]);
       const out = h('output', { for: 'r-' + k, class: 'num ltr' }, val());
-      return h('div', { class: 'rng' }, h('label', { for: 'r-' + k }, t(l)), out, h('input', { type: 'range', id: 'r-' + k, 'data-k': 'r' + k, min: 0, max: 100, value: S.studio[k], input: e => { S.studio[k] = +e.target.value; out.textContent = val(); studio.put(studioParams()); } }));
+      return h('div', { class: 'rng' }, h('label', { for: 'r-' + k }, t(l)), out, h('input', { type: 'range', id: 'r-' + k, 'data-k': 'r' + k, min: 0, max: 100, value: S.studio[k], 'aria-valuetext': val(), input: e => { S.studio[k] = +e.target.value; out.textContent = val(); e.target.setAttribute('aria-valuetext', val()); studio.put(studioParams()); } }));
     }));
   }
 
   function renderTeam() {
     const list = DATA.team.filter(d => (S.dcat === 'all' || d.cat === S.dcat || d.does.some(i => byId[i].cat === S.dcat)) && (S.dloc === 'all' || d.loc.includes(S.dloc)));
-    paint($('#team'), list.length ? list.map(d => h('article', { class: 'doc' }, h('div', { class: 'im' }, pic(d.img, T(d.name), 420, 525, '(max-width:640px) 100vw, 420px')),
+    paint($('#team'), list.length ? list.map(d => h('article', { class: 'doc' }, h('div', { class: 'im' }, pic(d.img, lookOf(d), 420, 525, '(max-width:640px) 100vw, 420px')),
       h('h3', null, T(d.name)), h('p', { class: 'role' }, T(d.role)), h('p', { class: 'lg' }, `${T(d.sp).join(fa() ? '، ' : ', ')} · ${d.loc.map(l => T(DATA.locs[l].name)).join(fa() ? ' و ' : ' and ')}`),
       h('div', { class: 'tags' }, d.tags.map(x => h('span', { class: 'tag' }, T(x)))),
       h('div', { class: 'row' }, btn('link', t('profile'), () => openDoc(d.id), { 'aria-label': `${t('profile')}: ${T(d.name)}` }), btn('link', t('bookShort'), () => openWiz({ doc: d.id }), { 'aria-label': `${t('bookWith')} ${T(d.name)}` })))) : h('p', { class: 'none' }, t('noDoc')));
@@ -210,7 +213,7 @@
       return h('div', { class: 'opt' }, h('input', { type: 'checkbox', id: 'e-' + x.id, 'data-k': 'e' + x.id, checked: !!q, change: e => setItem(x.id, e.target.checked ? first : 0) }),
         h('label', { for: 'e-' + x.id }, T(x.name), h('small', { class: 'num' }, `${money(unitPrice(x, q || first))} ${T(x.unit)}`)),
         x.tiers && q ? h('div', { class: 'qty' }, h('select', { 'data-k': 'q' + x.id, 'aria-label': `${T(x.name)}: ${t('teeth')}`, change: e => setItem(x.id, +e.target.value) }, x.qty.map(n => h('option', { value: n, selected: n === q }, `${num(n)} ${t('teeth')}`))))
-          : x.qty && q ? h('div', { class: 'qty', role: 'group', 'aria-label': T(x.name) }, btn('', '−', () => setItem(x.id, q - 1), { 'aria-label': '−1', 'data-k': 'm' + x.id }), h('output', null, num(q)), btn('', '+', () => setItem(x.id, Math.min(x.qty.at(-1), q + 1)), { 'aria-label': '+1', 'data-k': 'a' + x.id })) : h('span'),
+          : x.qty && q ? h('div', { class: 'qty', role: 'group', 'aria-label': T(x.name) }, btn('', '−', () => setItem(x.id, q - 1), { 'aria-label': `${t('less')}: ${T(x.name)}`, 'data-k': 'm' + x.id }), h('output', null, num(q)), btn('', '+', () => setItem(x.id, Math.min(x.qty.at(-1), q + 1)), { 'aria-label': `${t('more')}: ${T(x.name)}`, 'data-k': 'a' + x.id })) : h('span'),
         h('span', { class: 'p num' }, q ? money(lineTotal(x.id, q)) : ''));
     }));
     const b = bill(), any = b.sub > 0, saved = STORE.get('estimate');
@@ -261,14 +264,15 @@
       h('form', { novalidate: true, submit: e => {
         e.preventDefault();
         const ok = !API.validate({ email: mail.value }).email;
-        if (ok) { STORE.set('news', true); mail.value = ''; msg.textContent = t('subOk'); API.trace('POST', '/api/v1/newsletter', 202, { req: { email: '[redacted]' } }); } else { mail.setAttribute('aria-invalid', 'true'); msg.textContent = t('eMail'); mail.focus(); }
+        if (ok) { mail.value = ''; msg.textContent = t('subOk'); API.trace('POST', '/api/v1/newsletter', 202, { req: { email: '[redacted]' } }); } else { mail.setAttribute('aria-invalid', 'true'); msg.textContent = t('eMail'); mail.focus(); }
       } }, h('h3', null, t('news')), h('p', null, t('newsD')), h('div', { class: 'news' }, mail, h('button', { class: 'btn gold sm' }, t('subB'))), msg));
   }
 
   /* ───────────── MODALS: protocol, comparison, profile, menu ───────────── */
+  const shownId = {};
   function openProto(id) {
     const x = byId[id], box = $('#proto');
-    paint(box, head('proto', T(x.name)), h('div', { class: 'db', tabindex: 0 }, h('div', { class: 'hero-im' }, pic(x.img, '', 620, 300, '620px', x.art, x.fx)), h('p', { class: 'lead' }, T(x.d)),
+    paint(box, head('proto', T(x.name)), h('div', { class: 'db', tabindex: 0 }, h('div', { class: 'hero-im' }, pic(x.img, T(x.alt), 620, 300, '620px', x.art, x.fx)), h('p', { class: 'lead' }, T(x.d)),
       h('dl', { class: 'recap' }, dl([[t('from'), `${money(x.price)} ${T(x.unit)}`], [t('time'), dur(x.mins)], [t('visits'), num(x.visits)], [t('rec'), down(x.down)]])),
       h('section', null, h('h3', null, t('tlH')), h('ol', { class: 'tl', style: 'margin-top:14px' }, x.steps.map(([a, b]) => h('li', null, h('b', null, T(a)), h('span', null, T(b)))))),
       h('section', { style: 'margin-top:14px' }, h('h3', null, t('idH')), h('ul', { class: 'dash' }, x.ideal.map(i => h('li', null, T(i))))),
@@ -276,6 +280,7 @@
       h('section', { class: 'qa' }, h('h3', null, t('qaH')), x.qa.map(([q, a]) => [h('b', null, T(q)), h('p', null, T(a))]))),
       h('div', { class: 'df' }, btn('btn line', t('addEst'), () => { setItem(id, S.est.items[id] || (x.qty ? x.qty[0] : 1)); toast(t('added')); }, { 'data-k': 'ae' }), btn('btn', t('bookThis'), () => { closeDlg('proto'); openWiz({ items: { [id]: x.qty ? x.qty[0] : 1 } }); }, { 'data-k': 'bt' })));
     openDlg('proto');
+    shownId.proto = id;
     API.trace('GET', `/api/v1/treatments/${id}`, 200);
   }
   function openCmp() {
@@ -287,30 +292,39 @@
   }
   function openDoc(id) {
     const d = docById[id];
-    paint($('#doc'), head('doc', T(d.name)), h('div', { class: 'docm', tabindex: 0 }, h('div', { class: 'im' }, pic(d.img, T(d.name), 420, 620, '420px')), h('div', { class: 'tx' }, h('p', { style: 'color:var(--goldink);font-weight:600' }, T(d.role)), h('blockquote', null, T(d.q)),
+    paint($('#doc'), head('doc', T(d.name)), h('div', { class: 'docm', tabindex: 0 }, h('div', { class: 'im' }, pic(d.img, lookOf(d), 420, 620, '420px')), h('div', { class: 'tx' }, h('p', { style: 'color:var(--goldink);font-weight:600' }, T(d.role)), h('blockquote', null, T(d.q)),
       h('h3', null, t('edu')), h('ul', { class: 'dash' }, d.edu.map(x => h('li', null, T(x)))), h('h3', null, t('focus')), h('p', null, T(d.f)), h('h3', null, t('langs')), h('p', null, T(d.sp).join(fa() ? '، ' : ', ')),
       btn('btn', `${t('bookWith')} ${T(d.name)}`, () => { closeDlg('doc'); openWiz({ doc: id }); }, { style: 'margin-top:26px;white-space:normal' }))));
-    openDlg('doc');
+    openDlg('doc'); shownId.doc = id;
   }
   function openMenu() {
     paint($('#menu'), head('menu', t('menu')), h('div', { class: 'db' }, h('ul', null, SECTIONS.map(([id, k]) => h('li', null, h('a', { href: '#' + id, class: 'link', style: 'font:500 28px/1.5 var(--serif);text-decoration:none', click: () => closeDlg('menu') }, t(k))))),
       h('div', { style: 'margin-top:24px' }, h('label', { class: 'lab', for: 'mloc' }, t('locLabel')), h('select', { class: 'sel', id: 'mloc', style: 'display:block;width:100%;margin-top:6px', change: e => setLoc(e.target.value) }, Object.entries(DATA.locs).map(([id, l]) => h('option', { value: id, selected: id === S.loc }, T(l.name))))),
-      h('div', { class: 'row', style: 'margin-top:20px' }, btn('btn line sm', t('cmdOpen'), () => { closeDlg('menu'); openCmdk(); }), btn('btn line sm', t('tourBtn'), () => { closeDlg('menu'); startTour(); })))
-      , h('div', { class: 'df' }, btn('btn', t('bookLong'), () => { closeDlg('menu'); openWiz(); }, { style: 'flex:1' })));
+      h('div', { class: 'row', style: 'margin-top:20px' }, btn('btn line sm', t('cmdOpen'), () => { closeDlg('menu'); openCmdk(); }), btn('btn line sm', t('tourBtn'), () => { closeDlg('menu'); startTour(); }))),
+      h('div', { class: 'df' }, btn('btn', t('bookLong'), () => { closeDlg('menu'); resumeWiz(); }, { style: 'flex:1' })));
     openDlg('menu');
   }
 
   /* ───────────── MODALS: booking wizard ───────────── */
   const blankForm = () => ({ name: '', email: '', phone: '', kind: 'new', notes: '', consent: false });
   let B = { form: blankForm() }, holdT;
+  /** Plain "Book" buttons return to an unfinished booking. Buttons that name a treatment, doctor, or time start a new one. */
+  function resumeWiz() {
+    if (!B.items || B.move || B.step > 4 || !Object.keys(B.items).length) return openWiz();
+    if (B.step === 4 && !API.slots(B.loc, B.doc, B.items, B.date).some(s => s.free && s.time === B.time)) { B.time = null; B.step = 3; B.err = { step: 'eSlot' }; }
+    if (B.step === 4) startHold();
+    renderWiz(); openDlg('wiz');
+  }
   function openWiz(o = {}) {
     const loc = o.loc || (o.doc && o.doc !== 'any' && !docById[o.doc].loc.includes(S.loc) ? docById[o.doc].loc[0] : S.loc);
     clearInterval(holdT);
-    B = { step: o.step || 1, items: { ...(o.items || (o.doc && !o.move ? { [docById[o.doc].does[0]]: byId[docById[o.doc].does[0]].qty?.[0] || 1 } : {})) }, addons: o.addons ? [...o.addons] : [], loc, doc: o.doc || 'any', date: null, time: null, month: null, err: {}, tried: false, move: o.move || null, key: crypto.randomUUID ? crypto.randomUUID() : hex(16), lost: null, form: { ...B.form, notes: o.note || B.form.notes, consent: false }, hold: 0 };
+    B = { step: o.step || 1, items: { ...(o.items || (o.doc && !o.move ? { [docById[o.doc].does[0]]: byId[docById[o.doc].does[0]].qty?.[0] || 1 } : {})) }, addons: o.addons ? [...o.addons] : [], loc, doc: o.doc || 'any', date: null, time: null, month: null, err: {}, tried: false, move: o.move || null, key: crypto.randomUUID ? crypto.randomUUID() : hex(16), lost: null, form: { ...B.form, notes: o.note ? o.note() : B.form.notes, consent: false }, autoNote: o.note || null, hold: 0 };
     if (o.slot) { B.date = o.slot.date; B.time = o.slot.time; }
     renderWiz(); openDlg('wiz');
   }
   $('#wiz').addEventListener('close', () => clearInterval(holdT));
+  /** The wizard covers the page header, so it carries its own language switch. */
+  const wizLang = () => btn('link swap', t('otherLang'), () => setLang(fa() ? 'en' : 'fa'), { 'data-k': 'wl', lang: fa() ? 'en' : 'fa' });
   const wizOpts = () => API.who(B.loc, B.items);
   function wizGo(n) {
     if (n > B.step) {
@@ -342,8 +356,8 @@
     if (n === 5) return renderDone();
     const last = moving ? n === 3 : n === 4, first = moving ? 3 : 1;
     const body = [wiz1, wiz2, wiz3, wiz4][n - 1]();
-    paint($('#wiz'), head('wiz', t(moving ? 'wR' : 'wT')), !moving && h('div', { class: 'prog', 'aria-hidden': 'true' }, [1, 2, 3, 4, 5].map(i => h('i', { class: i <= n ? 'on' : '' }))),
-      h('div', { class: 'db' }, !moving && h('p', { class: 'sample' }, `${t('step')} ${num(n)} ${t('of')} ${num(5)}`), body, B.err.step && h('p', { class: 'note bad', role: 'alert' }, t(B.err.step))),
+    paint($('#wiz'), head('wiz', t(moving ? 'wR' : 'wT'), wizLang()), !moving && h('div', { class: 'prog', 'aria-hidden': 'true' }, [1, 2, 3, 4, 5].map(i => h('i', { class: i <= n ? 'on' : '' }))),
+      h('div', { class: 'db' }, !moving && h('p', { class: 'sample' }, `${t('step')} ${num(n)} ${t('of')} ${num(5)}${fa() ? '؛ ' : '. '}${t('demoLine')}`), body, B.err.step && h('p', { class: 'note bad', role: 'alert' }, t(B.err.step))),
       h('div', { class: 'df' }, n > first ? btn('btn line', t('back'), () => wizGo(n - 1), { 'data-k': 'bk' }) : h('span'), btn('btn', last ? t(moving ? 'confR' : 'confirm') : t('next'), last ? submitWiz : () => wizGo(n + 1), { 'data-k': 'nx' })));
   }
   const wizHead = (a, b) => [h('h3', { id: 'wizS', tabindex: -1, style: 'outline:0' }, t(a)), b && h('p', { class: 'hint' }, t(b))];
@@ -376,7 +390,7 @@
         h('div', { class: 'g' }, [0, 1, 2, 3, 4, 5, 6].map(i => h('span', null, dateFmt(addDays('2026-11-01', w0 + i), { weekday: fa() ? 'narrow' : 'short' }))), Array.from({ length: pad }, () => h('span')),
           days.map(d => { const ok = d > today && d <= max && API.slots(B.loc, B.doc, B.items, d).some(s => s.free); return btn('num', dateFmt(d, { day: 'numeric' }), () => { B.date = d; B.time = null; B.err = {}; B.lost = null; renderWiz(); API.trace('GET', `/api/v1/availability?location=${B.loc}&specialist=${B.doc}&date=${d}`, 200, { res: { open: API.slots(B.loc, B.doc, B.items, d).filter(s => s.free).map(s => s.time) } }); }, { disabled: !ok, 'aria-pressed': d === B.date, 'aria-label': longDate(d), 'data-k': 'd' + d }); }))),
       B.date && h('p', { style: 'font-weight:600;margin-bottom:12px' }, longDate(B.date)),
-      slots.length ? h('div', { class: 'slots', role: 'group' }, slots.map(s => s.free ? btn('num', clock(s.time), () => { B.time = s.time; B.err = {}; B.lost = null; renderWiz(); }, { 'aria-pressed': s.time === B.time, 'data-k': 't' + s.time }) : h('button', { type: 'button', disabled: true, class: 'num' }, h('s', null, clock(s.time)), h('small', null, t('booked'))))) : h('p', { class: 'hint' }, t('noSlots')),
+      slots.length ? h('div', { class: 'slots', role: 'group', 'aria-label': t('slotsL') }, slots.map(s => s.free ? btn('num', clock(s.time), () => { B.time = s.time; B.err = {}; B.lost = null; renderWiz(); }, { 'aria-pressed': s.time === B.time, 'data-k': 't' + s.time }) : h('button', { type: 'button', disabled: true, class: 'num' }, h('s', null, clock(s.time)), h('small', null, t('booked'))))) : h('p', { class: 'hint' }, t('noSlots')),
       local && h('p', { class: 'note' }, local),
       B.lost && h('div', { class: 'note bad', role: 'alert' }, `${t('lost')} ${B.lost.date === B.date ? '' : longDate(B.lost.date) + (fa() ? '، ' : ', ')}${clock(B.lost.time)}. `, btn('link', t('take'), () => { B.date = B.lost.date; B.time = B.lost.time; B.month = null; B.lost = null; renderWiz(); }, { 'data-k': 'take' })),
       B.time && !B.lost && h('p', { class: 'sample', style: 'margin-top:14px' }, `${t('clashH')}: `, btn('link', t('clash'), collide, { 'data-k': 'clash', style: 'font-size:14px' }))];
@@ -400,8 +414,8 @@
     wiz4.check = check;
     const field = (k, label, more) => h('label', { class: 'f' }, t(label), h('input', { id: 'w-' + k, 'data-k': 'i' + k, value: B.form[k], 'aria-describedby': `w-${k}-e`, required: true, input: e => { if (k === 'phone') { const v = maskPhone(e.target.value); if (e.target.selectionStart === e.target.value.length) e.target.value = v; } B.form[k] = e.target.value; if ($('#w-' + k + '-e').textContent) check(k); }, blur: () => check(k), ...more }), h('span', { class: 'e', id: `w-${k}-e`, 'aria-live': 'polite' }));
     return [wizHead('w4', 'w4h'), h('p', { class: 'note' }, `${longDate(B.date)}${fa() ? '، ' : ', '}${clock(B.time)}. ${t('held')} `, h('b', { id: 'hold', class: 'num' }, holdText())),
-      field('name', 'fn', { autocomplete: 'name' }), field('email', 'em', { type: 'email', autocomplete: 'email', dir: 'ltr' }), field('phone', 'ph', { type: 'tel', autocomplete: 'tel', dir: 'ltr', placeholder: fa() ? '0912 000 0000' : '(310) 555-0100' }),
-      h('div', { class: 'row', role: 'radiogroup', style: 'gap:22px;margin-bottom:16px' }, [['new', 'isNew'], ['ret', 'isRet']].map(([v, l]) => h('label', { class: 'chk' }, h('input', { type: 'radio', name: 'kind', checked: B.form.kind === v, change: () => { B.form.kind = v; } }), t(l)))),
+      field('name', 'fn', { autocomplete: 'name' }), field('email', 'em', { type: 'email', autocomplete: 'email', dir: 'ltr' }), field('phone', 'ph', { type: 'tel', autocomplete: 'tel', dir: 'ltr', placeholder: fa() ? '۰۹۱۲ ۰۰۰ ۰۰۰۰' : '(310) 555-0100' }),
+      h('div', { class: 'row', role: 'radiogroup', 'aria-label': t('kindL'), style: 'gap:22px;margin-bottom:16px' }, [['new', 'isNew'], ['ret', 'isRet']].map(([v, l]) => h('label', { class: 'chk' }, h('input', { type: 'radio', name: 'kind', checked: B.form.kind === v, change: () => { B.form.kind = v; } }), t(l)))),
       h('label', { class: 'f' }, t('notes'), h('textarea', { id: 'w-notes', maxlength: 600, value: B.form.notes, input: e => { B.form.notes = e.target.value; } })),
       h('label', { class: 'chk' }, h('input', { type: 'checkbox', id: 'w-consent', 'aria-describedby': 'w-consent-e', checked: B.form.consent, change: e => { B.form.consent = e.target.checked; check('consent'); }, style: 'margin-top:2px' }), h('span', null, t('consent'), h('span', { class: 'e', id: 'w-consent-e', 'aria-live': 'polite' })))];
   }
@@ -427,7 +441,7 @@
   const printAppt = a => printSheet(t('receipt'), [[t('refL'), h('span', { class: 'ltr' }, a.ref)], [t('patient'), a.name], ...apptRows(a)]);
   function renderDone() {
     const a = B.done;
-    paint($('#wiz'), head('wiz', t('wT')), h('div', { class: 'prog', 'aria-hidden': 'true' }, [1, 2, 3, 4, 5].map(() => h('i', { class: 'on' }))), h('div', { class: 'db' },
+    paint($('#wiz'), head('wiz', t('wT'), wizLang()), h('div', { class: 'prog', 'aria-hidden': 'true' }, [1, 2, 3, 4, 5].map(() => h('i', { class: 'on' }))), h('div', { class: 'db' },
       h('svg', { class: 'seal', viewBox: '0 0 62 80', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'aria-hidden': 'true' }, h('path', { d: 'M2 79V31a29 29 0 0 1 58 0v48' }), h('path', { d: 'M19 46l9 9 16-19', 'stroke-linecap': 'round' })),
       h('h3', { id: 'wizS', tabindex: -1, style: 'font-size:38px;outline:0' }, t('w5')), h('p', { class: 'hint' }, t('w5h')), h('p', { class: 'lab' }, t('refL')), h('p', { class: 'ref' }, a.ref),
       h('dl', { class: 'recap' }, dl([[t('patient'), a.name], ...apptRows(a)])),
@@ -439,7 +453,7 @@
     const L = DATA.locs[a.loc], s = instant(a.date, a.time, L.tz), z = d => d.toISOString().replace(/[-:]|\.\d{3}/g, ''), esc = x => String(x).replace(/[\\;,]/g, c => '\\' + c).replace(/\n/g, '\\n');
     const fold = l => { const out = []; let cur = '', n = 0; for (const c of l) { const b = new TextEncoder().encode(c).length; if (n + b > 73) { out.push(cur); cur = ' '; n = 1; } cur += c; n += b; } return [...out, cur].join('\r\n'); };
     const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Aurelia Atelier//Design concept//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', `UID:${a.ref}@aurelia.example`, `SEQUENCE:${a.seq || 0}`, `DTSTAMP:${z(new Date())}`, `DTSTART:${z(s)}`, `DTEND:${z(new Date(s.getTime() + 45 * 6e4))}`,
-      `SUMMARY:${esc('Aurelia Atelier: ' + itemList(cleanItems(a.items)))}`, `LOCATION:${esc(T(L.addr))}`, `DESCRIPTION:${esc(`${t('refL')}: ${a.ref}\n${T(docById[a.doc].name)}\n${t('w5h')}`)}`, 'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', `DESCRIPTION:${esc(t('wT'))}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'];
+      `SUMMARY:${esc(`Aurelia Atelier (${t('demoTag')}): ` + itemList(cleanItems(a.items)))}`, `LOCATION:${esc(T(L.addr))}`, `DESCRIPTION:${esc(`${t('refL')}: ${a.ref}\n${T(docById[a.doc].name)}\n${t('w5h')}`)}`, 'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', `DESCRIPTION:${esc(t('wT'))}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'];
     download(`${a.ref}.ics`, lines.map(fold).join('\r\n') + '\r\n', 'text/calendar;charset=utf-8');
   }
   function download(name, text, type) {
@@ -448,12 +462,13 @@
   }
   let asking = null;
   function openAppts() { asking = null; renderAppts(); openDlg('appts'); }
+  $('#appts').addEventListener('close', () => requestAnimationFrame(() => { if (document.activeElement === document.body && !$('dialog[open]')) $$('.top [data-act=book],.top [data-act=menu]').find(e => e.offsetParent)?.focus(); }));
   function renderAppts() {
     paint($('#appts'), head('appts', t('mineT')), h('div', { class: 'db' }, S.appts.length ? S.appts.map(a => { const off = a.status === 'x'; return h('article', { class: 'apc' + (off ? ' off' : '') }, h('div', { style: 'display:flex;justify-content:space-between;gap:10px;align-items:center' }, h('span', { class: 'ref', style: 'font-size:18px' }, a.ref), h('span', { class: 'st' + (off ? ' x' : '') }, t(off ? 'canc' : 'conf'))),
       h('dl', { class: 'recap' }, dl(apptRows(a))),
       off ? null : asking === a.ref ? h('div', { role: 'alert' }, h('p', { style: 'font-weight:600;margin-bottom:10px' }, t('sure')), h('div', { class: 'row' }, btn('btn sm', t('yes'), () => { a.status = 'x'; asking = null; STORE.set('appts', S.appts); API.trace('DELETE', `/api/v1/appointments/${a.ref}`, 204); renderAppts(); renderPulse(); toast(t('cancM')); }, { 'data-k': 'y' }), btn('btn line sm', t('no'), () => { asking = null; renderAppts(); }, { 'data-k': 'n' })))
         : h('div', { class: 'row' }, btn('btn sm', t('resch'), () => { closeDlg('appts'); openWiz({ step: 3, move: a.ref, items: cleanItems(a.items), loc: a.loc, doc: a.doc }); wizGo(3); }), btn('btn line sm', t('ics'), () => saveIcs(a)), btn('btn line sm', t('printR'), () => printAppt(a)), btn('link', t('cancel'), () => { asking = a.ref; renderAppts(); $('#appts [data-k=y]').focus(); }))); }) : h('p', { class: 'none' }, t('noApt'))),
-      h('div', { class: 'df' }, h('span'), btn('btn', t('bookShort'), () => { closeDlg('appts'); openWiz(); })));
+      h('div', { class: 'df' }, h('span'), btn('btn', t('bookShort'), () => { closeDlg('appts'); resumeWiz(); })));
   }
 
   /* ───────────── CMDK: command palette ───────────── */
@@ -461,7 +476,7 @@
   const goTo = id => { const e = $('#' + id); e.scrollIntoView(); if (location.hash !== '#' + id) history.pushState(null, '', '#' + id); };
   function openCmdk() {
     const all = [...SECTIONS.map(([id, k]) => [t(k), 'cSec', () => goTo(id)]),
-      [t('bookLong'), 'cAc', () => openWiz()], [t('mineT'), 'cAc', openAppts], [t('aLang'), 'cAc', () => setLang(fa() ? 'en' : 'fa')], [t('aTheme'), 'cAc', flipTheme], [t('aIns'), 'cAc', openIns], [t('tourBtn'), 'cAc', startTour],
+      [t('bookLong'), 'cAc', resumeWiz], [t('mineT'), 'cAc', openAppts], [t('aLang'), 'cAc', () => setLang(fa() ? 'en' : 'fa')], [t('aTheme'), 'cAc', flipTheme], [t('aIns'), 'cAc', openIns], [t('tourBtn'), 'cAc', startTour],
       ...DATA.treatments.map(x => [T(x.name), 'cTr', () => openProto(x.id), x.kw]), ...DATA.team.map(d => [T(d.name), 'cSp', () => openDoc(d.id), T(d.role)]),
       ...DATA.faq.map(f => [T(f[1]), 'cQ', () => { S.fcat = f[0]; S.fopen = DATA.faq.filter(x => x[0] === f[0]).indexOf(f); $('#fcats').sync(); renderFaq(); goTo('faq'); }])];
     let list = all, at = 0;
@@ -699,32 +714,50 @@ app.post('/intake', async (req, res) => {
     $('#sg').textContent = `X-Aurelia-Signature: sha256=${sig}\ncomputed:            sha256=${now}`;
     v.className = 'vd ' + (ok ? 'y' : 'n'); v.textContent = t(ok ? 'sigY' : 'sigN');
   }
+  let insBody = hookBody;
   function insData() {
-    const ta = h('textarea', { id: 'hk', spellcheck: 'false', 'aria-label': 'payload', value: hookBody });
+    const ta = h('textarea', { id: 'hk', spellcheck: 'false', 'aria-label': t('payload'), value: insBody, input: e => { insBody = e.target.value; } });
     return [h('h3', null, t('dH')), h('div', { class: 'ents' }, Object.entries(DATA.schema).map(([n, f]) => h('div', null, h('b', null, n), f.split('|').map(x => { const [a, ...r] = x.split(' '); return h('span', { style: 'display:block' }, a + ' ', h('i', null, r.join(' '))); })))),
       h('div', { class: 'hook' }, h('h3', null, t('wbH')), h('p', { class: 'hint' }, t('wbD')), ta, h('pre', { class: 'sig', id: 'sg', style: 'white-space:pre-wrap' }), h('p', { id: 'vd', role: 'status', class: 'vd', style: 'min-height:26px;margin-bottom:12px' }),
-        h('div', { class: 'row' }, btn('btn sm', t('verify'), verifyHook), btn('btn line sm', t('tamper'), () => { ta.value = hookBody.replace('11280', '112'); verifyHook(); }), btn('btn line sm', t('resetB'), () => { ta.value = hookBody; verifyHook(); })))];
+        h('div', { class: 'row' }, btn('btn sm', t('verify'), verifyHook), btn('btn line sm', t('tamper'), () => { ta.value = insBody = hookBody.replace('11280', '112'); verifyHook(); }), btn('btn line sm', t('resetB'), () => { ta.value = insBody = hookBody; verifyHook(); })))];
   }
   function contrast() {
     const px = c => { const m = c.match(/[\d.]+/g).map(Number); return m.slice(0, 3); }, lum = c => { const [r, g, b] = px(c).map(v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
     const pair = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }, css = (s, p) => getComputedStyle($(s))[p], bg = css('body', 'backgroundColor');
     return Math.min(pair(css('body', 'color'), bg), pair(css('#treatments .lead', 'color'), bg), pair(css('.doc .role', 'color'), bg), pair(css('#gallery .lead', 'color'), css('#gallery', 'backgroundColor')), pair(css('#heroBook', 'color'), css('#heroBook', 'backgroundColor')), pair(css('.plan>p', 'color'), css('.plan', 'backgroundColor')));
   }
+  /* Accessible names, following the order browsers use: labelledby, aria-label, native label, content, title, placeholder. */
+  const CONTROLS = 'button,a[href],input:not([type=hidden]),select,textarea,summary,' + ['button', 'link', 'slider', 'checkbox', 'radio', 'switch', 'tab', 'combobox', 'textbox'].map(r => `[role=${r}]`).join();
+  const exposed = e => e.checkVisibility({ visibilityProperty: true }) && !e.closest('[aria-hidden=true],[inert]');
+  function textOf(node, skip) {
+    return [...node.childNodes].map(n => {
+      if (n.nodeType === 3) return n.data;
+      if (n.nodeType !== 1 || n === skip || n.matches('[aria-hidden=true],[hidden],script,style')) return '';
+      return n.getAttribute('aria-label') || (n.matches('img') ? n.alt : n.matches('input,select,textarea') ? '' : textOf(n, skip));
+    }).join(' ').trim();
+  }
+  function accName(e) {
+    const refs = (e.getAttribute('aria-labelledby') || '').split(/\s+/).map(id => id && document.getElementById(id)).filter(Boolean);
+    const field = e.matches('input,select,textarea');
+    return refs.map(r => r.getAttribute('aria-label') || textOf(r)).join(' ').trim() || (e.getAttribute('aria-label') || '').trim() || [...e.labels || []].map(l => textOf(l, e)).join(' ').trim()
+      || (field ? e.matches('[type=submit],[type=button],[type=reset]') ? e.value.trim() : e.matches('[type=image]') ? e.alt.trim() : '' : e.matches('[role=slider],[role=combobox],[role=textbox]') ? '' : textOf(e))
+      || (e.title || '').trim() || (e.placeholder || '').trim();
+  }
   function audit() {
     const src = [...document.scripts].filter(s => !s.type).map(s => s.textContent).join(''), sinks = ['inner' + 'HTML', 'outer' + 'HTML', 'insertAdjacent' + 'HTML', 'document.' + 'write'].filter(x => src.includes(x));
     let ld = null; try { ld = JSON.parse($('script[type="application/ld+json"]').textContent); } catch { /* reported below */ }
     const csp = $('meta[http-equiv="Content-Security-Policy"]')?.content || '', imgs = $$('img'), broken = imgs.filter(i => i.complete && !i.naturalWidth && i.currentSrc), c = contrast();
     const handlers = $$('*').filter(e => [...e.attributes].some(a => a.name.startsWith('on'))).length;
-    const nameless = $$('button,a[href],input,select,textarea').filter(e => !(e.textContent.trim() || e.getAttribute('aria-label') || e.labels?.length || e.placeholder)).length;
-    const ext = [...document.scripts].filter(s => s.src).length, motion = [...document.styleSheets].some(s => [...s.cssRules].some(r => r.conditionText?.includes('prefers-reduced-motion')));
-    return [[!sinks.length, 'q1', `textContent, ${sinks.length} unsafe sinks`], [!handlers, 'q2', `${handlers} on* attributes`], [csp.includes("connect-src 'none'"), 'q3', "connect-src 'none'"], [ld?.['@context'] === 'https://schema.org', 'q4', [].concat(ld?.['@type'] || []).join(', ')],
-      [!!($('meta[property="og:title"]') && $('meta[name=viewport]') && $('link[rel=icon]')?.href.startsWith('data:')), 'q5', 'og:title, viewport, data: icon'], [!broken.length, 'q6', `${imgs.length} images, ${broken.length} broken`], [(document.documentElement.dir === 'rtl') === (document.documentElement.lang === 'fa'), 'q7', `lang=${document.documentElement.lang} dir=${document.documentElement.dir}`],
-      [c >= 4.5, 'q8', `lowest sampled ratio ${c.toFixed(2)}:1`], [motion, 'q9', `prefers-reduced-motion: ${matchMedia('(prefers-reduced-motion:reduce)').matches ? 'reduce' : 'no-preference'}`], [!nameless, 'q10', `${nameless} unnamed`], [!ext, 'q11', `${ext} external scripts`]];
+    const controls = $$(CONTROLS).filter(exposed), nameless = controls.filter(e => !accName(e)).map(e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : ''));
+    const sep = fa() ? '، ' : ', ', ext = [...document.scripts].filter(s => s.src).length, motion = [...document.styleSheets].some(s => [...s.cssRules].some(r => r.conditionText?.includes('prefers-reduced-motion')));
+    return [[!sinks.length, 'q1', `${num(sinks.length)} ${t('aSinks')}`], [!handlers, 'q2', `${num(handlers)} ${t('aOn')}`], [csp.includes("connect-src 'none'"), 'q3', "connect-src 'none'"], [ld?.['@context'] === 'https://schema.org', 'q4', [].concat(ld?.['@type'] || []).join(', ')],
+      [!!($('meta[property="og:title"]') && $('meta[name=viewport]') && $('link[rel=icon]')?.href.startsWith('data:')), 'q5', 'og:title, viewport, data: icon'], [!broken.length, 'q6', [[imgs.filter(i => i.naturalWidth).length, 'aImg'], [imgs.filter(i => !i.complete).length, 'aWait'], [broken.length, 'aBroken']].map(([n, k]) => `${num(n)} ${t(k)}`).join(sep)], [(document.documentElement.dir === 'rtl') === (document.documentElement.lang === 'fa'), 'q7', `lang=${document.documentElement.lang} dir=${document.documentElement.dir}`],
+      [c >= 4.5, 'q8', `${t('aLow')} ${num(+c.toFixed(2))}:${num(1)}`], [motion, 'q9', `prefers-reduced-motion: ${matchMedia('(prefers-reduced-motion:reduce)').matches ? 'reduce' : 'no-preference'}`], [!nameless.length, 'q10', `${num(controls.length)} ${t('aCtl')}${sep}${num(nameless.length)} ${t('aNo')}${nameless.length ? ': ' + nameless.join(', ') : ''}`], [!ext, 'q11', `${num(ext)} ${t('aExt')}`]];
   }
   function insAudit() {
-    const cell = (v, k) => h('div', null, h('b', { class: 'num' }, v), t(k));
-    return [h('p', { class: 'hint' }, t('auI')), h('div', { class: 'vit' }, cell(vit.lcp ? (vit.lcp / 1000).toFixed(2) + ' s' : '–', 'vLcp'), cell(vit.cls.toFixed(3), 'vCls'), cell($$('*').length.toLocaleString('en-US'), 'vDom'), cell((STORE.size() / 1024).toFixed(1) + ' KB', 'vSto')),
-      h('ul', { class: 'ck' }, audit().map(([ok, k, d]) => h('li', { class: ok ? '' : 'bad' }, icon(ok ? 'M3 10.500 8 15.500 17 5' : X), h('div', null, h('b', null, t(k), h('span', { class: 'sr' }, ` ${t(ok ? 'pass' : 'failS')}`)), h('code', { class: 'ltr' }, d))))),
+    const cell = (v, k) => h('div', null, h('b', { class: 'num', dir: document.documentElement.dir }, v), t(k));
+    return [h('p', { class: 'hint' }, t('auI')), h('div', { class: 'vit' }, cell(vit.lcp ? `${num(+(vit.lcp / 1000).toFixed(2))} ${t('sec')}` : '–', 'vLcp'), cell(num(+vit.cls.toFixed(3)), 'vCls'), cell(num($$('*').length), 'vDom'), cell(`${num(+(STORE.size() / 1024).toFixed(1))} ${t('kb')}`, 'vSto')),
+      h('ul', { class: 'ck' }, audit().map(([ok, k, d]) => h('li', { class: ok ? '' : 'bad' }, icon(ok ? 'M3 10.500 8 15.500 17 5' : X), h('div', null, h('b', null, t(k), h('span', { class: 'sr' }, ` ${t(ok ? 'pass' : 'failS')}`)), h('code', { dir: 'auto' }, d))))),
       h('p', { class: 'note', style: 'margin-top:22px' }, t('privN')), btn('btn line sm', t('wipe'), () => { STORE.wipe(); S.appts = []; renderPulse(); renderEst(); renderIns(); toast(t('wiped')); }, { 'data-k': 'wp' })];
   }
 
@@ -743,20 +776,29 @@ app.post('/intake', async (req, res) => {
   }
   function setLang(l) {
     if (l === S.lang) return;
+    const note = B.autoNote && B.form.notes === B.autoNote();
     S.lang = l; STORE.set('lang', l);
+    if (note) B.form.notes = B.autoNote();
     const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(null, '', u); }
     const y = [...$$('main>section')].find(s => s.getBoundingClientRect().bottom > 120), off = y?.getBoundingClientRect().top;
+    const at = baPos, mail = $('#nl').value;
     renderAll();
+    setBa(at); $('#nl').value = mail;
+    // Whatever is open on top changes language too, on the same step and with the same choices.
+    const redraw = { wiz: () => { renderWiz(); if (B.step === 4 && B.tried) ['name', 'email', 'phone', 'consent'].forEach(wiz4.check); }, appts: renderAppts, ins: renderIns, cmp: openCmp, menu: openMenu, proto: () => openProto(shownId.proto), doc: () => openDoc(shownId.doc) };
+    for (const [id, f] of Object.entries(redraw)) if ($('#' + id).open) f();
+    if (tour) showTour();
     if (y && scrollY > 40) scrollTo({ top: scrollY + y.getBoundingClientRect().top - off, behavior: 'instant' });
   }
   function setLoc(id) { S.loc = id; STORE.set('loc', id); $('#loc').value = id; renderPulse(); renderPlan(); renderFoot(); toast(`${T(DATA.locs[id].name)}`); API.trace('GET', `/api/v1/availability?location=${id}`, 200, { res: { next: API.next(id, 'any', {}) } }); }
   function flipTheme() { S.theme = S.theme === 'dark' ? 'light' : 'dark'; STORE.set('theme', S.theme); renderStatic(); }
 
+  const studioNote = (s, shade) => () => `${t('sNote')}: ${[[t('r1'), shade], [t('r2'), pct(s.align)], [t('r3'), pct(s.width)], [t('r4'), pct(s.length)]].map(x => x.join(' ')).join(fa() ? '، ' : ', ')}`;
   const ACTS = {
-    en: () => setLang('en'), fa: () => setLang('fa'), theme: flipTheme, cmdk: openCmdk, menu: openMenu, mine: openAppts, insp: openIns, tour: startTour, book: () => openWiz(),
+    en: () => setLang('en'), fa: () => setLang('fa'), theme: flipTheme, cmdk: openCmdk, menu: openMenu, mine: openAppts, insp: openIns, tour: startTour, book: resumeWiz,
     booknext: () => { const n = API.next(S.loc, 'any', {}); openWiz({ slot: n }); },
-    studiobook: () => openWiz({ items: { veneers: 8 }, note: `${t('sNote')}: ${t('r1')} ${shadeName()}, ${t('r2')} ${S.studio.align}%, ${t('r3')} ${S.studio.width}%, ${t('r4')} ${S.studio.length}%` }),
-    inquire: () => openWiz({ note: t('cNote') }),
+    studiobook: () => openWiz({ items: { veneers: 8 }, note: studioNote({ ...S.studio }, shadeName()) }),
+    inquire: () => openWiz({ note: () => t('cNote') }),
   };
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-act]'); if (a) ACTS[a.dataset.act]();
@@ -777,17 +819,18 @@ app.post('/intake', async (req, res) => {
   ba.addEventListener('pointerdown', e => { if (e.button) return; ba.setPointerCapture(e.pointerId); dragTo(e); $('.knob', ba).focus({ preventScroll: true }); });
   ba.addEventListener('pointermove', e => { if (ba.hasPointerCapture(e.pointerId)) dragTo(e); });
 
-  const hero = $('#heroImg'), heroFail = () => hero.replaceWith(Object.assign(art('arch')));
+  const hero = $('#heroImg'), heroFail = () => { const a = art('arch', t('heroAlt')); a.dataset.talt = 'heroAlt'; hero.replaceWith(a); };
   hero.addEventListener('error', heroFail, { once: true });
   if (hero.complete && !hero.naturalWidth && hero.currentSrc) heroFail();
 
   renderAll();
+  // Mood photo with no information of its own, so its alt stays empty.
   paint($('#flyImg'), pic('1599554241958-0c5f1a01aa39', '', 900, 1100, '(max-width:980px) 100vw, 50vw'));
   addEventListener('resize', () => { $$('.pills,.seg').forEach(slideTo); placeTour(); });
   document.fonts?.ready.then(() => $$('.pills,.seg').forEach(slideTo));
   setInterval(renderPulse, 60000);
 
-  const bar = () => { $('#top').classList.toggle('on', scrollY > 12); $('#insp').classList.toggle('min', scrollY > 300); };
+  const bar = () => { $('#top').classList.toggle('on', scrollY > 12); $('#insp').classList.toggle('min', scrollY > 80); };
   addEventListener('scroll', bar, { passive: true }); bar();
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
     document.documentElement.classList.add('js');

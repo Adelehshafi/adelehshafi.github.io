@@ -30,9 +30,15 @@ A concept site for a private aesthetic and dental clinic, with working tools ins
 
 `index.html` is one file with no framework and no build step on the server. Fonts are embedded, and the only outside requests are photos from Unsplash. If a photo fails to load, a drawn illustration takes its place.
 
-The API is simulated in the page: slots come from a seeded generator, bookings use an idempotency key, and a conflict returns 409 with the nearest free times. A Content Security Policy blocks every other connection, and user input is only ever written as text.
+The API is simulated in the page: slots come from a seeded generator, bookings use an idempotency key, and a conflict returns 409 with the nearest free times. A Content Security Policy blocks script connections, and user input is only ever written as text.
 
 The page asks search engines not to index it, because the clinic is not real.
+
+## Languages and accessibility
+
+- Every step, message, image description, and the calendar file follow the chosen language. Switching mid-booking keeps the step, the choices, and the form.
+- Descriptions say what a picture shows. The before and after drawings are labelled as illustrations.
+- The inspector's self-audit is a quick sample of the live page, not a full accessibility or security audit.
 
 ## Editing
 
@@ -42,7 +48,12 @@ The source is in [src/](src). After a change, run:
 node src/build.mjs
 ```
 
-It needs Node 18 or newer and no packages. Copy for both languages is in `src/i18n.js`; treatments, specialists, and prices are in `src/data.js`.
+It needs Node 18 or newer and no packages. To check the result in a real browser (both languages, both themes, five widths, booking, keyboard, images), install Playwright and run:
+
+```
+node test/check.mjs
+```
+ Copy for both languages is in `src/i18n.js`; treatments, specialists, and prices are in `src/data.js`.
 
 ## Credits
 

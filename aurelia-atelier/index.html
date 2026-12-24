@@ -3,75 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aurelia Atelier | Cosmetic dentistry and facial aesthetics</title>
+<title>Aurelia Atelier | Dental and aesthetics clinic design concept</title>
 <meta name="description" content="Design concept for a private cosmetic dentistry and facial aesthetics clinic, with a treatment matcher, live estimates, and online booking in English and Persian.">
 <!-- Design concept with a fictional clinic, so search engines are asked not to index it. -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FAF8F5">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://images.unsplash.com data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Aurelia Atelier | Cosmetic dentistry and facial aesthetics">
+<meta property="og:title" content="Aurelia Atelier | Dental and aesthetics clinic design concept">
 <meta property="og:description" content="Design concept for a private cosmetic dentistry and facial aesthetics clinic, with a treatment matcher, live estimates, and online booking in English and Persian.">
 <meta property="og:url" content="https://adelehshafi.github.io/aurelia-atelier/">
 <meta property="og:image" content="https://adelehshafi.github.io/aurelia-atelier/og.jpg">
+<meta property="og:image:alt" content="A woman carrying a tablet walks past a sculpted reception desk">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fa_IR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%231E2C28%22%2F%3E%3Cpath%20d%3D%22M7%2029V15a9%209%200%200%201%2018%200v14M11.5%2029%2016%2013.500%2020.500%2029M13.200%2023h5.600%22%20fill%3D%22none%22%20stroke%3D%22%23D9BE90%22%20stroke-width%3D%221.7%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://images.unsplash.com">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": [
-  "Dentist",
-  "MedicalClinic"
- ],
- "name": "Aurelia Atelier",
- "description": "Fictional clinic created as a web design concept.",
+ "@type": "WebPage",
+ "name": "Aurelia Atelier | Dental and aesthetics clinic design concept",
+ "description": "Design concept for a private cosmetic dentistry and facial aesthetics clinic, with a treatment matcher, live estimates, and online booking in English and Persian.",
  "url": "https://adelehshafi.github.io/aurelia-atelier/",
  "image": "https://adelehshafi.github.io/aurelia-atelier/og.jpg",
- "telephone": "+1-310-555-0142",
- "priceRange": "$$$",
- "medicalSpecialty": [
-  "Dentistry",
-  "Dermatology",
-  "PlasticSurgery"
- ],
- "address": {
-  "@type": "PostalAddress",
-  "streetAddress": "000 Example Drive",
-  "addressLocality": "Beverly Hills",
-  "addressRegion": "CA",
-  "postalCode": "90210",
-  "addressCountry": "US"
- },
- "geo": {
-  "@type": "GeoCoordinates",
-  "latitude": 34.07,
-  "longitude": -118.4
- },
- "openingHoursSpecification": [
-  {
-   "@type": "OpeningHoursSpecification",
-   "dayOfWeek": [
-    "Monday",
-    "Tuesday",
-    "Wednesday",
-    "Thursday",
-    "Friday"
-   ],
-   "opens": "09:00",
-   "closes": "18:00"
-  },
-  {
-   "@type": "OpeningHoursSpecification",
-   "dayOfWeek": "Saturday",
-   "opens": "10:00",
-   "closes": "15:00"
-  }
- ],
- "availableLanguage": [
+ "inLanguage": [
   "en",
   "fa"
- ]
+ ],
+ "genre": "Design concept",
+ "creativeWorkStatus": "Portfolio demo",
+ "about": {
+  "@type": "Thing",
+  "name": "Aurelia Atelier",
+  "description": "A fictional clinic invented for this portfolio piece."
+ }
 }
 </script>
 <style>
@@ -358,6 +325,8 @@ dialog[open]::backdrop{opacity:1}
 @starting-style{.drawer[open]{transform:translateX(100%)}[dir=rtl] .drawer[open]{transform:translateX(-100%)}}
 .dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(18px,3vw,34px);border-bottom:1px solid var(--line);flex:none}
 .dh h2{font-size:27px;line-height:1.2}
+.dh .swap{margin-inline-start:auto;min-height:44px;font-size:14.5px}
+.dh .swap[lang=fa]{font-family:Vazirmatn,sans-serif}
 [lang=fa] .dh h2{font-size:19px;font-weight:600}
 .db{overflow-y:auto;padding:26px clamp(18px,3vw,34px) 40px;flex:1;overscroll-behavior:contain}
 .df{padding:14px clamp(18px,3vw,34px) max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:12px;justify-content:space-between;align-items:center;flex:none;background:var(--bg)}
@@ -417,13 +386,21 @@ dialog[open]::backdrop{opacity:1}
 @keyframes draw{from{stroke-dashoffset:240}to{stroke-dashoffset:0}}
 
 /* inspector */
-.insp{position:fixed;right:20px;bottom:20px;z-index:25;background:#171513;color:#EFE6D6;border:1px solid rgba(217,190,144,.45);border-radius:99px;min-height:44px;padding:8px 18px;font:500 13px/1 var(--mono);display:flex;align-items:center;gap:9px;direction:ltr;box-shadow:0 14px 40px -14px rgba(0,0,0,.6);transition:transform .4s var(--ease)}
+.insp{position:fixed;right:0;bottom:24px;z-index:25;background:#171513;color:#EFE6D6;border:1px solid rgba(217,190,144,.45);border-inline-end:0;border-radius:14px 0 0 14px;min-height:56px;padding:8px 18px;font:500 13px/1 var(--mono);display:flex;align-items:center;justify-content:center;gap:9px;direction:ltr;box-shadow:0 14px 40px -14px rgba(0,0,0,.6);transition:padding .4s var(--ease)}
 [lang=fa] .insp span{font-family:Vazirmatn,sans-serif}
-[dir=rtl] .insp{right:auto;left:20px}
-.insp:hover{transform:translateY(-2px)}
-@media(min-width:721px){
-  .insp span{max-width:240px;overflow:hidden;white-space:nowrap;line-height:1.5;transition:max-width .5s var(--ease),opacity .3s,margin .5s var(--ease)}
-  .insp.min:not(:hover,:focus-visible) span{max-width:0;opacity:0;margin-inline-start:-9px}
+[dir=rtl] .insp{right:auto;left:0;border:1px solid rgba(217,190,144,.45);border-left:0;border-radius:0 14px 14px 0}
+/* Collapsed, the tab is never wider than the page gutter (.wrap padding), so it cannot sit on top of content. */
+@media(min-width:641px){
+  .insp{min-width:min(44px,calc(4.4vw - 2px))}
+  .insp span{max-width:240px;overflow:hidden;white-space:nowrap;line-height:1.5;transition:max-width .4s var(--ease),opacity .3s}
+  .insp.min:not(:hover,:focus-visible){padding-inline:0;gap:0}
+  .insp.min:not(:hover,:focus-visible) span{max-width:0;opacity:0}
+  .insp.min:not(:hover,:focus-visible) i{font-size:12px;letter-spacing:-1px}
+}
+@media(max-width:1280px) and (min-width:641px){
+  .insp:not(:hover,:focus-visible){padding-inline:0;gap:0}
+  .insp:not(:hover,:focus-visible) span{max-width:0;opacity:0}
+  .insp:not(:hover,:focus-visible) i{font-size:12px;letter-spacing:-1px}
 }
 .insp i{color:#D9BE90;font-style:normal}
 #ins{--dw:1040px;background:#121414;color:#E9E4DA;--ink:#E9E4DA;--soft:#A9ADA6;--line:rgba(233,228,218,.13);--line2:rgba(233,228,218,.3);--bg:#121414;--surface:#1A1D1D;--sunk:#1D2121;--goldink:#D9BE90;--btn:#D9BE90;--onbtn:#16130E;--bad:#F2A093;color-scheme:dark}
@@ -495,7 +472,7 @@ dialog[open]::backdrop{opacity:1}
   [dir=rtl] .hero .txt{padding-inline:18px}
   .hero h1{margin-top:0}.cta{margin-bottom:0}.cta .btn{flex:1 1 auto}
   .hero .pic{height:112vw;max-height:640px}
-  .avail{inset-inline:18px;bottom:20px}
+  .avail{inset-inline:max(18px,4.4vw);bottom:20px}
 }
 @media(max-width:640px){
   :root{--head:66px}
@@ -518,7 +495,8 @@ dialog[open]::backdrop{opacity:1}
   .log summary{grid-template-columns:40px 42px 1fr auto}.log .t{display:none}
   .mbar{display:block;position:fixed;inset-inline:0;bottom:0;z-index:24;padding:10px 14px max(10px,env(safe-area-inset-bottom));background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding-inline-end:76px}
   .mbar .btn{width:100%;min-height:50px}
-  .insp{bottom:max(12px,env(safe-area-inset-bottom));right:14px;width:50px;height:50px;padding:0;justify-content:center}.insp span{display:none}[dir=rtl] .insp{left:14px}
+  .insp{bottom:max(10px,env(safe-area-inset-bottom));right:14px;width:50px;height:50px;min-height:0;padding:0;border:1px solid rgba(217,190,144,.45);border-radius:99px;box-shadow:none}.insp span{display:none}[dir=rtl] .insp{left:14px;border:1px solid rgba(217,190,144,.45);border-radius:99px}
+  html{scroll-padding-bottom:92px}
   .df .btn{padding-inline:20px}
 }
 
@@ -621,7 +599,7 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
   .docm{grid-template-columns:minmax(0,1fr)}.docm .im{height:300px;min-height:0}
   .plan dl{gap:14px}.fly{grid-template-columns:minmax(0,1fr)}.fly button{border:0;border-top:1px solid var(--line2)}
   .tray{bottom:88px}.ents{grid-template-columns:minmax(0,1fr)}.perks{grid-template-columns:minmax(0,1fr)}
-  .toast{bottom:150px;border-radius:14px}
+  .toast{bottom:172px;border-radius:14px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
 @media print{
@@ -632,11 +610,13 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
 .tabs button{flex:none}
 [dir=rtl] .opt select{direction:rtl}
 @media(max-width:640px){.cmpt{min-width:480px;font-size:14px}.cmpt th,.cmpt td{padding:11px 10px 11px 0}.cmpt thead th{font-size:21px}.cmpt tbody th{width:22%}}
+[lang=fa] .ck code{font-family:"JetBrains Mono",Vazirmatn,monospace}
+[lang=fa] .vit b{direction:rtl}
 </style>
 </head>
 <body>
 <a class="skip" href="#main" data-t="skip">Skip to content</a>
-<p class="concept" data-t="concept">Design concept. The clinic, its team, ratings, and reviews are fictional.</p>
+<p class="concept" data-t="concept">Design concept. The clinic, its team, prices, ratings, and reviews are fictional.</p>
 <header class="top" id="top">
   <div class="wrap">
     <a class="logo" href="#home" aria-label="Aurelia Atelier"><svg viewBox="0 0 26 34" fill="none" stroke="#A98653" stroke-width="1.5" aria-hidden="true"><path d="M1 34V13a12 12 0 0 1 24 0v21"/><path d="M6.5 34 13 12l6.5 22M9 25.500h8"/></svg>Aurelia Atelier</a>
@@ -648,7 +628,7 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
       <button class="ico" data-act="cmdk" data-ta="cmdOpen" aria-label="Search and commands" aria-keyshortcuts="Meta+K Control+K"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg></button>
       <button class="ico" data-act="theme" id="theme" data-ta="themeT" aria-label="Switch light or dark theme"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16.500 11.800A7 7 0 0 1 8.200 3.500a7 7 0 1 0 8.300 8.300Z"/></svg></button>
       <div class="lang" role="group" data-ta="langLabel" aria-label="Language"><button data-act="en" lang="en">EN</button><button data-act="fa" lang="fa" aria-label="فارسی">FA</button></div>
-      <button class="mine" id="mine" data-act="mine" hidden></button>
+      <button class="mine" id="mine" data-act="mine" data-ta="mineT" aria-label="My appointments" aria-describedby="mineD" hidden><span id="mineD"></span></button>
       <button class="btn sm" data-act="book" data-t="bookShort">Book consultation</button>
       <button class="ico burger" data-act="menu" data-ta="menu" aria-label="Menu"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6.500h16M2 13.500h16"/></svg></button>
     </div>
@@ -663,7 +643,7 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
     <div class="cta"><button class="btn mag" data-act="book" id="heroBook" data-t="bookLong">Book private consultation</button><a class="btn line" href="#finder" data-t="findBtn">Find your treatment</a><button class="link" data-act="tour" data-t="tourBtn" style="margin-inline-start:10px">30-second tour</button></div>
     <div class="trust" id="trust"></div>
   </div>
-  <div class="pic"><div class="im"><img id="heroImg" data-talt="heroAlt" alt="A clinician walking past a sculpted stone reception desk in warm light" width="1200" height="1200" fetchpriority="high" src="https://images.unsplash.com/photo-1763873993447-1d0be71a96d9?auto=format&amp;fit=crop&amp;w=1200&amp;h=1200&amp;q=80" srcset="https://images.unsplash.com/photo-1763873993447-1d0be71a96d9?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=78 800w, https://images.unsplash.com/photo-1763873993447-1d0be71a96d9?auto=format&amp;fit=crop&amp;w=1200&amp;h=1200&amp;q=80 1200w, https://images.unsplash.com/photo-1763873993447-1d0be71a96d9?auto=format&amp;fit=crop&amp;w=2000&amp;h=2000&amp;q=80 2000w" sizes="(max-width:820px) 640px, max(50vw, 940px)"></div>
+  <div class="pic"><div class="im"><img id="heroImg" data-talt="heroAlt" alt="A woman carrying a tablet walks past a sculpted reception desk" width="1200" height="1200" fetchpriority="high" src="https://images.unsplash.com/photo-1763873993447-1d0be71a96d9?auto=format&amp;fit=crop&amp;w=1200&amp;h=1200&amp;q=80" srcset="https://images.unsplash.com/photo-1763873993447-1d0be71a96d9?auto=format&amp;fit=crop&amp;w=800&amp;h=800&amp;q=78 800w, https://images.unsplash.com/photo-1763873993447-1d0be71a96d9?auto=format&amp;fit=crop&amp;w=1200&amp;h=1200&amp;q=80 1200w, https://images.unsplash.com/photo-1763873993447-1d0be71a96d9?auto=format&amp;fit=crop&amp;w=2000&amp;h=2000&amp;q=80 2000w" sizes="(max-width:820px) 640px, max(50vw, 940px)"></div>
     <button class="avail" id="avail" data-act="booknext"></button></div>
 </section>
 
@@ -737,7 +717,7 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
 <dialog class="modal" id="cmdk" aria-modal="true" data-ta="cmdOpen" aria-label="Search and commands"></dialog>
 <div class="toast" id="toast" popover="manual" role="status"></div>
 <div id="receipt" aria-hidden="true"></div>
-<noscript><p style="padding:40px;text-align:center">This interactive concept needs JavaScript to run.</p></noscript>
+<noscript><p style="padding:40px;text-align:center">This interactive concept needs JavaScript to run.<br><span lang="fa" dir="rtl">این طرح تعاملی برای اجرا به جاوااسکریپت نیاز دارد.</span></p></noscript>
 
 <script>
 (() => {
@@ -745,17 +725,17 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
 
   /* ───────────── I18N: one dictionary for all interface copy, key: [English, Persian] ───────────── */
   const COPY = {
-    title: ['Aurelia Atelier | Cosmetic dentistry and facial aesthetics', 'اورلیا آتلیه | دندان‌پزشکی زیبایی و جوان‌سازی صورت'],
+    title: ['Aurelia Atelier | Dental and aesthetics clinic design concept', 'اورلیا آتلیه | طرح مفهومی سایت کلینیک دندان‌پزشکی و زیبایی'],
     desc: ['Design concept for a private cosmetic dentistry and facial aesthetics clinic, with a treatment matcher, live estimates, and online booking in English and Persian.', 'طرح مفهومی سایت کلینیک دندان‌پزشکی زیبایی و پوست، با پیشنهاد درمان، برآورد هزینه و رزرو آنلاین به فارسی و انگلیسی.'],
-    concept: ['Design concept. The clinic, its team, ratings, and reviews are fictional.', 'طرح مفهومی؛ کلینیک، تیم، امتیازها و نظرها فرضی هستند.'],
+    concept: ['Design concept. The clinic, its team, prices, ratings, and reviews are fictional.', 'طرح مفهومی؛ کلینیک، پزشکان، قیمت‌ها، امتیازها و نظرها فرضی هستند.'],
     skip: ['Skip to content', 'رفتن به محتوای اصلی'], navMain: ['Main', 'منوی اصلی'], menu: ['Menu', 'منو'], close: ['Close', 'بستن'],
     nTreat: ['Treatments', 'درمان‌ها'], nRes: ['Results', 'قبل و بعد'], nTeam: ['Specialists', 'پزشکان'], nEst: ['Estimator', 'برآورد هزینه'], nFly: ['Fly-in care', 'بیماران بین‌المللی'], nFind: ['Find your protocol', 'انتخاب درمان'], nRev: ['Reviews', 'نظر مراجعان'], nFaq: ['Questions', 'پرسش‌ها'],
     locLabel: ['Clinic location', 'شعبه'], cmdOpen: ['Search and commands', 'جست‌وجو و دستورها'], themeT: ['Switch light or dark theme', 'تغییر حالت روشن و تیره'], langLabel: ['Language', 'زبان'],
     bookShort: ['Book consultation', 'رزرو مشاوره'], bookMid: ['Book consultation', 'رزرو وقت مشاوره'], bookLong: ['Book private consultation', 'رزرو مشاورهٔ خصوصی'], findBtn: ['Find your treatment', 'کدام درمان به من می‌خورد؟'],
     h1: ['Precision dentistry. Quietly sculpted aesthetics.', 'دندان‌پزشکی دقیق، زیبایی بی‌هیاهو.'],
     heroLead: ['One team for your smile and your skin, in Beverly Hills and Zurich. You see the plan, the price, and the recovery time before anything begins.', 'یک تیم برای لبخند و پوست شما، در بورلی هیلز و زوریخ. پیش از شروع، برنامهٔ درمان، هزینه و زمان بهبودی را کامل می‌بینید.'],
-    heroAlt: ['A clinician walking past a sculpted stone reception desk in warm light', 'عبور یکی از اعضای تیم از کنار میز پذیرش سنگی در نور گرم'],
-    tr1: ['patient rating', 'امتیاز مراجعان'], tr2: ['smile transformations', 'لبخند بازسازی‌شده'], tr3: ['specialists, privacy-first intake', 'متخصص، با حفظ کامل حریم خصوصی'], trS: ['Sample figures for this concept', 'اعداد نمونه برای این طرح'],
+    heroAlt: ['A woman carrying a tablet walks past a sculpted reception desk', 'زنی با تبلت از کنار میز پذیرش طرح‌دار رد می‌شود'],
+    tr1: ['patient rating', 'امتیاز مراجعان'], tr2: ['smile transformations', 'لبخند بازسازی‌شده'], tr3: ['specialists on the demo team', 'پزشک در تیم نمایشی'], trS: ['Sample figures for this concept', 'اعداد نمونه برای این طرح'],
     open: ['open now', 'الان باز است'], closed: ['closed now', 'الان بسته است'], until: ['until', 'تا'], nextAv: ['Next consultation', 'نزدیک‌ترین وقت مشاوره'], tomorrow: ['Tomorrow', 'فردا'], today: ['Today', 'امروز'],
 
     fH: ['Three answers, one clear protocol', 'سه جواب کوتاه، یک برنامهٔ روشن'], fL: ['Tell us what you want to change, when, and how far you want to go. The plan beside it updates as you choose.', 'بگویید چه چیزی را می‌خواهید تغییر دهید، تا کِی و تا چه حد. برنامهٔ پیشنهادی همان لحظه عوض می‌شود.'],
@@ -787,32 +767,35 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
 
     rH: ['What people say after the last visit', 'حرف مراجعان بعد از آخرین جلسه'], rN: ['Sample reviews written for this concept.', 'نظرهای نمونه که برای این طرح نوشته شده‌اند.'], rOf: ['out of 5', 'از ۵'], star: ['stars', 'ستاره'], star1: ['star', 'ستاره'],
     qH: ['Before you ask', 'پیش از آنکه بپرسید'], qL: ['Choose a topic, or press ⌘K to search everything.', 'یک موضوع را انتخاب کنید یا با ⌘K همه‌چیز را جست‌وجو کنید.'],
-    footH: ['Come in and talk it through', 'بیایید رودررو صحبت کنیم'], hours: ['Hours', 'ساعت کاری'], contact: ['Contact', 'تماس'], emerg: ['Emergency line', 'خط اورژانس'], news: ['Quarterly letter', 'خبرنامهٔ فصلی'], newsD: ['Four letters a year on materials, methods, and care.', 'سالی چهار نامه دربارهٔ مواد، روش‌ها و مراقبت.'], emailP: ['Your email', 'ایمیل شما'], subB: ['Subscribe', 'عضویت'], subOk: ['Thank you. This demo keeps your address in your browser only.', 'ممنون. در این نسخهٔ نمایشی، ایمیل فقط در مرورگر خودتان می‌ماند.'], closedD: ['Closed', 'تعطیل'],
+    footH: ['Come in and talk it through', 'بیایید رودررو صحبت کنیم'], hours: ['Hours', 'ساعت کاری'], contact: ['Contact', 'تماس'], emerg: ['Emergency line', 'خط اورژانس'], news: ['Quarterly letter', 'خبرنامهٔ فصلی'], newsD: ['Four letters a year on materials, methods, and care.', 'سالی چهار نامه دربارهٔ مواد، روش‌ها و مراقبت.'], emailP: ['Your email', 'ایمیل شما'], subB: ['Subscribe', 'عضویت'], subOk: ['Thank you. In this demo nothing is sent, and your address is not kept.', 'ممنون. این فرم نمایشی است؛ ایمیل شما ارسال یا ذخیره نشد.'], closedD: ['Closed', 'تعطیل'],
     legal: ['Aurelia Atelier is a portfolio design concept, not a medical provider. Nothing here is medical advice. Names, prices, ratings, addresses, and phone numbers are fictional, and everything you type stays in this browser.', 'اورلیا آتلیه یک نمونه‌کار طراحی است و مرکز درمانی واقعی نیست. هیچ بخشی از سایت توصیهٔ پزشکی نیست. نام‌ها، قیمت‌ها، امتیازها، نشانی‌ها و شماره‌ها فرضی‌اند و هرچه وارد کنید فقط در همین مرورگر می‌ماند.'],
     credits: ['Photography from Unsplash. Before and after studies are drawn in code.', 'عکس‌ها از Unsplash؛ تصاویر قبل و بعد با کد ساخته شده‌اند.'], tourBtn: ['30-second tour', 'تور ۳۰ ثانیه‌ای'], insp: ['System & Security Inspector', 'بازرس سیستم و امنیت'],
 
     wT: ['Book a consultation', 'رزرو وقت مشاوره'], wR: ['Reschedule your visit', 'تغییر زمان نوبت'], step: ['Step', 'مرحلهٔ'], of: ['of', 'از'], next: ['Continue', 'ادامه'], back: ['Back', 'قبلی'], w1: ['What would you like to discuss?', 'برای چه درمانی می‌آیید؟'], w1h: ['Choose one or more. You can change your mind in the room.', 'یک یا چند مورد را انتخاب کنید؛ بعداً هم می‌توانید تغییرش دهید.'], addH: ['Add to your visit', 'موارد اضافه برای همین جلسه'],
     w2: ['Where, and with whom?', 'کدام شعبه و با کدام پزشک؟'], w2h: ['Only specialists who offer your chosen treatments at this clinic are listed.', 'فقط پزشکانی که درمان‌های انتخابی شما را در این شعبه انجام می‌دهند نمایش داده می‌شوند.'], any: ['First available senior specialist', 'اولین پزشک ارشد در دسترس'], anyD: ['The soonest opening across the team', 'زودترین وقت آزاد در کل تیم'],
-    w3: ['Pick a day and time', 'روز و ساعت را انتخاب کنید'], tzN: ['Times are shown in', 'ساعت‌ها به وقت'], yours: ['Your local time:', 'به وقت شما:'], booked: ['Booked', 'پر شده'], prevM: ['Previous month', 'ماه قبل'], nextM: ['Next month', 'ماه بعد'], noSlots: ['No openings are left that day.', 'این روز وقت آزاد ندارد.'], clash: ['Simulate a slot collision', 'شبیه‌سازی تداخل رزرو'], clashH: ['Someone else takes your slot while you type', 'یک نفر دیگر هم‌زمان وقت شما را می‌گیرد'], lost: ['That time was just taken by another patient. The row lock stopped a double booking. The nearest opening is', 'همین الان بیمار دیگری این وقت را گرفت و قفل پایگاه داده جلوی رزرو تکراری را گرفت. نزدیک‌ترین وقت آزاد:'], take: ['Take it', 'همین را می‌خواهم'],
-    w4: ['Your details', 'مشخصات شما'], w4h: ['Used for this demo booking and stored only in your browser.', 'فقط برای همین رزرو نمایشی استفاده و در مرورگر خودتان ذخیره می‌شود.'], held: ['Your time is held for', 'این وقت برای شما نگه داشته شده:'], fn: ['Full name', 'نام و نام خانوادگی'], em: ['Email', 'ایمیل'], ph: ['Mobile phone', 'شمارهٔ موبایل'], isNew: ['New patient', 'بار اول است'], isRet: ['Returning patient', 'قبلاً مراجعه کرده‌ام'], notes: ['Anything we should know? (optional)', 'نکته‌ای هست که باید بدانیم؟ (اختیاری)'], consent: ['I have read the HIPAA privacy notice and agree to the use of my details for this demo booking.', 'بیانیهٔ حریم خصوصی را خواندم و با استفاده از اطلاعاتم برای این رزرو نمایشی موافقم.'],
-    eName: ['Enter your first and last name.', 'نام و نام خانوادگی را وارد کنید.'], eMail: ['Enter an email like name@example.com.', 'ایمیل را کامل وارد کنید، مثل name@example.com'], ePhone: ['Enter a full phone number, with + for numbers outside the US.', 'شماره را کامل وارد کنید، مثل ۰۹۱۲۰۰۰۰۰۰۰'], eCons: ['Please agree to the privacy notice to continue.', 'برای ادامه، موافقت با بیانیهٔ حریم خصوصی لازم است.'], eItem: ['Choose at least one treatment.', 'دست‌کم یک درمان را انتخاب کنید.'], eSlot: ['Choose a time to continue.', 'برای ادامه یک ساعت را انتخاب کنید.'], holdX: ['The hold ran out. Please choose a time again.', 'مهلت نگه‌داشتن وقت تمام شد؛ دوباره انتخاب کنید.'],
-    confirm: ['Confirm booking', 'ثبت نهایی رزرو'], confR: ['Confirm new time', 'ثبت زمان جدید'], w5: ['You are booked', 'وقت شما ثبت شد'], w5h: ['This is a demo confirmation. No clinic has been contacted.', 'این تأیید نمایشی است و با هیچ کلینیکی تماس گرفته نشده.'], refL: ['Reference', 'کد پیگیری'], when: ['When', 'زمان'], where: ['Where', 'محل'], who: ['Specialist', 'پزشک'], what: ['Treatments', 'درمان‌ها'], patient: ['Patient', 'بیمار'], ics: ['Add to calendar (.ics)', 'افزودن به تقویم'], printR: ['Print receipt', 'چاپ رسید'], done: ['Done', 'تمام'], manage: ['Manage appointment', 'مدیریت نوبت'],
+    w3: ['Pick a day and time', 'روز و ساعت را انتخاب کنید'], tzN: ['Times are shown in', 'ساعت‌ها به وقت'], yours: ['Your local time:', 'به وقت شما:'], booked: ['Booked', 'پر شده'], prevM: ['Previous month', 'ماه قبل'], nextM: ['Next month', 'ماه بعد'], noSlots: ['No openings are left that day.', 'این روز وقت آزاد ندارد.'], clash: ['Simulate a slot collision', 'شبیه‌سازی تداخل رزرو'], clashH: ['Someone else takes your slot while you type', 'یک نفر دیگر هم‌زمان وقت شما را می‌گیرد'], lost: ['In this simulation, another patient just took that time, so your booking was not doubled. The nearest opening is', 'در این شبیه‌سازی بیمار دیگری همین وقت را گرفت و رزرو تکراری ثبت نشد. نزدیک‌ترین وقت آزاد:'], take: ['Take it', 'همین را می‌خواهم'],
+    w4: ['Your details', 'مشخصات شما'], w4h: ['Used for this demo booking and stored only in your browser.', 'فقط برای همین رزرو نمایشی استفاده و در مرورگر خودتان ذخیره می‌شود.'], held: ['Your time is held for', 'این وقت برای شما نگه داشته شده:'], fn: ['Full name', 'نام و نام خانوادگی'], em: ['Email', 'ایمیل'], ph: ['Mobile phone', 'شمارهٔ موبایل'], isNew: ['New patient', 'بار اول است'], isRet: ['Returning patient', 'قبلاً مراجعه کرده‌ام'], notes: ['Anything we should know? (optional)', 'نکته‌ای هست که باید بدانیم؟ (اختیاری)'], consent: ['I understand this is a demo, and I agree to keep these details in my browser for the sample booking.', 'می‌دانم این رزرو نمایشی است و موافقم این مشخصات در مرورگر خودم بماند.'],
+    eName: ['Enter your first and last name.', 'نام و نام خانوادگی را وارد کنید.'], eMail: ['Enter an email like name@example.com.', 'ایمیل را کامل وارد کنید، مثل name@example.com'], ePhone: ['Enter a full phone number, with + for numbers outside the US.', 'شماره را کامل وارد کنید، مثل ۰۹۱۲۰۰۰۰۰۰۰'], eCons: ['Please tick this box to continue.', 'برای ادامه، این گزینه را تأیید کنید.'], eItem: ['Choose at least one treatment.', 'دست‌کم یک درمان را انتخاب کنید.'], eSlot: ['Choose a time to continue.', 'برای ادامه یک ساعت را انتخاب کنید.'], holdX: ['The hold ran out. Please choose a time again.', 'مهلت نگه‌داشتن وقت تمام شد؛ دوباره انتخاب کنید.'],
+    confirm: ['Confirm booking', 'ثبت نهایی رزرو'], confR: ['Confirm new time', 'ثبت زمان جدید'], w5: ['Your demo booking is saved', 'رزرو نمایشی شما ثبت شد'], w5h: ['It is stored in this browser only. No clinic has been contacted.', 'این رزرو فقط در همین مرورگر ذخیره شده و برای هیچ کلینیکی ارسال نشده است.'], refL: ['Reference', 'کد پیگیری'], when: ['When', 'زمان'], where: ['Where', 'محل'], who: ['Specialist', 'پزشک'], what: ['Treatments', 'درمان‌ها'], patient: ['Patient', 'بیمار'], ics: ['Add to calendar (.ics)', 'افزودن به تقویم'], printR: ['Print receipt', 'چاپ رسید'], done: ['Done', 'تمام'], manage: ['Manage appointment', 'مدیریت نوبت'],
     mineT: ['My appointments', 'نوبت‌های من'], resch: ['Reschedule', 'تغییر زمان'], cancel: ['Cancel visit', 'لغو نوبت'], sure: ['Cancel this visit?', 'این نوبت لغو شود؟'], yes: ['Yes, cancel it', 'بله، لغو شود'], no: ['Keep it', 'نه، بماند'], canc: ['Cancelled', 'لغو شده'], conf: ['Confirmed', 'تأیید شده'], cancM: ['Your visit has been cancelled', 'نوبت شما لغو شد'], moved: ['Your visit has been moved', 'زمان نوبت شما تغییر کرد'], noApt: ['You have no appointments yet.', 'هنوز نوبتی ندارید.'], receipt: ['Appointment receipt', 'رسید نوبت'],
 
     cmdP: ['Search treatments, people, answers, actions', 'جست‌وجوی درمان، پزشک، پرسش یا دستور'], cSec: ['Section', 'بخش'], cTr: ['Treatment', 'درمان'], cSp: ['Specialist', 'پزشک'], cQ: ['Question', 'پرسش'], cAc: ['Action', 'دستور'], cNo: ['Nothing matches. Try another word.', 'چیزی پیدا نشد؛ عبارت دیگری را امتحان کنید.'], aLang: ['Switch to Persian', 'تغییر زبان به انگلیسی'], aTheme: ['Switch light or dark theme', 'تغییر حالت روشن و تیره'], aIns: ['Open System & Security Inspector', 'باز کردن بازرس سیستم و امنیت'], kMove: ['to move', 'جابه‌جایی'], kOpen: ['to open', 'انتخاب'], kEsc: ['to close', 'بستن'],
     skipT: ['Skip', 'رد کردن'], tNext: ['Next', 'بعدی'], tEnd: ['Finish', 'پایان'],
 
     i1: ['API and events', 'رویدادهای API'], i2: ['Architecture', 'معماری'], i3: ['Data and webhooks', 'داده و وب‌هوک'], i4: ['Self-audit', 'خودارزیابی'],
-    iIntro: ['A simulated API answers every action on this page. Browse, estimate, or book, then come back to read the trace. No network request leaves your browser.', 'یک API شبیه‌سازی‌شده به هر کار شما در صفحه پاسخ می‌دهد. درمان‌ها را ببینید، هزینه را حساب کنید یا رزرو کنید و بعد گزارش را اینجا بخوانید. هیچ درخواستی از مرورگر خارج نمی‌شود.'],
+    iIntro: ['A simulated API answers every action on this page. Browse, estimate, or book, then come back to read the trace. These drills show how a server should respond. They run in your browser and protect nothing real.', 'یک API شبیه‌سازی‌شده به هر کار شما در صفحه پاسخ می‌دهد. درمان‌ها را ببینید، هزینه را حساب کنید یا رزرو کنید و بعد گزارش را اینجا بخوانید. این سناریوها فقط رفتار درست یک سرور را نشان می‌دهند، در مرورگر شما اجرا می‌شوند و از چیزی واقعی محافظت نمی‌کنند.'],
     x1: ['Double-booking race', 'رقابت دو رزرو هم‌زمان'], x1d: ['Two patients reserve one slot at the same moment.', 'دو بیمار در یک لحظه همان وقت را می‌گیرند.'], x2: ['Rate limit', 'محدودیت تعداد درخواست'], x2d: ['Twelve calls hit a bucket of eight tokens.', 'دوازده درخواست به سطلی با هشت توکن می‌رسد.'], x3: ['Invalid payload', 'دادهٔ نامعتبر'], x3d: ['A malformed booking meets the schema.', 'یک رزرو ناقص به اعتبارسنج سرور می‌رسد.'], x4: ['Unauthorized PHI read', 'دسترسی غیرمجاز به پرونده'], x4d: ['A receptionist requests clinical notes.', 'منشی یادداشت‌های پزشکی را درخواست می‌کند.'],
-    race: ['One slot, two patients, one winner', 'یک وقت، دو بیمار، یک برنده'], sugg: ['Recovery: the API offers the next opening,', 'راه‌حل: API وقت بعدی را پیشنهاد می‌دهد،'], bucket: ['Eight pass, the rest wait', 'هشت درخواست پذیرفته می‌شود، بقیه منتظر می‌مانند'], retry: ['Next token in', 'توکن بعدی تا'], refilled: ['Token refilled. The client may retry now.', 'توکن پر شد و درخواست دوباره پذیرفته می‌شود.'], schemaH: ['Every field is checked again on the server', 'سرور همهٔ فیلدها را دوباره بررسی می‌کند'], phiH: ['Denied, and written to the audit log', 'رد شد و در گزارش ممیزی ثبت شد'],
+    race: ['One slot, two patients, one winner', 'یک وقت، دو بیمار، یک برنده'], sugg: ['Recovery: the API offers the next opening,', 'راه‌حل: API وقت بعدی را پیشنهاد می‌دهد،'], bucket: ['Eight pass, the rest wait', 'هشت درخواست پذیرفته می‌شود، بقیه منتظر می‌مانند'], retry: ['Next token in', 'توکن بعدی تا'], refilled: ['Token refilled. The client may retry now.', 'توکن پر شد و درخواست دوباره پذیرفته می‌شود.'], schemaH: ['A real server should check every field again', 'سرور واقعی باید همهٔ فیلدها را دوباره بررسی کند'], phiH: ['Denied, with a sample audit record', 'رد شد، همراه با نمونهٔ گزارش ممیزی'],
     all: ['All', 'همه'], errs: ['Errors', 'خطاها'], clearL: ['Clear', 'پاک کردن'], exportL: ['Export JSON', 'خروجی JSON'], empty: ['No calls yet.', 'هنوز درخواستی ثبت نشده.'], naive: ['Naive', 'روش خام'], prod: ['Production', 'روش حرفه‌ای'], copy: ['Copy', 'کپی'], copied: ['Copied', 'کپی شد'],
     ac1: ['Appointment locking', 'قفل کردن نوبت'], ac1d: ['Checking first and inserting later leaves a gap where two patients can win. A row lock closes the gap, and an exclusion constraint makes overlap impossible even if the code is wrong.', 'اگر اول بررسی و بعد ثبت کنیم، در فاصلهٔ بین این دو، دو نفر می‌توانند یک وقت را بگیرند. قفل ردیف این فاصله را می‌بندد و محدودیت پایگاه داده تداخل را حتی با وجود خطای کد ناممکن می‌کند.'],
     ac2: ['Idempotent booking API', 'رزرو بدون ثبت تکراری'], ac2d: ['A patient on a weak connection taps twice. The key makes the second request return the first answer instead of a second booking.', 'بیمار با اینترنت ضعیف دو بار دکمه را می‌زند. با این کلید، درخواست دوم همان پاسخ اول را می‌گیرد و رزرو دوم ساخته نمی‌شود.'],
     ac3: ['Intake logging without PHI', 'ثبت گزارش بدون نشت اطلاعات بیمار'], ac3d: ['Logs outlive the request and are read by many tools. Identifiers are redacted, clinical text is encrypted, and each access leaves an audit row.', 'گزارش‌ها مدت‌ها می‌مانند و ابزارهای زیادی آن‌ها را می‌خوانند. شناسه‌ها پنهان، متن پزشکی رمزنگاری و هر دسترسی ثبت می‌شود.'],
     dH: ['Core entities', 'موجودیت‌های اصلی'], wbH: ['Signed webhook: appointment.confirmed', 'وب‌هوک امضاشده: appointment.confirmed'], wbD: ['Edit one character of the payload and verify again. The HMAC-SHA256 signature is computed by your browser with a public demo secret.', 'یک حرف از داده را عوض کنید و دوباره بررسی کنید. امضای HMAC-SHA256 همین‌جا در مرورگر و با کلید نمایشی حساب می‌شود.'], verify: ['Verify signature', 'بررسی امضا'], tamper: ['Tamper with the amount', 'دستکاری داده'], resetB: ['Reset', 'بازنشانی'], sigY: ['Signature matches. Process the event.', 'امضا درست است؛ رویداد پردازش می‌شود.'], sigN: ['Signature mismatch. Reject with 401.', 'امضا نمی‌خواند؛ درخواست با ۴۰۱ رد می‌شود.'], noSub: ['Web Crypto needs a secure page (https).', 'این بخش به صفحهٔ امن https نیاز دارد.'],
-    auI: ['These checks run against the live page each time this tab opens.', 'این بررسی‌ها هر بار با باز شدن همین تب روی صفحهٔ زنده اجرا می‌شوند.'], vLcp: ['Largest paint', 'بزرگ‌ترین رندر'], vCls: ['Layout shift', 'جابه‌جایی چیدمان'], vDom: ['DOM elements', 'عناصر صفحه'], vSto: ['Local storage', 'حافظهٔ محلی'], pass: ['Pass', 'درست'], failS: ['Check', 'نیاز به بررسی'],
-    q1: ['User input is never parsed as HTML', 'ورودی کاربر هیچ‌وقت به‌صورت HTML تفسیر نمی‌شود'], q2: ['No inline event handlers in the markup', 'هیچ رویداد درون‌خطی در HTML نیست'], q3: ['Content Security Policy blocks outside connections', 'سیاست امنیت محتوا اتصال بیرونی را می‌بندد'], q4: ['Structured data parses as valid JSON-LD', 'دادهٔ ساختاریافته معتبر است'], q5: ['Open Graph, viewport, and favicon are present', 'Open Graph، viewport و فاوآیکون موجودند'], q6: ['No broken images on the page', 'هیچ تصویر شکسته‌ای در صفحه نیست'], q7: ['Language and direction agree', 'زبان و جهت صفحه هماهنگ است'], q8: ['Text contrast meets WCAG AA (4.5:1)', 'کنتراست متن مطابق WCAG AA است'], q9: ['Reduced motion is respected', 'تنظیم کاهش حرکت رعایت می‌شود'], q10: ['Every control has an accessible name', 'همهٔ دکمه‌ها نام قابل خواندن دارند'], q11: ['No third-party scripts or trackers', 'هیچ اسکریپت یا ردیاب بیرونی وجود ندارد'], privN: ['All demo data stays strictly inside your browser; zero third-party tracking.', 'همهٔ داده‌های نمایشی فقط در مرورگر شما می‌ماند و هیچ ردیابی وجود ندارد.'], wipe: ['Erase my demo data', 'پاک کردن داده‌های من'], wiped: ['Demo data erased', 'داده‌های نمایشی پاک شد'],
+    auI: ['These checks run against the live page each time this tab opens. They are a quick sample, not a full accessibility or security audit.', 'این بررسی‌ها هر بار با باز شدن همین تب روی صفحهٔ زنده اجرا می‌شوند. این فقط یک بررسی سریع است و جای ممیزی کامل دسترس‌پذیری یا امنیت را نمی‌گیرد.'], vLcp: ['Largest paint', 'بزرگ‌ترین رندر'], vCls: ['Layout shift', 'جابه‌جایی چیدمان'], vDom: ['DOM elements', 'عناصر صفحه'], vSto: ['Local storage', 'حافظهٔ محلی'], pass: ['Pass', 'درست'], failS: ['Check', 'نیاز به بررسی'],
+    q1: ['User input is never parsed as HTML', 'ورودی کاربر هیچ‌وقت به‌صورت HTML تفسیر نمی‌شود'], q2: ['No inline event handlers in the markup', 'هیچ رویداد درون‌خطی در HTML نیست'], q3: ['Content Security Policy blocks script connections', 'سیاست امنیت محتوا اتصال اسکریپت‌ها به بیرون را می‌بندد'], q4: ['Structured data parses as valid JSON-LD', 'دادهٔ ساختاریافته معتبر است'], q5: ['Open Graph, viewport, and favicon are present', 'Open Graph، viewport و فاوآیکون موجودند'], q6: ['No image has failed to load', 'هیچ تصویری خراب بارگذاری نشده'], q7: ['Language and direction agree', 'زبان و جهت صفحه هماهنگ است'], q8: ['Sampled text contrast is at least 4.5:1', 'کنتراست متن‌های نمونه دست‌کم ۴٫۵ به ۱ است'], q9: ['Reduced motion is respected', 'تنظیم کاهش حرکت رعایت می‌شود'], q10: ['Every rendered control has an accessible name', 'همهٔ کنترل‌های قابل دسترس نام دارند'], q11: ['No third-party scripts or trackers', 'هیچ اسکریپت یا ردیاب بیرونی وجود ندارد'], privN: ['Demo bookings and estimates stay in this browser. The page has no trackers. Photos load from Unsplash.', 'رزروها و برآوردهای نمایشی در همین مرورگر می‌مانند. صفحه ردیاب ندارد و عکس‌ها از Unsplash بارگذاری می‌شوند.'], wipe: ['Erase my demo data', 'پاک کردن داده‌های من'], wiped: ['Demo data erased', 'داده‌های نمایشی پاک شد'],
+
+    demoTag: ['demo', 'نمایشی'], demoLine: ['Demo, nothing is sent to a clinic', 'نمایشی؛ چیزی برای کلینیک ارسال نمی‌شود'], otherLang: ['فارسی', 'English'], slotsL: ['Available times', 'ساعت‌های آزاد'], kindL: ['Have you visited before?', 'سابقهٔ مراجعه'], less: ['Fewer', 'کمتر'], more: ['More', 'بیشتر'], payload: ['Webhook payload', 'دادهٔ وب‌هوک'], studioAlt: ['Illustrated smile that follows the controls', 'تصویرسازی لبخند که با کنترل‌ها تغییر می‌کند'], fig: ['Illustration', 'تصویرسازی'], sec: ['s', 'ثانیه'], kb: ['KB', 'کیلوبایت'],
+    aSinks: ['unsafe HTML sinks', 'مسیر ناامن HTML'], aOn: ['inline handlers', 'رویداد درون‌خطی'], aImg: ['loaded', 'بارگذاری‌شده'], aWait: ['waiting for scroll', 'در انتظار اسکرول'], aBroken: ['failed', 'خراب'], aLow: ['lowest sampled ratio', 'کمترین نسبت نمونه'], aCtl: ['controls checked', 'کنترل بررسی شد'], aNo: ['without a name', 'بدون نام'], aExt: ['external scripts', 'اسکریپت بیرونی'],
   };
   const I18N = { en: {}, fa: {} };
   for (const [key, [en, fa]] of Object.entries(COPY)) { I18N.en[key] = en; I18N.fa[key] = fa; }
@@ -826,78 +809,78 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
       zh: { name: ['Zurich', 'زوریخ'], tz: 'Europe/Zurich', tzn: ['Central European Time', 'زوریخ'], addr: ['Musterstrasse 000, 8001 Zurich', 'زوریخ، خیابان نمونه، پلاک ۰۰۰'], tel: '+41 00 000 00 00', sos: '+41 00 000 00 01', hrs: { 1: [510, 1080], 2: [510, 1080], 3: [510, 1080], 4: [510, 1080], 5: [510, 1020], 6: [540, 780] } } },
     closed: ['12-25', '12-26', '01-01'],
     treatments: [
-      { id: 'veneers', cat: 'cosmetic', price: 1950, qty: [4, 6, 8, 10], tiers: { 4: 1950, 6: 1880, 8: 1800, 10: 1720 }, unit: ['per tooth', 'هر دندان'], mins: 120, visits: 3, down: 1, img: '1677026010083-78ec7f1b84ed',
+      { id: 'veneers', alt: ['Close-up of white upper teeth in a parted smile', 'نمای نزدیک دندان‌های سفید بالا میان لب‌های باز'], cat: 'cosmetic', price: 1950, qty: [4, 6, 8, 10], tiers: { 4: 1950, 6: 1880, 8: 1800, 10: 1720 }, unit: ['per tooth', 'هر دندان'], mins: 120, visits: 3, down: 1, img: '1677026010083-78ec7f1b84ed',
         name: ['Porcelain veneers', 'لمینت سرامیکی'], d: ['Hand-layered ceramic, thinner than a contact lens, that corrects shape, shade, and small gaps together.', 'سرامیک دست‌ساز و بسیار نازک که شکل، رنگ و فاصله‌های کوچک را هم‌زمان اصلاح می‌کند.'], out: ['Shape and shade in one step', 'اصلاح هم‌زمان فرم و رنگ'], tech: ['iTero 5D scan, E-max ceramic, rubber dam bonding', 'اسکن iTero 5D، سرامیک E-max، چسباندن با رابردم'], kw: 'gap chipped worn stained shape smile فاصله لب‌پریده فرم لبخند رنگ',
         steps: [[['Visit 1', 'جلسهٔ ۱'], ['Scan, photographs, and a wax preview you wear for a few minutes', 'اسکن، عکاسی و ماکت آزمایشی که چند دقیقه روی دندان می‌بینید']], [['Visit 2', 'جلسهٔ ۲'], ['Minimal preparation and temporary veneers, so you live with the shape first', 'تراش حداقلی و لمینت موقت تا چند روز با فرم جدید زندگی کنید']], [['Visit 3', 'جلسهٔ ۳'], ['Try-in under daylight, final adjustments, and bonding', 'امتحان در نور روز، تنظیم نهایی و چسباندن']], [['Week 2', 'هفتهٔ ۲'], ['Bite check and a night guard fitting', 'بررسی بایت و تحویل محافظ شب']]],
         ideal: [['Your teeth are healthy but worn, chipped, or uneven', 'دندان‌ها سالم‌اند ولی ساییده، لب‌پریده یا نامنظم شده‌اند'], ['Whitening alone has not been enough', 'بلیچینگ به‌تنهایی کافی نبوده'], ['You want a change that lasts more than a decade with care', 'تغییری می‌خواهید که با مراقبت بیش از ده سال بماند']],
         qa: [[['Is enamel removed?', 'مینای دندان تراشیده می‌شود؟'], ['Usually 0.3 to 0.5 mm, about the thickness of a fingernail. Some cases need none.', 'معمولاً ۰٫۳ تا ۰٫۵ میلی‌متر، در حد ضخامت ناخن. بعضی موارد اصلاً تراش نمی‌خواهند.']], [['Will they look artificial?', 'مصنوعی به نظر می‌رسد؟'], ['Translucency and texture are layered to match neighboring teeth, and you approve them before bonding.', 'شفافیت و بافت با دندان‌های کناری هماهنگ می‌شود و پیش از چسباندن خودتان تأیید می‌کنید.']]] },
-      { id: 'whitening', cat: 'cosmetic', price: 850, unit: ['per session', 'هر جلسه'], mins: 75, visits: 1, down: 0, img: '1489278353717-f64c6ee8a4d2',
+      { id: 'whitening', alt: ['Broad smile with bright teeth, framed by dark hair', 'لبخند باز با دندان‌های روشن در قاب موهای تیره'], cat: 'cosmetic', price: 850, unit: ['per session', 'هر جلسه'], mins: 75, visits: 1, down: 0, img: '1489278353717-f64c6ee8a4d2',
         name: ['In-chair whitening', 'بلیچینگ مطب'], d: ['A buffered gel and a soft light lift years of coffee and wine in one sitting, with sensitivity care built in.', 'ژل ملایم و نور کنترل‌شده، لکهٔ سال‌ها چای و قهوه را در یک جلسه کم می‌کند؛ همراه با مراقبت ضدحساسیت.'], out: ['Several shades brighter', 'چند درجه روشن‌تر'], tech: ['Buffered peroxide gel, desensitizing varnish', 'ژل پراکسید بافرشده، وارنیش ضدحساسیت'], kw: 'yellow stain bright coffee bleach زرد جرم سفید روشن بلیچ',
         steps: [[['0 min', 'شروع'], ['Shade record and gum protection', 'ثبت رنگ اولیه و محافظت از لثه']], [['15 min', 'دقیقهٔ ۱۵'], ['Three short gel cycles with a pause between each', 'سه نوبت کوتاه ژل با استراحت بین هر کدام']], [['65 min', 'دقیقهٔ ۶۵'], ['Remineralizing varnish and a final shade record', 'وارنیش تقویت‌کننده و ثبت رنگ نهایی']]],
         ideal: [['Your teeth are healthy and evenly stained', 'دندان‌ها سالم و یکدست زرد شده‌اند'], ['You have an event within days', 'چند روز دیگر مراسمی دارید'], ['You want the least invasive option', 'کم‌تهاجمی‌ترین روش را می‌خواهید']],
         qa: [[['Does it hurt?', 'درد دارد؟'], ['Some people feel short zings for a day. The varnish reduces them.', 'بعضی‌ها تا یک روز تیر کشیدن خفیف حس می‌کنند که وارنیش کمترش می‌کند.']], [['How long does it last?', 'چقدر ماندگار است؟'], ['Often one to two years, depending on diet and care.', 'بسته به خوراک و مراقبت، معمولاً یک تا دو سال.']]] },
-      { id: 'aligners', cat: 'cosmetic', price: 5400, unit: ['full course', 'دورهٔ کامل'], mins: 45, visits: 7, down: 0, img: '1777793636393-a0fec488f3fb',
+      { id: 'aligners', alt: ['Two hands fitting a clear tray over the upper teeth', 'دو دست که پلاک شفاف را روی دندان‌های بالا می‌گذارند'], cat: 'cosmetic', price: 5400, unit: ['full course', 'دورهٔ کامل'], mins: 45, visits: 7, down: 0, img: '1777793636393-a0fec488f3fb',
         name: ['Clear aligners', 'ارتودنسی نامرئی'], d: ['A series of transparent trays, planned in 3D, that move teeth in small steps you barely notice.', 'پلاک‌های شفاف با طراحی سه‌بعدی که دندان‌ها را آرام و با قدم‌های کوچک جابه‌جا می‌کنند.'], out: ['Straighter with no brackets', 'ردیف شدن بدون براکت'], tech: ['iTero 5D scan, 3D-printed trays', 'اسکن iTero 5D، پلاک چاپ سه‌بعدی'], kw: 'crooked crowding gap straight braces نامرتب کج فاصله ارتودنسی',
         steps: [[['Day 1', 'روز اول'], ['Digital scan and a moving preview of each stage', 'اسکن دیجیتال و پیش‌نمایش حرکت دندان‌ها']], [['Week 3', 'هفتهٔ ۳'], ['First trays and small tooth-colored attachments', 'اولین پلاک‌ها و اتچمنت‌های هم‌رنگ دندان']], [['Every 8 weeks', 'هر ۸ هفته'], ['Progress check, in person or by video', 'بررسی پیشرفت، حضوری یا تصویری']], [['Month 8 to 14', 'ماه ۸ تا ۱۴'], ['Final polish and a retainer to hold the result', 'پولیش نهایی و نگه‌دارندهٔ دائمی']]],
         ideal: [['You have mild to moderate crowding or spacing', 'نامرتبی یا فاصلهٔ کم تا متوسط دارید'], ['You can wear trays about 22 hours a day', 'می‌توانید روزی حدود ۲۲ ساعت پلاک بزنید'], ['You want healthy teeth left untouched', 'نمی‌خواهید دندان سالم تراشیده شود']],
         qa: [[['Can I eat with them?', 'با آن‌ها می‌شود غذا خورد؟'], ['You take them out for meals and put them back after brushing.', 'موقع غذا درشان می‌آورید و بعد از مسواک دوباره می‌گذارید.']], [['Will my speech change?', 'روی حرف زدن اثر دارد؟'], ['There may be a slight lisp for a few days, then most people adapt.', 'شاید چند روز کمی شل حرف بزنید، بعد عادی می‌شود.']]] },
-      { id: 'implant', cat: 'implant', price: 4600, qty: [1, 2, 3, 4], unit: ['per tooth, with crown', 'هر دندان، با روکش'], mins: 90, visits: 4, down: 3, ins: 1, art: 'implant',
+      { id: 'implant', alt: ['Drawing of a ceramic crown on a threaded titanium post', 'طرح روکش سرامیکی روی پایهٔ تیتانیومی رزوه‌دار'], cat: 'implant', price: 4600, qty: [1, 2, 3, 4], unit: ['per tooth, with crown', 'هر دندان، با روکش'], mins: 90, visits: 4, down: 3, ins: 1, art: 'implant',
         name: ['Single dental implant', 'ایمپلنت تک‌دندان'], d: ['A titanium root and a ceramic crown, placed with a guide printed from your own scan.', 'ریشهٔ تیتانیومی و روکش سرامیکی که با راهنمای چاپ‌شده از اسکن خودتان کاشته می‌شود.'], out: ['Chews like a natural tooth', 'جویدن مثل دندان طبیعی'], tech: ['CBCT imaging, printed surgical guide, zirconia crown', 'تصویربرداری CBCT، راهنمای جراحی چاپی، روکش زیرکونیا'], kw: 'missing tooth lost extraction کشیده جای خالی کاشت دندان',
         steps: [[['Visit 1', 'جلسهٔ ۱'], ['3D imaging and a guided surgical plan', 'تصویر سه‌بعدی و طراحی جراحی هدایت‌شده']], [['Visit 2', 'جلسهٔ ۲'], ['Placement under local anesthetic, usually under an hour', 'کاشت با بی‌حسی موضعی، معمولاً کمتر از یک ساعت']], [['Months 3 to 4', 'ماه ۳ تا ۴'], ['Healing check, then a digital impression', 'بررسی جوش خوردن و قالب دیجیتال']], [['Visit 4', 'جلسهٔ ۴'], ['Final crown fitted and polished', 'نصب و پولیش روکش نهایی']]],
         ideal: [['You are missing one tooth, or about to lose one', 'یک دندان از دست داده‌اید یا باید کشیده شود'], ['Your gums are healthy', 'لثهٔ سالم دارید'], ['You want neighboring teeth left alone', 'نمی‌خواهید دندان‌های کناری تراشیده شوند']],
         qa: [[['Will I be without a tooth?', 'در این مدت جای دندان خالی می‌ماند؟'], ['No. A temporary tooth fills the space while the implant heals.', 'نه، تا جوش خوردن ایمپلنت دندان موقت دارید.']], [['How painful is it?', 'چقدر درد دارد؟'], ['Most people compare it to an extraction and manage with mild pain relief.', 'بیشتر افراد آن را شبیه کشیدن دندان می‌دانند و با مسکن ساده کنترل می‌شود.']]] },
-      { id: 'fullarch', cat: 'implant', price: 26500, qty: [1, 2], unit: ['per arch', 'هر فک'], mins: 240, visits: 5, down: 7, ins: 1, art: 'full',
+      { id: 'fullarch', alt: ['Drawing of four implant posts carrying a row of teeth', 'طرح چهار پایهٔ ایمپلنت زیر یک ردیف دندان'], cat: 'implant', price: 26500, qty: [1, 2], unit: ['per arch', 'هر فک'], mins: 240, visits: 5, down: 7, ins: 1, art: 'full',
         name: ['Full-arch restoration', 'بازسازی کامل فک'], d: ['A complete fixed row on four to six implants, with a temporary set the same day.', 'یک ردیف کامل دندان ثابت روی چهار تا شش ایمپلنت، با دندان موقت در همان روز.'], out: ['Fixed teeth the same day', 'دندان ثابت در همان روز'], tech: ['CBCT, guided surgery, milled zirconia bridge', 'CBCT، جراحی هدایت‌شده، بریج زیرکونیا'], kw: 'denture all missing arch دندان مصنوعی بی‌دندانی فک کامل',
         steps: [[['Visit 1', 'جلسهٔ ۱'], ['Imaging, health review, and a digital smile design', 'تصویربرداری، بررسی سلامت و طراحی دیجیتال لبخند']], [['Surgery day', 'روز جراحی'], ['Implants placed and a temporary bridge fixed in place', 'کاشت ایمپلنت‌ها و نصب بریج موقت']], [['Months 1 to 4', 'ماه ۱ تا ۴'], ['Healing reviews with soft-diet guidance', 'معاینهٔ دوره‌ای و راهنمای غذای نرم']], [['Month 5', 'ماه ۵'], ['Final zirconia bridge fitted', 'نصب بریج نهایی زیرکونیا']]],
         ideal: [['Most teeth in one arch are missing or failing', 'بیشتر دندان‌های یک فک از دست رفته یا خراب‌اند'], ['A removable denture no longer works for you', 'از دندان مصنوعی متحرک خسته شده‌اید'], ['You are fit for a longer surgical visit', 'شرایط جسمی یک جراحی طولانی‌تر را دارید']],
         qa: [[['Is it done asleep?', 'با بیهوشی انجام می‌شود؟'], ['Sedation is available and is discussed with you at the first visit.', 'امکان آرام‌بخشی هست و در جلسهٔ اول درباره‌اش صحبت می‌کنیم.']], [['What can I eat at first?', 'اوایل چه بخورم؟'], ['Soft food for the first weeks. You leave with a simple menu.', 'چند هفته غذای نرم؛ یک برنامهٔ سادهٔ غذایی هم می‌گیرید.']]] },
-      { id: 'crown', cat: 'implant', price: 1650, qty: [1, 2, 3, 4], unit: ['per tooth', 'هر دندان'], mins: 90, visits: 2, down: 1, ins: 1, img: '1698749778813-ad5f2814e50f', fx: '&crop=focalpoint&fp-x=.6&fp-y=.56&sat=-70',
+      { id: 'crown', alt: ['Dental mirror in front of a blurred treatment room', 'آینهٔ دندان‌پزشکی جلوی اتاق درمان محو'], cat: 'implant', price: 1650, qty: [1, 2, 3, 4], unit: ['per tooth', 'هر دندان'], mins: 90, visits: 2, down: 1, ins: 1, img: '1698749778813-ad5f2814e50f', fx: '&crop=focalpoint&fp-x=.6&fp-y=.56&sat=-70',
         name: ['Ceramic crown or bridge', 'روکش و بریج سرامیکی'], d: ['Metal-free ceramic that restores a weakened tooth, or closes a gap without surgery.', 'سرامیک بدون فلز که دندان ضعیف را ترمیم یا جای خالی را بدون جراحی پر می‌کند.'], out: ['Strength without metal', 'استحکام بدون فلز'], tech: ['iTero 5D scan, zirconia, E-max ceramic', 'اسکن iTero 5D، زیرکونیا، سرامیک E-max'], kw: 'broken cracked root canal gap missing شکسته ترک عصب‌کشی جای خالی',
         steps: [[['Visit 1', 'جلسهٔ ۱'], ['Shaping, digital scan, and a temporary crown', 'آماده‌سازی، اسکن دیجیتال و روکش موقت']], [['Lab', 'لابراتوار'], ['Milled, layered, and glazed over about ten days', 'ساخت، لایه‌گذاری و گلیز در حدود ده روز']], [['Visit 2', 'جلسهٔ ۲'], ['Fit, bite check, and bonding', 'امتحان، تنظیم بایت و چسباندن']]],
         ideal: [['A tooth is cracked or heavily filled', 'دندان ترک خورده یا پرکردگی بزرگ دارد'], ['You had root canal treatment', 'دندان را عصب‌کشی کرده‌اید'], ['You prefer to avoid surgery', 'ترجیح می‌دهید جراحی نکنید']],
         qa: [[['Will it match?', 'هم‌رنگ بقیه می‌شود؟'], ['The shade is recorded under neutral light and checked before bonding.', 'رنگ در نور خنثی ثبت و پیش از چسباندن دوباره بررسی می‌شود.']]] },
-      { id: 'neuro', cat: 'facial', price: 620, unit: ['per session', 'هر جلسه'], mins: 30, visits: 1, down: 0, img: '1551184451-76b762941ad6',
+      { id: 'neuro', alt: ['Close-up of an eye and brow crossed by a band of sunlight', 'نمای نزدیک چشم و ابرو با نواری از نور آفتاب'], cat: 'facial', price: 620, unit: ['per session', 'هر جلسه'], mins: 30, visits: 1, down: 0, img: '1551184451-76b762941ad6',
         name: ['Line softening', 'تزریق ضدچروک'], d: ['Small, measured doses that ease expression lines while your face keeps moving.', 'دوزهای کم و دقیق که خطوط اخم و خنده را نرم می‌کند و حالت طبیعی چهره می‌ماند.'], out: ['Rested, still expressive', 'چهرهٔ آرام و طبیعی'], tech: ['Neuromodulator, facial mapping', 'نورومدولاتور، نقشه‌برداری چهره'], kw: 'wrinkle botox forehead frown lines چروک بوتاکس پیشانی اخم',
         steps: [[['10 min', '۱۰ دقیقه'], ['We map how your face moves', 'بررسی حرکت عضلات چهره']], [['15 min', '۱۵ دقیقه'], ['Fine-needle placement', 'تزریق با سوزن بسیار نازک']], [['Day 14', 'روز ۱۴'], ['Review and a small adjustment if needed', 'معاینه و تنظیم جزئی در صورت نیاز']]],
         ideal: [['Lines stay when your face is at rest', 'خطوط در حالت استراحت هم دیده می‌شوند'], ['You want a subtle, reversible change', 'تغییر ظریف و برگشت‌پذیر می‌خواهید'], ['You are not pregnant or breastfeeding', 'باردار یا شیرده نیستید']],
         qa: [[['Will I look frozen?', 'صورتم بی‌حالت می‌شود؟'], ['We start low and adjust at day 14, so movement is kept.', 'با دوز کم شروع و در روز ۱۴ تنظیم می‌کنیم تا حالت چهره حفظ شود.']], [['How long does it last?', 'چقدر می‌ماند؟'], ['Usually three to four months.', 'معمولاً سه تا چهار ماه.']]] },
-      { id: 'filler', cat: 'facial', price: 980, qty: [1, 2, 3, 4], unit: ['per syringe', 'هر سرنگ'], mins: 50, visits: 2, down: 2, img: '1643684391140-c5056cfd3436',
+      { id: 'filler', alt: ['Lips, chin, and jawline seen from below in soft light', 'لب، چانه و خط فک از زاویهٔ پایین در نور ملایم'], cat: 'facial', price: 980, qty: [1, 2, 3, 4], unit: ['per syringe', 'هر سرنگ'], mins: 50, visits: 2, down: 2, img: '1643684391140-c5056cfd3436',
         name: ['Facial contouring', 'فیلر و کانتور صورت'], d: ['Soft gel support for lips, cheeks, chin, or jawline, placed to restore balance in profile.', 'ژل نرم برای لب، گونه، چانه یا خط فک، برای برگشت تعادل نیم‌رخ.'], out: ['Balance from every angle', 'تعادل از هر زاویه'], tech: ['Hyaluronic acid gel, ultrasound guidance', 'ژل هیالورونیک اسید، هدایت با سونوگرافی'], kw: 'lips cheeks chin jaw volume filler harmonization لب گونه چانه فک ژل فیلر',
         steps: [[['Visit 1', 'جلسهٔ ۱'], ['Profile photographs and a conservative first placement', 'عکس نیم‌رخ و تزریق اولیهٔ محتاطانه']], [['Week 3', 'هفتهٔ ۳'], ['Review once swelling has settled', 'معاینه بعد از خوابیدن ورم']], [['Month 12', 'ماه ۱۲'], ['Optional refresh', 'تمدید در صورت تمایل']]],
         ideal: [['You have lost volume or feel out of balance in profile', 'حجم صورت کم شده یا نیم‌رخ متعادل نیست'], ['You want a reversible option', 'روش برگشت‌پذیر می‌خواهید'], ['You can allow two days for swelling', 'می‌توانید دو روز برای ورم کنار بگذارید']],
         qa: [[['Can it be reversed?', 'برگشت‌پذیر است؟'], ['Yes. Hyaluronic acid can be dissolved with an enzyme.', 'بله، هیالورونیک اسید با آنزیم حل می‌شود.']], [['Is bruising common?', 'کبودی دارد؟'], ['It can happen. Allow up to a week before a major event.', 'ممکن است. پیش از مراسم مهم یک هفته فاصله بگذارید.']]] },
-      { id: 'laser', cat: 'skin', price: 1250, qty: [1, 2, 3], unit: ['per session', 'هر جلسه'], mins: 60, visits: 3, down: 5, img: '1605769574581-b2511b6afa08',
+      { id: 'laser', alt: ['Freckled cheek and eye beside white petals', 'گونهٔ کک‌ومکی و چشم در کنار گلبرگ‌های سفید'], cat: 'skin', price: 1250, qty: [1, 2, 3], unit: ['per session', 'هر جلسه'], mins: 60, visits: 3, down: 5, img: '1605769574581-b2511b6afa08',
         name: ['Laser skin renewal', 'لیزر جوان‌سازی پوست'], d: ['Fractional light that evens tone, softens scars, and clears sun marks over a short course.', 'نور فرکشنال که رنگ پوست را یکدست، جای جوش را نرم و لک آفتاب را کم می‌کند.'], out: ['Even tone, finer texture', 'رنگ یکدست و بافت لطیف'], tech: ['PicoSure, fractional handpiece, cooled tip', 'PicoSure، هندپیس فرکشنال، نوک خنک‌کننده'], kw: 'sun spots pigment scars acne tone texture لک آفتاب جای جوش پیگمنت',
         steps: [[['Visit 1', 'جلسهٔ ۱'], ['Skin type assessment and a small test patch', 'تعیین نوع پوست و تست روی ناحیهٔ کوچک']], [['Session', 'جلسهٔ لیزر'], ['Numbing cream, then 25 minutes of treatment', 'کرم بی‌حسی و ۲۵ دقیقه درمان']], [['Days 1 to 5', 'روز ۱ تا ۵'], ['Redness fades. Sunscreen every day', 'قرمزی کم می‌شود؛ ضدآفتاب هر روز']], [['Every 4 weeks', 'هر ۴ هفته'], ['Repeat for two or three sessions', 'تکرار تا دو یا سه جلسه']]],
         ideal: [['You have sun marks, uneven tone, or acne scars', 'لک آفتاب، رنگ ناهمگون یا جای جوش دارید'], ['You can avoid strong sun for a month', 'می‌توانید یک ماه از آفتاب شدید دور باشید']],
         qa: [[['Is it safe for darker skin?', 'برای پوست تیره امن است؟'], ['Settings change by skin type, and a test patch always comes first.', 'تنظیم دستگاه با نوع پوست عوض می‌شود و همیشه اول تست انجام می‌دهیم.']]] },
-      { id: 'facial', cat: 'skin', price: 320, qty: [1, 2, 3, 4], unit: ['per session', 'هر جلسه'], mins: 60, visits: 1, down: 0, img: '1761718209708-9ab9ba1c7252',
+      { id: 'facial', alt: ['Face in profile, lying back in a treatment room', 'نیم‌رخ فردی که در اتاق درمان دراز کشیده'], cat: 'skin', price: 320, qty: [1, 2, 3, 4], unit: ['per session', 'هر جلسه'], mins: 60, visits: 1, down: 0, img: '1761718209708-9ab9ba1c7252',
         name: ['Medical facial and LED', 'فیشال پزشکی و LED'], d: ['A clinical cleanse, gentle exfoliation, and light therapy chosen after a skin scan.', 'پاک‌سازی تخصصی، لایه‌برداری ملایم و نوردرمانی بر اساس اسکن پوست.'], out: ['Clear and hydrated the same day', 'پوست شفاف و آبرسان در همان روز'], tech: ['Skin analysis scan, LED therapy', 'اسکن آنالیز پوست، نوردرمانی LED'], kw: 'dull dry glow pores cleanse کدر خشک منافذ آبرسانی پاکسازی',
         steps: [[['10 min', '۱۰ دقیقه'], ['Skin scan and product selection', 'اسکن پوست و انتخاب محصول']], [['35 min', '۳۵ دقیقه'], ['Cleanse, exfoliation, and serum infusion', 'پاک‌سازی، لایه‌برداری و سرم']], [['15 min', '۱۵ دقیقه'], ['LED light therapy', 'نوردرمانی LED']]],
         ideal: [['Your skin looks dull or congested', 'پوست کدر یا منافذ گرفته دارید'], ['You have an event this week', 'همین هفته مراسم دارید']],
         qa: [[['Can I wear makeup after?', 'بعدش می‌توانم آرایش کنم؟'], ['Yes, from the next morning.', 'بله، از صبح روز بعد.']]] }],
 
     team: [
-      { id: 'marchetti', loc: ['bh', 'zh'], cat: 'cosmetic', does: ['veneers', 'whitening', 'crown', 'aligners'], img: '1706565029539-d09af5896340', name: ['Dr. Elena Marchetti', 'دکتر النا مارکتی'], role: ['Prosthodontist, clinical director', 'متخصص پروتز، مدیر درمان'], sp: [['English', 'Italian', 'German'], ['انگلیسی', 'ایتالیایی', 'آلمانی']], tags: [['Veneers', 'لمینت'], ['Smile design', 'طراحی لبخند']],
+      { id: 'marchetti', look: ['in a white coat over a black top', 'با روپوش سفید و لباس مشکی'], loc: ['bh', 'zh'], cat: 'cosmetic', does: ['veneers', 'whitening', 'crown', 'aligners'], img: '1706565029539-d09af5896340', name: ['Dr. Elena Marchetti', 'دکتر النا مارکتی'], role: ['Prosthodontist, clinical director', 'متخصص پروتز، مدیر درمان'], sp: [['English', 'Italian', 'German'], ['انگلیسی', 'ایتالیایی', 'آلمانی']], tags: [['Veneers', 'لمینت'], ['Smile design', 'طراحی لبخند']],
         edu: [['DDS and MSc in prosthodontics', 'دکترای دندان‌پزشکی و تخصص پروتز'], ['Fellowship in ceramic layering, two years', 'دورهٔ دوسالهٔ لایه‌گذاری سرامیک']], q: ['If someone notices the veneers before the smile, I have not finished.', 'اگر کسی پیش از لبخند، لمینت را ببیند، کار من تمام نشده است.'], f: ['Minimal-preparation ceramics, bite and facial proportion', 'سرامیک با تراش حداقلی، تناسب بایت و چهره'] },
-      { id: 'ashworth', loc: ['bh'], cat: 'implant', does: ['implant', 'fullarch', 'crown'], img: '1767175620484-1ed37931a0d1', name: ['Dr. Julian Ashworth', 'دکتر جولیان اشورث'], role: ['Implant and oral surgeon', 'جراح دهان و ایمپلنت'], sp: [['English', 'French'], ['انگلیسی', 'فرانسوی']], tags: [['Guided implants', 'ایمپلنت هدایت‌شده'], ['Full arch', 'بازسازی فک']],
+      { id: 'ashworth', look: ['in a dark suit jacket, looking to the side', 'با کت تیره و نگاه به کنار'], loc: ['bh'], cat: 'implant', does: ['implant', 'fullarch', 'crown'], img: '1767175620484-1ed37931a0d1', name: ['Dr. Julian Ashworth', 'دکتر جولیان اشورث'], role: ['Implant and oral surgeon', 'جراح دهان و ایمپلنت'], sp: [['English', 'French'], ['انگلیسی', 'فرانسوی']], tags: [['Guided implants', 'ایمپلنت هدایت‌شده'], ['Full arch', 'بازسازی فک']],
         edu: [['DMD with oral surgery residency', 'دکترای دندان‌پزشکی و رزیدنسی جراحی دهان'], ['Fellowship in bone regeneration', 'فلوشیپ بازسازی استخوان']], q: ['The surgery should be the least surprising part of your month.', 'جراحی باید بی‌هیجان‌ترین اتفاق ماهتان باشد.'], f: ['Guided placement, immediate temporary teeth', 'کاشت هدایت‌شده، دندان موقت فوری'] },
-      { id: 'tanaka', loc: ['bh', 'zh'], cat: 'cosmetic', does: ['aligners', 'whitening', 'veneers'], img: '1758600587839-56ba05596c69', name: ['Dr. Mei Tanaka', 'دکتر می تاناکا'], role: ['Orthodontist', 'متخصص ارتودنسی'], sp: [['English', 'Japanese'], ['انگلیسی', 'ژاپنی']], tags: [['Clear aligners', 'پلاک شفاف'], ['Digital planning', 'طراحی دیجیتال']],
+      { id: 'tanaka', look: ['smiling, in glasses and a white shirt', 'با عینک، پیراهن سفید و لبخند'], loc: ['bh', 'zh'], cat: 'cosmetic', does: ['aligners', 'whitening', 'veneers'], img: '1758600587839-56ba05596c69', name: ['Dr. Mei Tanaka', 'دکتر می تاناکا'], role: ['Orthodontist', 'متخصص ارتودنسی'], sp: [['English', 'Japanese'], ['انگلیسی', 'ژاپنی']], tags: [['Clear aligners', 'پلاک شفاف'], ['Digital planning', 'طراحی دیجیتال']],
         edu: [['DDS and orthodontic residency', 'دکترای دندان‌پزشکی و تخصص ارتودنسی'], ['Fellowship in 3D treatment planning', 'فلوشیپ طراحی درمان سه‌بعدی']], q: ['Moving a tooth takes months. Explaining why should take five minutes.', 'جابه‌جا کردن دندان ماه‌ها طول می‌کشد؛ توضیح دلیلش پنج دقیقه.'], f: ['Adult alignment, short courses before veneers', 'ارتودنسی بزرگسال، دورهٔ کوتاه پیش از لمینت'] },
-      { id: 'farahani', loc: ['bh', 'zh'], cat: 'facial', does: ['neuro', 'filler'], img: '1758691463582-11aea602cd4a', name: ['Dr. Darius Farahani', 'دکتر داریوش فراهانی'], role: ['Facial aesthetics physician', 'پزشک زیبایی صورت'], sp: [['English', 'Persian', 'Arabic'], ['انگلیسی', 'فارسی', 'عربی']], tags: [['Contouring', 'کانتور'], ['Line softening', 'ضدچروک']],
+      { id: 'farahani', look: ['in a white coat with a stethoscope, arms crossed', 'با روپوش سفید، گوشی پزشکی و دست‌به‌سینه'], loc: ['bh', 'zh'], cat: 'facial', does: ['neuro', 'filler'], img: '1758691463582-11aea602cd4a', name: ['Dr. Darius Farahani', 'دکتر داریوش فراهانی'], role: ['Facial aesthetics physician', 'پزشک زیبایی صورت'], sp: [['English', 'Persian', 'Arabic'], ['انگلیسی', 'فارسی', 'عربی']], tags: [['Contouring', 'کانتور'], ['Line softening', 'ضدچروک']],
         edu: [['MD with facial plastics training', 'دکترای پزشکی و دورهٔ جراحی پلاستیک صورت'], ['Fellowship in ultrasound-guided injection', 'فلوشیپ تزریق با هدایت سونوگرافی']], q: ['I measure success by what your friends cannot name.', 'موفقیت یعنی دوستانتان بفهمند بهتر شده‌اید و نفهمند چرا.'], f: ['Profile balance, conservative dosing', 'تعادل نیم‌رخ، دوز محتاطانه'] },
-      { id: 'haddad', loc: ['bh', 'zh'], cat: 'skin', does: ['laser', 'facial', 'neuro'], img: '1767127209423-2ac69b95971c', name: ['Dr. Soraya Haddad', 'دکتر ثریا حداد'], role: ['Dermatologist, laser lead', 'متخصص پوست، مسئول لیزر'], sp: [['English', 'Arabic', 'French'], ['انگلیسی', 'عربی', 'فرانسوی']], tags: [['Laser', 'لیزر'], ['Pigmentation', 'درمان لک']],
+      { id: 'haddad', look: ['in glasses and a sleeveless cream dress', 'با عینک و لباس کرم'], loc: ['bh', 'zh'], cat: 'skin', does: ['laser', 'facial', 'neuro'], img: '1767127209423-2ac69b95971c', name: ['Dr. Soraya Haddad', 'دکتر ثریا حداد'], role: ['Dermatologist, laser lead', 'متخصص پوست، مسئول لیزر'], sp: [['English', 'Arabic', 'French'], ['انگلیسی', 'عربی', 'فرانسوی']], tags: [['Laser', 'لیزر'], ['Pigmentation', 'درمان لک']],
         edu: [['MD and dermatology residency', 'دکترای پزشکی و تخصص پوست'], ['Fellowship in laser medicine', 'فلوشیپ لیزر پزشکی']], q: ['Good skin work is patient work. We go slowly and photograph everything.', 'درمان خوب پوست صبر می‌خواهد. آرام پیش می‌رویم و همه‌چیز را ثبت می‌کنیم.'], f: ['Pigmentation in deeper skin tones, acne scarring', 'لک در پوست‌های تیره‌تر، جای جوش'] },
-      { id: 'keller', loc: ['zh'], cat: 'implant', does: ['implant', 'fullarch', 'crown', 'veneers'], img: '1612349316228-5942a9b489c2', name: ['Dr. Kian Keller', 'دکتر کیان کلر'], role: ['Restorative dentist', 'متخصص ترمیمی'], sp: [['English', 'German'], ['انگلیسی', 'آلمانی']], tags: [['Implants', 'ایمپلنت'], ['Ceramics', 'سرامیک']],
+      { id: 'keller', look: ['in a lab coat with a stethoscope, arms crossed', 'با روپوش، گوشی پزشکی و دست‌به‌سینه'], loc: ['zh'], cat: 'implant', does: ['implant', 'fullarch', 'crown', 'veneers'], img: '1612349316228-5942a9b489c2', name: ['Dr. Kian Keller', 'دکتر کیان کلر'], role: ['Restorative dentist', 'متخصص ترمیمی'], sp: [['English', 'German'], ['انگلیسی', 'آلمانی']], tags: [['Implants', 'ایمپلنت'], ['Ceramics', 'سرامیک']],
         edu: [['Doctorate in dental medicine', 'دکترای دندان‌پزشکی'], ['Fellowship in reconstructive dentistry', 'فلوشیپ دندان‌پزشکی بازسازی']], q: ['A tooth has to work before it can be beautiful.', 'دندان اول باید درست کار کند، بعد زیبا باشد.'], f: ['Same-week restorations for visiting patients', 'درمان یک‌هفته‌ای برای بیماران مسافر'] }],
 
     cases: [
-      { id: 'c1', cat: 'veneers', kind: 'smile', a: { shade: .18, align: .45, wear: 1, gap: 1 }, b: { shade: .95, align: 1 }, t: ['Worn edges, rebuilt', 'بازسازی لبه‌های ساییده'], d: ['Eight veneers restore length lost to grinding and bring the front teeth back into one line.', 'هشت لمینت، طول ازدست‌رفته بر اثر دندان‌قروچه را برمی‌گرداند و دندان‌های جلو را هم‌خط می‌کند.'], dur: ['5 weeks', '۵ هفته'], v: 3, tec: ['E-max, 0.4 mm preparation', 'E-max، تراش ۰٫۴ میلی‌متر'], sh: 'A3 → BL2' },
-      { id: 'c2', cat: 'veneers', kind: 'smile', a: { shade: .42, align: .82, gap: 5 }, b: { shade: .8, align: 1 }, t: ['Closing the midline', 'بستن فاصلهٔ وسط'], d: ['Two central veneers close the gap while the neighboring teeth stay untouched.', 'دو لمینت وسط، فاصله را می‌بندد و به دندان‌های کناری دست نمی‌زند.'], dur: ['3 weeks', '۳ هفته'], v: 3, tec: ['No-prep feldspathic ceramic', 'سرامیک فلدسپاتیک بدون تراش'], sh: 'A2 → B1' },
-      { id: 'c3', cat: 'aligners', kind: 'smile', a: { shade: .55, align: 0 }, b: { shade: .7, align: 1 }, t: ['Crowding, eased', 'مرتب شدن دندان‌های نامنظم'], d: ['Nineteen trays rotate and level the front teeth. Enamel is left as it was.', 'نوزده پلاک، دندان‌های جلو را می‌چرخاند و هم‌سطح می‌کند. مینای دندان دست‌نخورده می‌ماند.'], dur: ['10 months', '۱۰ ماه'], v: 7, tec: ['19 aligners, 4 attachments', '۱۹ پلاک، ۴ اتچمنت'], sh: 'A1 → B1' },
-      { id: 'c4', cat: 'facial', kind: 'profile', t: ['Profile in balance', 'تعادل نیم‌رخ'], d: ['Support at the lips, chin, and jawline brings the lower third of the face into proportion.', 'تقویت لب، چانه و خط فک، یک‌سوم پایین صورت را متناسب می‌کند.'], dur: ['3 weeks', '۳ هفته'], v: 2, tec: ['Hyaluronic acid, 3 syringes', 'هیالورونیک اسید، ۳ سرنگ'], sh: ['Lips, chin, jawline', 'لب، چانه، خط فک'] },
-      { id: 'c5', cat: 'skin', kind: 'skin', red: .1, seed: 7, t: ['Sun marks, faded', 'کمرنگ شدن لک آفتاب'], d: ['Three laser sessions lighten pigment and refine texture. A few natural freckles remain.', 'سه جلسه لیزر، لک را روشن و بافت را ظریف می‌کند. چند کک‌ومک طبیعی باقی می‌ماند.'], dur: ['12 weeks', '۱۲ هفته'], v: 4, tec: ['Fractional picosecond laser', 'لیزر پیکوثانیهٔ فرکشنال'], sh: ['Pigment and texture', 'لک و بافت'] },
-      { id: 'c6', cat: 'skin', kind: 'skin', red: .5, seed: 23, t: ['Redness, calmed', 'آرام شدن قرمزی'], d: ['Light therapy and a barrier routine settle diffuse redness across the cheek.', 'نوردرمانی و مراقبت از سد دفاعی پوست، قرمزی گونه را آرام می‌کند.'], dur: ['8 weeks', '۸ هفته'], v: 4, tec: ['LED and medical facials', 'LED و فیشال پزشکی'], sh: ['Redness', 'قرمزی'] }],
+      { id: 'c1', alt: [['short, worn, yellowed front teeth with a small gap', 'دندان‌های جلوی کوتاه، ساییده و زرد با فاصله‌ای کوچک'], ['even, lighter front teeth in one line', 'دندان‌های جلوی روشن‌تر و هم‌خط']], cat: 'veneers', kind: 'smile', a: { shade: .18, align: .45, wear: 1, gap: 1 }, b: { shade: .95, align: 1 }, t: ['Worn edges, rebuilt', 'بازسازی لبه‌های ساییده'], d: ['Eight veneers restore length lost to grinding and bring the front teeth back into one line.', 'هشت لمینت، طول ازدست‌رفته بر اثر دندان‌قروچه را برمی‌گرداند و دندان‌های جلو را هم‌خط می‌کند.'], dur: ['5 weeks', '۵ هفته'], v: 3, tec: ['E-max, 0.4 mm preparation', 'E-max، تراش ۰٫۴ میلی‌متر'], sh: 'A3 → BL2' },
+      { id: 'c2', alt: [['a wide gap between the two front teeth', 'فاصلهٔ زیاد بین دو دندان جلو'], ['the two front teeth meet', 'دو دندان جلو بدون فاصله']], cat: 'veneers', kind: 'smile', a: { shade: .42, align: .82, gap: 5 }, b: { shade: .8, align: 1 }, t: ['Closing the midline', 'بستن فاصلهٔ وسط'], d: ['Two central veneers close the gap while the neighboring teeth stay untouched.', 'دو لمینت وسط، فاصله را می‌بندد و به دندان‌های کناری دست نمی‌زند.'], dur: ['3 weeks', '۳ هفته'], v: 3, tec: ['No-prep feldspathic ceramic', 'سرامیک فلدسپاتیک بدون تراش'], sh: 'A2 → B1' },
+      { id: 'c3', alt: [['rotated and crowded front teeth', 'دندان‌های جلوی چرخیده و نامرتب'], ['front teeth level and straight', 'دندان‌های جلوی صاف و هم‌سطح']], cat: 'aligners', kind: 'smile', a: { shade: .55, align: 0 }, b: { shade: .7, align: 1 }, t: ['Crowding, eased', 'مرتب شدن دندان‌های نامنظم'], d: ['Nineteen trays rotate and level the front teeth. Enamel is left as it was.', 'نوزده پلاک، دندان‌های جلو را می‌چرخاند و هم‌سطح می‌کند. مینای دندان دست‌نخورده می‌ماند.'], dur: ['10 months', '۱۰ ماه'], v: 7, tec: ['19 aligners, 4 attachments', '۱۹ پلاک، ۴ اتچمنت'], sh: 'A1 → B1' },
+      { id: 'c4', alt: [['profile with thinner lips and a set-back chin', 'نیم‌رخ با لب نازک‌تر و چانهٔ عقب‌تر'], ['profile with fuller lips and a more forward chin', 'نیم‌رخ با لب پرتر و چانهٔ جلوتر']], cat: 'facial', kind: 'profile', t: ['Profile in balance', 'تعادل نیم‌رخ'], d: ['Support at the lips, chin, and jawline brings the lower third of the face into proportion.', 'تقویت لب، چانه و خط فک، یک‌سوم پایین صورت را متناسب می‌کند.'], dur: ['3 weeks', '۳ هفته'], v: 2, tec: ['Hyaluronic acid, 3 syringes', 'هیالورونیک اسید، ۳ سرنگ'], sh: ['Lips, chin, jawline', 'لب، چانه، خط فک'] },
+      { id: 'c5', alt: [['skin with many brown spots and visible texture', 'پوست با لک‌های قهوه‌ای زیاد و بافت نمایان'], ['lighter, smoother skin with a few freckles', 'پوست روشن‌تر و صاف‌تر با چند کک‌ومک']], cat: 'skin', kind: 'skin', red: .1, seed: 7, t: ['Sun marks, faded', 'کمرنگ شدن لک آفتاب'], d: ['Three laser sessions lighten pigment and refine texture. A few natural freckles remain.', 'سه جلسه لیزر، لک را روشن و بافت را ظریف می‌کند. چند کک‌ومک طبیعی باقی می‌ماند.'], dur: ['12 weeks', '۱۲ هفته'], v: 4, tec: ['Fractional picosecond laser', 'لیزر پیکوثانیهٔ فرکشنال'], sh: ['Pigment and texture', 'لک و بافت'] },
+      { id: 'c6', alt: [['skin with redness across the cheek', 'پوست با قرمزی در گونه'], ['skin with a calmer, more even color', 'پوست با رنگ آرام‌تر و یکدست‌تر']], cat: 'skin', kind: 'skin', red: .5, seed: 23, t: ['Redness, calmed', 'آرام شدن قرمزی'], d: ['Light therapy and a barrier routine settle diffuse redness across the cheek.', 'نوردرمانی و مراقبت از سد دفاعی پوست، قرمزی گونه را آرام می‌کند.'], dur: ['8 weeks', '۸ هفته'], v: 4, tec: ['LED and medical facials', 'LED و فیشال پزشکی'], sh: ['Redness', 'قرمزی'] }],
     gcats: { all: ['All studies', 'همه'], veneers: ['Porcelain veneers', 'لمینت سرامیکی'], aligners: ['Clear aligners', 'ارتودنسی نامرئی'], facial: ['Facial harmonization', 'هارمونی صورت'], skin: ['Skin rejuvenation', 'جوان‌سازی پوست'] },
 
     finder: {
@@ -953,7 +936,7 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
       { at: '#finder .fnd', t: ['Find your protocol', 'انتخاب درمان'], d: ['Three answers build a plan with visits, downtime, and budget. Further down, tick Compare on up to three treatments.', 'با سه جواب، برنامه‌ای با تعداد جلسه، نقاهت و هزینه ساخته می‌شود. پایین‌تر هم تا سه درمان را مقایسه کنید.'] },
       { at: '#ba', t: ['Drag before and after', 'اسلایدر قبل و بعد'], d: ['Works with a mouse, a finger, or the arrow keys. The studies are drawn in code.', 'با ماوس، انگشت و کلیدهای جهت کار می‌کند. تصاویر با کد کشیده شده‌اند.'] },
       { at: '.mbar .btn, #heroBook', t: ['Book in five steps', 'رزرو در پنج مرحله'], d: ['Real calendar file, printable receipt, and an appointment manager to reschedule or cancel.', 'فایل واقعی تقویم، رسید چاپی و بخش مدیریت نوبت برای تغییر یا لغو.'] },
-      { at: '#insp', t: ['For technical reviewers', 'برای بررسی فنی'], d: ['Live API traces, failure drills, code comparisons, and a self-audit of this page.', 'گزارش زندهٔ API، شبیه‌سازی خطا، مقایسهٔ کد و خودارزیابی همین صفحه.'] }],
+      { at: '#insp', t: ['For technical reviewers', 'برای بررسی فنی'], d: ['Simulated API traces, failure drills, code comparisons, and a self-audit of this page.', 'گزارش شبیه‌سازی‌شدهٔ API، شبیه‌سازی خطا، مقایسهٔ کد و خودارزیابی همین صفحه.'] }],
     schema: {
       patients: 'id uuid|full_name_enc bytea|email_hash text|created_at timestamptz', specialists: 'id uuid|name text|specialties text[]|active bool',
       locations: 'id text|time_zone text|hours jsonb', appointments: 'id uuid|patient_id → patients|specialist_id → specialists|location_id → locations|during tstzrange|status text',
@@ -1248,9 +1231,9 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
   }
 
   /** Editorial fallback composition used wherever a photo cannot load, and for implant cards. */
-  function art(kind = 'arch') {
+  function art(kind = 'arch', alt = '') {
     const k = 'a' + (++uid);
-    const base = h('svg', { viewBox: '0 0 600 600', preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true', class: 'art' },
+    const base = h('svg', { viewBox: '0 0 600 600', preserveAspectRatio: 'xMidYMid slice', class: 'art', ...(alt ? { role: 'img', 'aria-label': alt } : { 'aria-hidden': 'true' }) },
       h('defs', null, grad(k + 'w', [[0, '#E9DFD2'], [1, '#CDBBA6']], .5, 1), grad(k + 'd', [[0, '#A98B6A'], [1, '#6E5742']]), grad(k + 'm', [[0, '#8E8A82'], [.35, '#F3F0EA'], [.6, '#C4BFB5'], [1, '#77726A']], 1, 0), blur(k + 'b', 16)),
       h('rect', { width: 600, height: 600, fill: `url(#${k}w)` }));
     const arch = (x, w, y, fill, o = 1) => h('path', { d: `M${x} 600V${y + w / 2}A${w / 2} ${w / 2} 0 0 1 ${x + w} ${y + w / 2}V600Z`, fill, opacity: o });
@@ -1281,12 +1264,14 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
   const photo = (id, w, hgt, fx = '&crop=faces,entropy') => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop${fx}&w=${w}&h=${hgt}&q=80`;
   /** Photo with a drawn fallback, so a broken image icon can never appear. */
   function pic(id, alt, w, hgt, sizes, kind, fx) {
-    if (!id) return art(kind);
+    if (!id) return art(kind, alt);
     const img = h('img', { alt, width: w, height: hgt, loading: 'lazy', decoding: 'async', sizes, srcset: [.6, 1, 1.8].map(k => `${photo(id, Math.round(w * k), Math.round(hgt * k), fx)} ${Math.round(w * k)}w`).join(', ') });
-    img.addEventListener('error', () => img.replaceWith(art(kind)), { once: true });
+    img.addEventListener('error', () => img.replaceWith(art(kind, img.alt)), { once: true });
     img.src = photo(id, w, hgt, fx);
     return img;
   }
+  const lookOf = d => `${T(d.name)}${fa() ? '، ' : ', '}${T(d.look)}`;
+  const pct = n => num(n) + (fa() ? '٪' : '%');
   const slideTo = box => requestAnimationFrame(() => {
     const on = $('[aria-pressed=true]', box);
     let s = $('.sl', box);
@@ -1311,7 +1296,7 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
   }
   const openDlg = id => { const d = $('#' + id); if (!d.open) d.showModal(); return d; };
   const closeDlg = id => $('#' + id).open && $('#' + id).close();
-  const head = (id, title) => h('div', { class: 'dh' }, h('h2', { id: id + 'T' }, title), h('button', { class: 'ico', type: 'button', 'aria-label': t('close'), 'data-k': 'x', click: () => closeDlg(id) }, icon(X)));
+  const head = (id, title, extra) => h('div', { class: 'dh' }, h('h2', { id: id + 'T' }, title), extra, h('button', { class: 'ico', type: 'button', 'aria-label': t('close'), 'data-k': 'x', click: () => closeDlg(id) }, icon(X)));
 
   /* ───────────── RENDER: page sections ───────────── */
   function renderStatic() {
@@ -1320,11 +1305,12 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
     document.title = t('title');
     $('meta[name=description]').content = t('desc');
     $('meta[property="og:title"]').content = t('title'); $('meta[property="og:description"]').content = t('desc');
+    $('meta[property="og:locale"]').content = fa() ? 'fa_IR' : 'en_US'; $('meta[property="og:locale:alternate"]').content = fa() ? 'en_US' : 'fa_IR'; $('meta[property="og:image:alt"]').content = t('heroAlt');
     $('meta[name=theme-color]').content = S.theme === 'dark' ? '#0E0F11' : '#FAF8F5';
     $$('[data-t]').forEach(e => { e.textContent = t(e.dataset.t); });
     $$('[data-ta]').forEach(e => e.setAttribute('aria-label', t(e.dataset.ta)));
     $$('[data-tp]').forEach(e => { e.placeholder = t(e.dataset.tp); });
-    $$('[data-talt]').forEach(e => { e.alt = t(e.dataset.talt); });
+    $$('[data-talt]').forEach(e => { if (e instanceof HTMLImageElement) e.alt = t(e.dataset.talt); else e.setAttribute('aria-label', t(e.dataset.talt)); });
     $$('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.act === S.lang));
     $('#loc').replaceChildren(...Object.entries(DATA.locs).map(([id, l]) => h('option', { value: id }, T(l.name))));
     $('#loc').value = S.loc;
@@ -1340,7 +1326,7 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
         n && h('b', null, `${t('nextAv')}: ${n.date === addDays(w.iso, 1) ? t('tomorrow') : longDate(n.date)}${fa() ? '، ' : ', '}${clock(n.time)}`)));
     const m = S.appts.find(a => a.status !== 'x');
     $('#mine').hidden = !m;
-    if (m) { $('#mine').textContent = `${dateFmt(m.date, { month: 'short', day: 'numeric' })}${fa() ? '، ' : ', '}${clock(m.time)}`; $('#mine').setAttribute('aria-label', `${t('mineT')}: ${longDate(m.date)} ${clock(m.time)}`); }
+    if (m) { $('#mineD').textContent = `${dateFmt(m.date, { month: 'short', day: 'numeric' })}${fa() ? '، ' : ', '}${clock(m.time)}`; }
   }
 
   function matchPlan() {
@@ -1387,7 +1373,7 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
     const list = shown(), wide = S.sort === 'rec' && list.length === DATA.treatments.length;
     $('#count').textContent = `${num(list.length)} ${t('found')}`;
     paint($('#cards'), list.length ? list.map((x, i) => h('article', { class: 'card' + (wide && (i === 0 || i === 5) ? ' wide' : ''), 'data-id': x.id },
-      h('div', { class: 'im' }, pic(x.img, '', wide && (i === 0 || i === 5) ? 860 : 440, wide && (i === 0 || i === 5) ? 430 : 400, wide && (i === 0 || i === 5) ? '(max-width:640px) 100vw, 860px' : '(max-width:640px) 100vw, 440px', x.art, x.fx)),
+      h('div', { class: 'im' }, pic(x.img, T(x.alt), wide && (i === 0 || i === 5) ? 860 : 440, wide && (i === 0 || i === 5) ? 430 : 400, wide && (i === 0 || i === 5) ? '(max-width:640px) 100vw, 860px' : '(max-width:640px) 100vw, 440px', x.art, x.fx)),
       h('h3', null, btn('', T(x.name), () => openProto(x.id), { 'data-k': 'v' + x.id })),
       h('p', { class: 'd' }, T(x.d)), h('div', { class: 'tags' }, h('span', { class: 'tag' }, T(x.out))),
       h('dl', { class: 'meta num' }, dl([[t('from'), money(x.price)], [t('time'), dur(x.mins)], [t('rec'), down(x.down)]])),
@@ -1413,13 +1399,13 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
     const box = $('#ba'), k = $('.knob', box);
     box.style.setProperty('--p', baPos + '%');
     k.setAttribute('aria-valuenow', Math.round(baPos));
-    k.setAttribute('aria-valuetext', `${t('before')} ${num(Math.round(baPos))}%`);
+    k.setAttribute('aria-valuetext', `${t('before')} ${pct(Math.round(baPos))}`);
     $('.cap.l', box).style.opacity = baPos > 16 ? 1 : 0; $('.cap.r', box).style.opacity = baPos < 84 ? 1 : 0;
   }
   function renderGallery() {
     const list = DATA.cases.filter(c => S.gcat === 'all' || c.cat === S.gcat);
     if (!list.some(c => c.id === S.gcase)) S.gcase = list[0].id;
-    const c = DATA.cases.find(x => x.id === S.gcase), lab = k => `${t(k)}: ${T(c.t)}`;
+    const c = DATA.cases.find(x => x.id === S.gcase), lab = k => `${t('fig')}${fa() ? '، ' : ', '}${fa() ? t(k) : t(k).toLowerCase()}: ${T(c.alt[+(k === 'after')])}`;
     const [a, b] = c.kind === 'smile' ? [smile(c.a, lab('before')).svg, smile(c.b, lab('after')).svg] : c.kind === 'skin' ? [skin({ tone: 0, red: c.red, seed: c.seed }, lab('before')), skin({ tone: 1, red: c.red, seed: c.seed }, lab('after'))] : [profile({ v: 0 }, lab('before')), profile({ v: 1 }, lab('after'))];
     b.classList.add('aft');
     const knob = h('div', { class: 'knob', role: 'slider', tabindex: 0, 'aria-label': t('baLabel'), 'aria-valuemin': 0, 'aria-valuemax': 100, 'data-k': 'knob',
@@ -1436,18 +1422,18 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
   const SHADES = ['A3.5', 'A3', 'A2', 'A1', 'B1', 'BL4', 'BL3', 'BL2', 'BL1'];
   const shadeName = () => SHADES[Math.min(8, Math.floor(S.studio.shade / 100 * 9))];
   function renderStudio() {
-    studio = smile(studioParams(), t('sH'));
+    studio = smile(studioParams(), t('studioAlt'));
     paint($('#stage'), studio.svg);
     paint($('#rngs'), [['shade', 'r1'], ['align', 'r2'], ['width', 'r3'], ['length', 'r4']].map(([k, l]) => {
-      const val = () => k === 'shade' ? shadeName() : num(S.studio[k]) + (fa() ? '٪' : '%');
+      const val = () => k === 'shade' ? shadeName() : pct(S.studio[k]);
       const out = h('output', { for: 'r-' + k, class: 'num ltr' }, val());
-      return h('div', { class: 'rng' }, h('label', { for: 'r-' + k }, t(l)), out, h('input', { type: 'range', id: 'r-' + k, 'data-k': 'r' + k, min: 0, max: 100, value: S.studio[k], input: e => { S.studio[k] = +e.target.value; out.textContent = val(); studio.put(studioParams()); } }));
+      return h('div', { class: 'rng' }, h('label', { for: 'r-' + k }, t(l)), out, h('input', { type: 'range', id: 'r-' + k, 'data-k': 'r' + k, min: 0, max: 100, value: S.studio[k], 'aria-valuetext': val(), input: e => { S.studio[k] = +e.target.value; out.textContent = val(); e.target.setAttribute('aria-valuetext', val()); studio.put(studioParams()); } }));
     }));
   }
 
   function renderTeam() {
     const list = DATA.team.filter(d => (S.dcat === 'all' || d.cat === S.dcat || d.does.some(i => byId[i].cat === S.dcat)) && (S.dloc === 'all' || d.loc.includes(S.dloc)));
-    paint($('#team'), list.length ? list.map(d => h('article', { class: 'doc' }, h('div', { class: 'im' }, pic(d.img, T(d.name), 420, 525, '(max-width:640px) 100vw, 420px')),
+    paint($('#team'), list.length ? list.map(d => h('article', { class: 'doc' }, h('div', { class: 'im' }, pic(d.img, lookOf(d), 420, 525, '(max-width:640px) 100vw, 420px')),
       h('h3', null, T(d.name)), h('p', { class: 'role' }, T(d.role)), h('p', { class: 'lg' }, `${T(d.sp).join(fa() ? '، ' : ', ')} · ${d.loc.map(l => T(DATA.locs[l].name)).join(fa() ? ' و ' : ' and ')}`),
       h('div', { class: 'tags' }, d.tags.map(x => h('span', { class: 'tag' }, T(x)))),
       h('div', { class: 'row' }, btn('link', t('profile'), () => openDoc(d.id), { 'aria-label': `${t('profile')}: ${T(d.name)}` }), btn('link', t('bookShort'), () => openWiz({ doc: d.id }), { 'aria-label': `${t('bookWith')} ${T(d.name)}` })))) : h('p', { class: 'none' }, t('noDoc')));
@@ -1479,7 +1465,7 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
       return h('div', { class: 'opt' }, h('input', { type: 'checkbox', id: 'e-' + x.id, 'data-k': 'e' + x.id, checked: !!q, change: e => setItem(x.id, e.target.checked ? first : 0) }),
         h('label', { for: 'e-' + x.id }, T(x.name), h('small', { class: 'num' }, `${money(unitPrice(x, q || first))} ${T(x.unit)}`)),
         x.tiers && q ? h('div', { class: 'qty' }, h('select', { 'data-k': 'q' + x.id, 'aria-label': `${T(x.name)}: ${t('teeth')}`, change: e => setItem(x.id, +e.target.value) }, x.qty.map(n => h('option', { value: n, selected: n === q }, `${num(n)} ${t('teeth')}`))))
-          : x.qty && q ? h('div', { class: 'qty', role: 'group', 'aria-label': T(x.name) }, btn('', '−', () => setItem(x.id, q - 1), { 'aria-label': '−1', 'data-k': 'm' + x.id }), h('output', null, num(q)), btn('', '+', () => setItem(x.id, Math.min(x.qty.at(-1), q + 1)), { 'aria-label': '+1', 'data-k': 'a' + x.id })) : h('span'),
+          : x.qty && q ? h('div', { class: 'qty', role: 'group', 'aria-label': T(x.name) }, btn('', '−', () => setItem(x.id, q - 1), { 'aria-label': `${t('less')}: ${T(x.name)}`, 'data-k': 'm' + x.id }), h('output', null, num(q)), btn('', '+', () => setItem(x.id, Math.min(x.qty.at(-1), q + 1)), { 'aria-label': `${t('more')}: ${T(x.name)}`, 'data-k': 'a' + x.id })) : h('span'),
         h('span', { class: 'p num' }, q ? money(lineTotal(x.id, q)) : ''));
     }));
     const b = bill(), any = b.sub > 0, saved = STORE.get('estimate');
@@ -1530,14 +1516,15 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
       h('form', { novalidate: true, submit: e => {
         e.preventDefault();
         const ok = !API.validate({ email: mail.value }).email;
-        if (ok) { STORE.set('news', true); mail.value = ''; msg.textContent = t('subOk'); API.trace('POST', '/api/v1/newsletter', 202, { req: { email: '[redacted]' } }); } else { mail.setAttribute('aria-invalid', 'true'); msg.textContent = t('eMail'); mail.focus(); }
+        if (ok) { mail.value = ''; msg.textContent = t('subOk'); API.trace('POST', '/api/v1/newsletter', 202, { req: { email: '[redacted]' } }); } else { mail.setAttribute('aria-invalid', 'true'); msg.textContent = t('eMail'); mail.focus(); }
       } }, h('h3', null, t('news')), h('p', null, t('newsD')), h('div', { class: 'news' }, mail, h('button', { class: 'btn gold sm' }, t('subB'))), msg));
   }
 
   /* ───────────── MODALS: protocol, comparison, profile, menu ───────────── */
+  const shownId = {};
   function openProto(id) {
     const x = byId[id], box = $('#proto');
-    paint(box, head('proto', T(x.name)), h('div', { class: 'db', tabindex: 0 }, h('div', { class: 'hero-im' }, pic(x.img, '', 620, 300, '620px', x.art, x.fx)), h('p', { class: 'lead' }, T(x.d)),
+    paint(box, head('proto', T(x.name)), h('div', { class: 'db', tabindex: 0 }, h('div', { class: 'hero-im' }, pic(x.img, T(x.alt), 620, 300, '620px', x.art, x.fx)), h('p', { class: 'lead' }, T(x.d)),
       h('dl', { class: 'recap' }, dl([[t('from'), `${money(x.price)} ${T(x.unit)}`], [t('time'), dur(x.mins)], [t('visits'), num(x.visits)], [t('rec'), down(x.down)]])),
       h('section', null, h('h3', null, t('tlH')), h('ol', { class: 'tl', style: 'margin-top:14px' }, x.steps.map(([a, b]) => h('li', null, h('b', null, T(a)), h('span', null, T(b)))))),
       h('section', { style: 'margin-top:14px' }, h('h3', null, t('idH')), h('ul', { class: 'dash' }, x.ideal.map(i => h('li', null, T(i))))),
@@ -1545,6 +1532,7 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
       h('section', { class: 'qa' }, h('h3', null, t('qaH')), x.qa.map(([q, a]) => [h('b', null, T(q)), h('p', null, T(a))]))),
       h('div', { class: 'df' }, btn('btn line', t('addEst'), () => { setItem(id, S.est.items[id] || (x.qty ? x.qty[0] : 1)); toast(t('added')); }, { 'data-k': 'ae' }), btn('btn', t('bookThis'), () => { closeDlg('proto'); openWiz({ items: { [id]: x.qty ? x.qty[0] : 1 } }); }, { 'data-k': 'bt' })));
     openDlg('proto');
+    shownId.proto = id;
     API.trace('GET', `/api/v1/treatments/${id}`, 200);
   }
   function openCmp() {
@@ -1556,30 +1544,39 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
   }
   function openDoc(id) {
     const d = docById[id];
-    paint($('#doc'), head('doc', T(d.name)), h('div', { class: 'docm', tabindex: 0 }, h('div', { class: 'im' }, pic(d.img, T(d.name), 420, 620, '420px')), h('div', { class: 'tx' }, h('p', { style: 'color:var(--goldink);font-weight:600' }, T(d.role)), h('blockquote', null, T(d.q)),
+    paint($('#doc'), head('doc', T(d.name)), h('div', { class: 'docm', tabindex: 0 }, h('div', { class: 'im' }, pic(d.img, lookOf(d), 420, 620, '420px')), h('div', { class: 'tx' }, h('p', { style: 'color:var(--goldink);font-weight:600' }, T(d.role)), h('blockquote', null, T(d.q)),
       h('h3', null, t('edu')), h('ul', { class: 'dash' }, d.edu.map(x => h('li', null, T(x)))), h('h3', null, t('focus')), h('p', null, T(d.f)), h('h3', null, t('langs')), h('p', null, T(d.sp).join(fa() ? '، ' : ', ')),
       btn('btn', `${t('bookWith')} ${T(d.name)}`, () => { closeDlg('doc'); openWiz({ doc: id }); }, { style: 'margin-top:26px;white-space:normal' }))));
-    openDlg('doc');
+    openDlg('doc'); shownId.doc = id;
   }
   function openMenu() {
     paint($('#menu'), head('menu', t('menu')), h('div', { class: 'db' }, h('ul', null, SECTIONS.map(([id, k]) => h('li', null, h('a', { href: '#' + id, class: 'link', style: 'font:500 28px/1.5 var(--serif);text-decoration:none', click: () => closeDlg('menu') }, t(k))))),
       h('div', { style: 'margin-top:24px' }, h('label', { class: 'lab', for: 'mloc' }, t('locLabel')), h('select', { class: 'sel', id: 'mloc', style: 'display:block;width:100%;margin-top:6px', change: e => setLoc(e.target.value) }, Object.entries(DATA.locs).map(([id, l]) => h('option', { value: id, selected: id === S.loc }, T(l.name))))),
-      h('div', { class: 'row', style: 'margin-top:20px' }, btn('btn line sm', t('cmdOpen'), () => { closeDlg('menu'); openCmdk(); }), btn('btn line sm', t('tourBtn'), () => { closeDlg('menu'); startTour(); })))
-      , h('div', { class: 'df' }, btn('btn', t('bookLong'), () => { closeDlg('menu'); openWiz(); }, { style: 'flex:1' })));
+      h('div', { class: 'row', style: 'margin-top:20px' }, btn('btn line sm', t('cmdOpen'), () => { closeDlg('menu'); openCmdk(); }), btn('btn line sm', t('tourBtn'), () => { closeDlg('menu'); startTour(); }))),
+      h('div', { class: 'df' }, btn('btn', t('bookLong'), () => { closeDlg('menu'); resumeWiz(); }, { style: 'flex:1' })));
     openDlg('menu');
   }
 
   /* ───────────── MODALS: booking wizard ───────────── */
   const blankForm = () => ({ name: '', email: '', phone: '', kind: 'new', notes: '', consent: false });
   let B = { form: blankForm() }, holdT;
+  /** Plain "Book" buttons return to an unfinished booking. Buttons that name a treatment, doctor, or time start a new one. */
+  function resumeWiz() {
+    if (!B.items || B.move || B.step > 4 || !Object.keys(B.items).length) return openWiz();
+    if (B.step === 4 && !API.slots(B.loc, B.doc, B.items, B.date).some(s => s.free && s.time === B.time)) { B.time = null; B.step = 3; B.err = { step: 'eSlot' }; }
+    if (B.step === 4) startHold();
+    renderWiz(); openDlg('wiz');
+  }
   function openWiz(o = {}) {
     const loc = o.loc || (o.doc && o.doc !== 'any' && !docById[o.doc].loc.includes(S.loc) ? docById[o.doc].loc[0] : S.loc);
     clearInterval(holdT);
-    B = { step: o.step || 1, items: { ...(o.items || (o.doc && !o.move ? { [docById[o.doc].does[0]]: byId[docById[o.doc].does[0]].qty?.[0] || 1 } : {})) }, addons: o.addons ? [...o.addons] : [], loc, doc: o.doc || 'any', date: null, time: null, month: null, err: {}, tried: false, move: o.move || null, key: crypto.randomUUID ? crypto.randomUUID() : hex(16), lost: null, form: { ...B.form, notes: o.note || B.form.notes, consent: false }, hold: 0 };
+    B = { step: o.step || 1, items: { ...(o.items || (o.doc && !o.move ? { [docById[o.doc].does[0]]: byId[docById[o.doc].does[0]].qty?.[0] || 1 } : {})) }, addons: o.addons ? [...o.addons] : [], loc, doc: o.doc || 'any', date: null, time: null, month: null, err: {}, tried: false, move: o.move || null, key: crypto.randomUUID ? crypto.randomUUID() : hex(16), lost: null, form: { ...B.form, notes: o.note ? o.note() : B.form.notes, consent: false }, autoNote: o.note || null, hold: 0 };
     if (o.slot) { B.date = o.slot.date; B.time = o.slot.time; }
     renderWiz(); openDlg('wiz');
   }
   $('#wiz').addEventListener('close', () => clearInterval(holdT));
+  /** The wizard covers the page header, so it carries its own language switch. */
+  const wizLang = () => btn('link swap', t('otherLang'), () => setLang(fa() ? 'en' : 'fa'), { 'data-k': 'wl', lang: fa() ? 'en' : 'fa' });
   const wizOpts = () => API.who(B.loc, B.items);
   function wizGo(n) {
     if (n > B.step) {
@@ -1611,8 +1608,8 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
     if (n === 5) return renderDone();
     const last = moving ? n === 3 : n === 4, first = moving ? 3 : 1;
     const body = [wiz1, wiz2, wiz3, wiz4][n - 1]();
-    paint($('#wiz'), head('wiz', t(moving ? 'wR' : 'wT')), !moving && h('div', { class: 'prog', 'aria-hidden': 'true' }, [1, 2, 3, 4, 5].map(i => h('i', { class: i <= n ? 'on' : '' }))),
-      h('div', { class: 'db' }, !moving && h('p', { class: 'sample' }, `${t('step')} ${num(n)} ${t('of')} ${num(5)}`), body, B.err.step && h('p', { class: 'note bad', role: 'alert' }, t(B.err.step))),
+    paint($('#wiz'), head('wiz', t(moving ? 'wR' : 'wT'), wizLang()), !moving && h('div', { class: 'prog', 'aria-hidden': 'true' }, [1, 2, 3, 4, 5].map(i => h('i', { class: i <= n ? 'on' : '' }))),
+      h('div', { class: 'db' }, !moving && h('p', { class: 'sample' }, `${t('step')} ${num(n)} ${t('of')} ${num(5)}${fa() ? '؛ ' : '. '}${t('demoLine')}`), body, B.err.step && h('p', { class: 'note bad', role: 'alert' }, t(B.err.step))),
       h('div', { class: 'df' }, n > first ? btn('btn line', t('back'), () => wizGo(n - 1), { 'data-k': 'bk' }) : h('span'), btn('btn', last ? t(moving ? 'confR' : 'confirm') : t('next'), last ? submitWiz : () => wizGo(n + 1), { 'data-k': 'nx' })));
   }
   const wizHead = (a, b) => [h('h3', { id: 'wizS', tabindex: -1, style: 'outline:0' }, t(a)), b && h('p', { class: 'hint' }, t(b))];
@@ -1645,7 +1642,7 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
         h('div', { class: 'g' }, [0, 1, 2, 3, 4, 5, 6].map(i => h('span', null, dateFmt(addDays('2026-11-01', w0 + i), { weekday: fa() ? 'narrow' : 'short' }))), Array.from({ length: pad }, () => h('span')),
           days.map(d => { const ok = d > today && d <= max && API.slots(B.loc, B.doc, B.items, d).some(s => s.free); return btn('num', dateFmt(d, { day: 'numeric' }), () => { B.date = d; B.time = null; B.err = {}; B.lost = null; renderWiz(); API.trace('GET', `/api/v1/availability?location=${B.loc}&specialist=${B.doc}&date=${d}`, 200, { res: { open: API.slots(B.loc, B.doc, B.items, d).filter(s => s.free).map(s => s.time) } }); }, { disabled: !ok, 'aria-pressed': d === B.date, 'aria-label': longDate(d), 'data-k': 'd' + d }); }))),
       B.date && h('p', { style: 'font-weight:600;margin-bottom:12px' }, longDate(B.date)),
-      slots.length ? h('div', { class: 'slots', role: 'group' }, slots.map(s => s.free ? btn('num', clock(s.time), () => { B.time = s.time; B.err = {}; B.lost = null; renderWiz(); }, { 'aria-pressed': s.time === B.time, 'data-k': 't' + s.time }) : h('button', { type: 'button', disabled: true, class: 'num' }, h('s', null, clock(s.time)), h('small', null, t('booked'))))) : h('p', { class: 'hint' }, t('noSlots')),
+      slots.length ? h('div', { class: 'slots', role: 'group', 'aria-label': t('slotsL') }, slots.map(s => s.free ? btn('num', clock(s.time), () => { B.time = s.time; B.err = {}; B.lost = null; renderWiz(); }, { 'aria-pressed': s.time === B.time, 'data-k': 't' + s.time }) : h('button', { type: 'button', disabled: true, class: 'num' }, h('s', null, clock(s.time)), h('small', null, t('booked'))))) : h('p', { class: 'hint' }, t('noSlots')),
       local && h('p', { class: 'note' }, local),
       B.lost && h('div', { class: 'note bad', role: 'alert' }, `${t('lost')} ${B.lost.date === B.date ? '' : longDate(B.lost.date) + (fa() ? '، ' : ', ')}${clock(B.lost.time)}. `, btn('link', t('take'), () => { B.date = B.lost.date; B.time = B.lost.time; B.month = null; B.lost = null; renderWiz(); }, { 'data-k': 'take' })),
       B.time && !B.lost && h('p', { class: 'sample', style: 'margin-top:14px' }, `${t('clashH')}: `, btn('link', t('clash'), collide, { 'data-k': 'clash', style: 'font-size:14px' }))];
@@ -1669,8 +1666,8 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
     wiz4.check = check;
     const field = (k, label, more) => h('label', { class: 'f' }, t(label), h('input', { id: 'w-' + k, 'data-k': 'i' + k, value: B.form[k], 'aria-describedby': `w-${k}-e`, required: true, input: e => { if (k === 'phone') { const v = maskPhone(e.target.value); if (e.target.selectionStart === e.target.value.length) e.target.value = v; } B.form[k] = e.target.value; if ($('#w-' + k + '-e').textContent) check(k); }, blur: () => check(k), ...more }), h('span', { class: 'e', id: `w-${k}-e`, 'aria-live': 'polite' }));
     return [wizHead('w4', 'w4h'), h('p', { class: 'note' }, `${longDate(B.date)}${fa() ? '، ' : ', '}${clock(B.time)}. ${t('held')} `, h('b', { id: 'hold', class: 'num' }, holdText())),
-      field('name', 'fn', { autocomplete: 'name' }), field('email', 'em', { type: 'email', autocomplete: 'email', dir: 'ltr' }), field('phone', 'ph', { type: 'tel', autocomplete: 'tel', dir: 'ltr', placeholder: fa() ? '0912 000 0000' : '(310) 555-0100' }),
-      h('div', { class: 'row', role: 'radiogroup', style: 'gap:22px;margin-bottom:16px' }, [['new', 'isNew'], ['ret', 'isRet']].map(([v, l]) => h('label', { class: 'chk' }, h('input', { type: 'radio', name: 'kind', checked: B.form.kind === v, change: () => { B.form.kind = v; } }), t(l)))),
+      field('name', 'fn', { autocomplete: 'name' }), field('email', 'em', { type: 'email', autocomplete: 'email', dir: 'ltr' }), field('phone', 'ph', { type: 'tel', autocomplete: 'tel', dir: 'ltr', placeholder: fa() ? '۰۹۱۲ ۰۰۰ ۰۰۰۰' : '(310) 555-0100' }),
+      h('div', { class: 'row', role: 'radiogroup', 'aria-label': t('kindL'), style: 'gap:22px;margin-bottom:16px' }, [['new', 'isNew'], ['ret', 'isRet']].map(([v, l]) => h('label', { class: 'chk' }, h('input', { type: 'radio', name: 'kind', checked: B.form.kind === v, change: () => { B.form.kind = v; } }), t(l)))),
       h('label', { class: 'f' }, t('notes'), h('textarea', { id: 'w-notes', maxlength: 600, value: B.form.notes, input: e => { B.form.notes = e.target.value; } })),
       h('label', { class: 'chk' }, h('input', { type: 'checkbox', id: 'w-consent', 'aria-describedby': 'w-consent-e', checked: B.form.consent, change: e => { B.form.consent = e.target.checked; check('consent'); }, style: 'margin-top:2px' }), h('span', null, t('consent'), h('span', { class: 'e', id: 'w-consent-e', 'aria-live': 'polite' })))];
   }
@@ -1696,7 +1693,7 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
   const printAppt = a => printSheet(t('receipt'), [[t('refL'), h('span', { class: 'ltr' }, a.ref)], [t('patient'), a.name], ...apptRows(a)]);
   function renderDone() {
     const a = B.done;
-    paint($('#wiz'), head('wiz', t('wT')), h('div', { class: 'prog', 'aria-hidden': 'true' }, [1, 2, 3, 4, 5].map(() => h('i', { class: 'on' }))), h('div', { class: 'db' },
+    paint($('#wiz'), head('wiz', t('wT'), wizLang()), h('div', { class: 'prog', 'aria-hidden': 'true' }, [1, 2, 3, 4, 5].map(() => h('i', { class: 'on' }))), h('div', { class: 'db' },
       h('svg', { class: 'seal', viewBox: '0 0 62 80', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'aria-hidden': 'true' }, h('path', { d: 'M2 79V31a29 29 0 0 1 58 0v48' }), h('path', { d: 'M19 46l9 9 16-19', 'stroke-linecap': 'round' })),
       h('h3', { id: 'wizS', tabindex: -1, style: 'font-size:38px;outline:0' }, t('w5')), h('p', { class: 'hint' }, t('w5h')), h('p', { class: 'lab' }, t('refL')), h('p', { class: 'ref' }, a.ref),
       h('dl', { class: 'recap' }, dl([[t('patient'), a.name], ...apptRows(a)])),
@@ -1708,7 +1705,7 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
     const L = DATA.locs[a.loc], s = instant(a.date, a.time, L.tz), z = d => d.toISOString().replace(/[-:]|\.\d{3}/g, ''), esc = x => String(x).replace(/[\\;,]/g, c => '\\' + c).replace(/\n/g, '\\n');
     const fold = l => { const out = []; let cur = '', n = 0; for (const c of l) { const b = new TextEncoder().encode(c).length; if (n + b > 73) { out.push(cur); cur = ' '; n = 1; } cur += c; n += b; } return [...out, cur].join('\r\n'); };
     const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Aurelia Atelier//Design concept//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', `UID:${a.ref}@aurelia.example`, `SEQUENCE:${a.seq || 0}`, `DTSTAMP:${z(new Date())}`, `DTSTART:${z(s)}`, `DTEND:${z(new Date(s.getTime() + 45 * 6e4))}`,
-      `SUMMARY:${esc('Aurelia Atelier: ' + itemList(cleanItems(a.items)))}`, `LOCATION:${esc(T(L.addr))}`, `DESCRIPTION:${esc(`${t('refL')}: ${a.ref}\n${T(docById[a.doc].name)}\n${t('w5h')}`)}`, 'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', `DESCRIPTION:${esc(t('wT'))}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'];
+      `SUMMARY:${esc(`Aurelia Atelier (${t('demoTag')}): ` + itemList(cleanItems(a.items)))}`, `LOCATION:${esc(T(L.addr))}`, `DESCRIPTION:${esc(`${t('refL')}: ${a.ref}\n${T(docById[a.doc].name)}\n${t('w5h')}`)}`, 'BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', `DESCRIPTION:${esc(t('wT'))}`, 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'];
     download(`${a.ref}.ics`, lines.map(fold).join('\r\n') + '\r\n', 'text/calendar;charset=utf-8');
   }
   function download(name, text, type) {
@@ -1717,12 +1714,13 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
   }
   let asking = null;
   function openAppts() { asking = null; renderAppts(); openDlg('appts'); }
+  $('#appts').addEventListener('close', () => requestAnimationFrame(() => { if (document.activeElement === document.body && !$('dialog[open]')) $$('.top [data-act=book],.top [data-act=menu]').find(e => e.offsetParent)?.focus(); }));
   function renderAppts() {
     paint($('#appts'), head('appts', t('mineT')), h('div', { class: 'db' }, S.appts.length ? S.appts.map(a => { const off = a.status === 'x'; return h('article', { class: 'apc' + (off ? ' off' : '') }, h('div', { style: 'display:flex;justify-content:space-between;gap:10px;align-items:center' }, h('span', { class: 'ref', style: 'font-size:18px' }, a.ref), h('span', { class: 'st' + (off ? ' x' : '') }, t(off ? 'canc' : 'conf'))),
       h('dl', { class: 'recap' }, dl(apptRows(a))),
       off ? null : asking === a.ref ? h('div', { role: 'alert' }, h('p', { style: 'font-weight:600;margin-bottom:10px' }, t('sure')), h('div', { class: 'row' }, btn('btn sm', t('yes'), () => { a.status = 'x'; asking = null; STORE.set('appts', S.appts); API.trace('DELETE', `/api/v1/appointments/${a.ref}`, 204); renderAppts(); renderPulse(); toast(t('cancM')); }, { 'data-k': 'y' }), btn('btn line sm', t('no'), () => { asking = null; renderAppts(); }, { 'data-k': 'n' })))
         : h('div', { class: 'row' }, btn('btn sm', t('resch'), () => { closeDlg('appts'); openWiz({ step: 3, move: a.ref, items: cleanItems(a.items), loc: a.loc, doc: a.doc }); wizGo(3); }), btn('btn line sm', t('ics'), () => saveIcs(a)), btn('btn line sm', t('printR'), () => printAppt(a)), btn('link', t('cancel'), () => { asking = a.ref; renderAppts(); $('#appts [data-k=y]').focus(); }))); }) : h('p', { class: 'none' }, t('noApt'))),
-      h('div', { class: 'df' }, h('span'), btn('btn', t('bookShort'), () => { closeDlg('appts'); openWiz(); })));
+      h('div', { class: 'df' }, h('span'), btn('btn', t('bookShort'), () => { closeDlg('appts'); resumeWiz(); })));
   }
 
   /* ───────────── CMDK: command palette ───────────── */
@@ -1730,7 +1728,7 @@ kbd{font:500 13px/1 var(--mono);border:1px solid var(--line2);border-radius:4px;
   const goTo = id => { const e = $('#' + id); e.scrollIntoView(); if (location.hash !== '#' + id) history.pushState(null, '', '#' + id); };
   function openCmdk() {
     const all = [...SECTIONS.map(([id, k]) => [t(k), 'cSec', () => goTo(id)]),
-      [t('bookLong'), 'cAc', () => openWiz()], [t('mineT'), 'cAc', openAppts], [t('aLang'), 'cAc', () => setLang(fa() ? 'en' : 'fa')], [t('aTheme'), 'cAc', flipTheme], [t('aIns'), 'cAc', openIns], [t('tourBtn'), 'cAc', startTour],
+      [t('bookLong'), 'cAc', resumeWiz], [t('mineT'), 'cAc', openAppts], [t('aLang'), 'cAc', () => setLang(fa() ? 'en' : 'fa')], [t('aTheme'), 'cAc', flipTheme], [t('aIns'), 'cAc', openIns], [t('tourBtn'), 'cAc', startTour],
       ...DATA.treatments.map(x => [T(x.name), 'cTr', () => openProto(x.id), x.kw]), ...DATA.team.map(d => [T(d.name), 'cSp', () => openDoc(d.id), T(d.role)]),
       ...DATA.faq.map(f => [T(f[1]), 'cQ', () => { S.fcat = f[0]; S.fopen = DATA.faq.filter(x => x[0] === f[0]).indexOf(f); $('#fcats').sync(); renderFaq(); goTo('faq'); }])];
     let list = all, at = 0;
@@ -1968,32 +1966,50 @@ app.post('/intake', async (req, res) => {
     $('#sg').textContent = `X-Aurelia-Signature: sha256=${sig}\ncomputed:            sha256=${now}`;
     v.className = 'vd ' + (ok ? 'y' : 'n'); v.textContent = t(ok ? 'sigY' : 'sigN');
   }
+  let insBody = hookBody;
   function insData() {
-    const ta = h('textarea', { id: 'hk', spellcheck: 'false', 'aria-label': 'payload', value: hookBody });
+    const ta = h('textarea', { id: 'hk', spellcheck: 'false', 'aria-label': t('payload'), value: insBody, input: e => { insBody = e.target.value; } });
     return [h('h3', null, t('dH')), h('div', { class: 'ents' }, Object.entries(DATA.schema).map(([n, f]) => h('div', null, h('b', null, n), f.split('|').map(x => { const [a, ...r] = x.split(' '); return h('span', { style: 'display:block' }, a + ' ', h('i', null, r.join(' '))); })))),
       h('div', { class: 'hook' }, h('h3', null, t('wbH')), h('p', { class: 'hint' }, t('wbD')), ta, h('pre', { class: 'sig', id: 'sg', style: 'white-space:pre-wrap' }), h('p', { id: 'vd', role: 'status', class: 'vd', style: 'min-height:26px;margin-bottom:12px' }),
-        h('div', { class: 'row' }, btn('btn sm', t('verify'), verifyHook), btn('btn line sm', t('tamper'), () => { ta.value = hookBody.replace('11280', '112'); verifyHook(); }), btn('btn line sm', t('resetB'), () => { ta.value = hookBody; verifyHook(); })))];
+        h('div', { class: 'row' }, btn('btn sm', t('verify'), verifyHook), btn('btn line sm', t('tamper'), () => { ta.value = insBody = hookBody.replace('11280', '112'); verifyHook(); }), btn('btn line sm', t('resetB'), () => { ta.value = insBody = hookBody; verifyHook(); })))];
   }
   function contrast() {
     const px = c => { const m = c.match(/[\d.]+/g).map(Number); return m.slice(0, 3); }, lum = c => { const [r, g, b] = px(c).map(v => { v /= 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
     const pair = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }, css = (s, p) => getComputedStyle($(s))[p], bg = css('body', 'backgroundColor');
     return Math.min(pair(css('body', 'color'), bg), pair(css('#treatments .lead', 'color'), bg), pair(css('.doc .role', 'color'), bg), pair(css('#gallery .lead', 'color'), css('#gallery', 'backgroundColor')), pair(css('#heroBook', 'color'), css('#heroBook', 'backgroundColor')), pair(css('.plan>p', 'color'), css('.plan', 'backgroundColor')));
   }
+  /* Accessible names, following the order browsers use: labelledby, aria-label, native label, content, title, placeholder. */
+  const CONTROLS = 'button,a[href],input:not([type=hidden]),select,textarea,summary,' + ['button', 'link', 'slider', 'checkbox', 'radio', 'switch', 'tab', 'combobox', 'textbox'].map(r => `[role=${r}]`).join();
+  const exposed = e => e.checkVisibility({ visibilityProperty: true }) && !e.closest('[aria-hidden=true],[inert]');
+  function textOf(node, skip) {
+    return [...node.childNodes].map(n => {
+      if (n.nodeType === 3) return n.data;
+      if (n.nodeType !== 1 || n === skip || n.matches('[aria-hidden=true],[hidden],script,style')) return '';
+      return n.getAttribute('aria-label') || (n.matches('img') ? n.alt : n.matches('input,select,textarea') ? '' : textOf(n, skip));
+    }).join(' ').trim();
+  }
+  function accName(e) {
+    const refs = (e.getAttribute('aria-labelledby') || '').split(/\s+/).map(id => id && document.getElementById(id)).filter(Boolean);
+    const field = e.matches('input,select,textarea');
+    return refs.map(r => r.getAttribute('aria-label') || textOf(r)).join(' ').trim() || (e.getAttribute('aria-label') || '').trim() || [...e.labels || []].map(l => textOf(l, e)).join(' ').trim()
+      || (field ? e.matches('[type=submit],[type=button],[type=reset]') ? e.value.trim() : e.matches('[type=image]') ? e.alt.trim() : '' : e.matches('[role=slider],[role=combobox],[role=textbox]') ? '' : textOf(e))
+      || (e.title || '').trim() || (e.placeholder || '').trim();
+  }
   function audit() {
     const src = [...document.scripts].filter(s => !s.type).map(s => s.textContent).join(''), sinks = ['inner' + 'HTML', 'outer' + 'HTML', 'insertAdjacent' + 'HTML', 'document.' + 'write'].filter(x => src.includes(x));
     let ld = null; try { ld = JSON.parse($('script[type="application/ld+json"]').textContent); } catch { /* reported below */ }
     const csp = $('meta[http-equiv="Content-Security-Policy"]')?.content || '', imgs = $$('img'), broken = imgs.filter(i => i.complete && !i.naturalWidth && i.currentSrc), c = contrast();
     const handlers = $$('*').filter(e => [...e.attributes].some(a => a.name.startsWith('on'))).length;
-    const nameless = $$('button,a[href],input,select,textarea').filter(e => !(e.textContent.trim() || e.getAttribute('aria-label') || e.labels?.length || e.placeholder)).length;
-    const ext = [...document.scripts].filter(s => s.src).length, motion = [...document.styleSheets].some(s => [...s.cssRules].some(r => r.conditionText?.includes('prefers-reduced-motion')));
-    return [[!sinks.length, 'q1', `textContent, ${sinks.length} unsafe sinks`], [!handlers, 'q2', `${handlers} on* attributes`], [csp.includes("connect-src 'none'"), 'q3', "connect-src 'none'"], [ld?.['@context'] === 'https://schema.org', 'q4', [].concat(ld?.['@type'] || []).join(', ')],
-      [!!($('meta[property="og:title"]') && $('meta[name=viewport]') && $('link[rel=icon]')?.href.startsWith('data:')), 'q5', 'og:title, viewport, data: icon'], [!broken.length, 'q6', `${imgs.length} images, ${broken.length} broken`], [(document.documentElement.dir === 'rtl') === (document.documentElement.lang === 'fa'), 'q7', `lang=${document.documentElement.lang} dir=${document.documentElement.dir}`],
-      [c >= 4.5, 'q8', `lowest sampled ratio ${c.toFixed(2)}:1`], [motion, 'q9', `prefers-reduced-motion: ${matchMedia('(prefers-reduced-motion:reduce)').matches ? 'reduce' : 'no-preference'}`], [!nameless, 'q10', `${nameless} unnamed`], [!ext, 'q11', `${ext} external scripts`]];
+    const controls = $$(CONTROLS).filter(exposed), nameless = controls.filter(e => !accName(e)).map(e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : ''));
+    const sep = fa() ? '، ' : ', ', ext = [...document.scripts].filter(s => s.src).length, motion = [...document.styleSheets].some(s => [...s.cssRules].some(r => r.conditionText?.includes('prefers-reduced-motion')));
+    return [[!sinks.length, 'q1', `${num(sinks.length)} ${t('aSinks')}`], [!handlers, 'q2', `${num(handlers)} ${t('aOn')}`], [csp.includes("connect-src 'none'"), 'q3', "connect-src 'none'"], [ld?.['@context'] === 'https://schema.org', 'q4', [].concat(ld?.['@type'] || []).join(', ')],
+      [!!($('meta[property="og:title"]') && $('meta[name=viewport]') && $('link[rel=icon]')?.href.startsWith('data:')), 'q5', 'og:title, viewport, data: icon'], [!broken.length, 'q6', [[imgs.filter(i => i.naturalWidth).length, 'aImg'], [imgs.filter(i => !i.complete).length, 'aWait'], [broken.length, 'aBroken']].map(([n, k]) => `${num(n)} ${t(k)}`).join(sep)], [(document.documentElement.dir === 'rtl') === (document.documentElement.lang === 'fa'), 'q7', `lang=${document.documentElement.lang} dir=${document.documentElement.dir}`],
+      [c >= 4.5, 'q8', `${t('aLow')} ${num(+c.toFixed(2))}:${num(1)}`], [motion, 'q9', `prefers-reduced-motion: ${matchMedia('(prefers-reduced-motion:reduce)').matches ? 'reduce' : 'no-preference'}`], [!nameless.length, 'q10', `${num(controls.length)} ${t('aCtl')}${sep}${num(nameless.length)} ${t('aNo')}${nameless.length ? ': ' + nameless.join(', ') : ''}`], [!ext, 'q11', `${num(ext)} ${t('aExt')}`]];
   }
   function insAudit() {
-    const cell = (v, k) => h('div', null, h('b', { class: 'num' }, v), t(k));
-    return [h('p', { class: 'hint' }, t('auI')), h('div', { class: 'vit' }, cell(vit.lcp ? (vit.lcp / 1000).toFixed(2) + ' s' : '–', 'vLcp'), cell(vit.cls.toFixed(3), 'vCls'), cell($$('*').length.toLocaleString('en-US'), 'vDom'), cell((STORE.size() / 1024).toFixed(1) + ' KB', 'vSto')),
-      h('ul', { class: 'ck' }, audit().map(([ok, k, d]) => h('li', { class: ok ? '' : 'bad' }, icon(ok ? 'M3 10.500 8 15.500 17 5' : X), h('div', null, h('b', null, t(k), h('span', { class: 'sr' }, ` ${t(ok ? 'pass' : 'failS')}`)), h('code', { class: 'ltr' }, d))))),
+    const cell = (v, k) => h('div', null, h('b', { class: 'num', dir: document.documentElement.dir }, v), t(k));
+    return [h('p', { class: 'hint' }, t('auI')), h('div', { class: 'vit' }, cell(vit.lcp ? `${num(+(vit.lcp / 1000).toFixed(2))} ${t('sec')}` : '–', 'vLcp'), cell(num(+vit.cls.toFixed(3)), 'vCls'), cell(num($$('*').length), 'vDom'), cell(`${num(+(STORE.size() / 1024).toFixed(1))} ${t('kb')}`, 'vSto')),
+      h('ul', { class: 'ck' }, audit().map(([ok, k, d]) => h('li', { class: ok ? '' : 'bad' }, icon(ok ? 'M3 10.500 8 15.500 17 5' : X), h('div', null, h('b', null, t(k), h('span', { class: 'sr' }, ` ${t(ok ? 'pass' : 'failS')}`)), h('code', { dir: 'auto' }, d))))),
       h('p', { class: 'note', style: 'margin-top:22px' }, t('privN')), btn('btn line sm', t('wipe'), () => { STORE.wipe(); S.appts = []; renderPulse(); renderEst(); renderIns(); toast(t('wiped')); }, { 'data-k': 'wp' })];
   }
 
@@ -2012,20 +2028,29 @@ app.post('/intake', async (req, res) => {
   }
   function setLang(l) {
     if (l === S.lang) return;
+    const note = B.autoNote && B.form.notes === B.autoNote();
     S.lang = l; STORE.set('lang', l);
+    if (note) B.form.notes = B.autoNote();
     const u = new URL(location.href); if (u.searchParams.has('lang')) { u.searchParams.delete('lang'); history.replaceState(null, '', u); }
     const y = [...$$('main>section')].find(s => s.getBoundingClientRect().bottom > 120), off = y?.getBoundingClientRect().top;
+    const at = baPos, mail = $('#nl').value;
     renderAll();
+    setBa(at); $('#nl').value = mail;
+    // Whatever is open on top changes language too, on the same step and with the same choices.
+    const redraw = { wiz: () => { renderWiz(); if (B.step === 4 && B.tried) ['name', 'email', 'phone', 'consent'].forEach(wiz4.check); }, appts: renderAppts, ins: renderIns, cmp: openCmp, menu: openMenu, proto: () => openProto(shownId.proto), doc: () => openDoc(shownId.doc) };
+    for (const [id, f] of Object.entries(redraw)) if ($('#' + id).open) f();
+    if (tour) showTour();
     if (y && scrollY > 40) scrollTo({ top: scrollY + y.getBoundingClientRect().top - off, behavior: 'instant' });
   }
   function setLoc(id) { S.loc = id; STORE.set('loc', id); $('#loc').value = id; renderPulse(); renderPlan(); renderFoot(); toast(`${T(DATA.locs[id].name)}`); API.trace('GET', `/api/v1/availability?location=${id}`, 200, { res: { next: API.next(id, 'any', {}) } }); }
   function flipTheme() { S.theme = S.theme === 'dark' ? 'light' : 'dark'; STORE.set('theme', S.theme); renderStatic(); }
 
+  const studioNote = (s, shade) => () => `${t('sNote')}: ${[[t('r1'), shade], [t('r2'), pct(s.align)], [t('r3'), pct(s.width)], [t('r4'), pct(s.length)]].map(x => x.join(' ')).join(fa() ? '، ' : ', ')}`;
   const ACTS = {
-    en: () => setLang('en'), fa: () => setLang('fa'), theme: flipTheme, cmdk: openCmdk, menu: openMenu, mine: openAppts, insp: openIns, tour: startTour, book: () => openWiz(),
+    en: () => setLang('en'), fa: () => setLang('fa'), theme: flipTheme, cmdk: openCmdk, menu: openMenu, mine: openAppts, insp: openIns, tour: startTour, book: resumeWiz,
     booknext: () => { const n = API.next(S.loc, 'any', {}); openWiz({ slot: n }); },
-    studiobook: () => openWiz({ items: { veneers: 8 }, note: `${t('sNote')}: ${t('r1')} ${shadeName()}, ${t('r2')} ${S.studio.align}%, ${t('r3')} ${S.studio.width}%, ${t('r4')} ${S.studio.length}%` }),
-    inquire: () => openWiz({ note: t('cNote') }),
+    studiobook: () => openWiz({ items: { veneers: 8 }, note: studioNote({ ...S.studio }, shadeName()) }),
+    inquire: () => openWiz({ note: () => t('cNote') }),
   };
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-act]'); if (a) ACTS[a.dataset.act]();
@@ -2046,17 +2071,18 @@ app.post('/intake', async (req, res) => {
   ba.addEventListener('pointerdown', e => { if (e.button) return; ba.setPointerCapture(e.pointerId); dragTo(e); $('.knob', ba).focus({ preventScroll: true }); });
   ba.addEventListener('pointermove', e => { if (ba.hasPointerCapture(e.pointerId)) dragTo(e); });
 
-  const hero = $('#heroImg'), heroFail = () => hero.replaceWith(Object.assign(art('arch')));
+  const hero = $('#heroImg'), heroFail = () => { const a = art('arch', t('heroAlt')); a.dataset.talt = 'heroAlt'; hero.replaceWith(a); };
   hero.addEventListener('error', heroFail, { once: true });
   if (hero.complete && !hero.naturalWidth && hero.currentSrc) heroFail();
 
   renderAll();
+  // Mood photo with no information of its own, so its alt stays empty.
   paint($('#flyImg'), pic('1599554241958-0c5f1a01aa39', '', 900, 1100, '(max-width:980px) 100vw, 50vw'));
   addEventListener('resize', () => { $$('.pills,.seg').forEach(slideTo); placeTour(); });
   document.fonts?.ready.then(() => $$('.pills,.seg').forEach(slideTo));
   setInterval(renderPulse, 60000);
 
-  const bar = () => { $('#top').classList.toggle('on', scrollY > 12); $('#insp').classList.toggle('min', scrollY > 300); };
+  const bar = () => { $('#top').classList.toggle('on', scrollY > 12); $('#insp').classList.toggle('min', scrollY > 80); };
   addEventListener('scroll', bar, { passive: true }); bar();
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
     document.documentElement.classList.add('js');

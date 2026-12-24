@@ -147,9 +147,9 @@
   }
 
   /** Editorial fallback composition used wherever a photo cannot load, and for implant cards. */
-  function art(kind = 'arch') {
+  function art(kind = 'arch', alt = '') {
     const k = 'a' + (++uid);
-    const base = h('svg', { viewBox: '0 0 600 600', preserveAspectRatio: 'xMidYMid slice', 'aria-hidden': 'true', class: 'art' },
+    const base = h('svg', { viewBox: '0 0 600 600', preserveAspectRatio: 'xMidYMid slice', class: 'art', ...(alt ? { role: 'img', 'aria-label': alt } : { 'aria-hidden': 'true' }) },
       h('defs', null, grad(k + 'w', [[0, '#E9DFD2'], [1, '#CDBBA6']], .5, 1), grad(k + 'd', [[0, '#A98B6A'], [1, '#6E5742']]), grad(k + 'm', [[0, '#8E8A82'], [.35, '#F3F0EA'], [.6, '#C4BFB5'], [1, '#77726A']], 1, 0), blur(k + 'b', 16)),
       h('rect', { width: 600, height: 600, fill: `url(#${k}w)` }));
     const arch = (x, w, y, fill, o = 1) => h('path', { d: `M${x} 600V${y + w / 2}A${w / 2} ${w / 2} 0 0 1 ${x + w} ${y + w / 2}V600Z`, fill, opacity: o });

@@ -23,7 +23,8 @@ const en=new Function(R('i18n.js')+';return I18N.en')();
 const e = (s) => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 let body=R('body.html').replace(/data-t="(\w+)"([^>]*)><\//g,(m,k,r)=>{if(!en[k])throw k;return `data-t="${k}"${r}>${e(en[k])}</`}).replace(/data-ta="(\w+)"/g,(m,k)=>{if(!en[k])throw k;return `${m} aria-label="${e(en[k])}"`}).replace(/data-tp="(\w+)"/g,(m,k)=>`${m} placeholder="${e(en[k])}"`).replace('alt="" width="1200"',`alt="${e(en.heroAlt)}" width="1200"`);
 const URL_='https://adelehshafi.github.io/aurelia-atelier/';
-const ld={'@context':'https://schema.org','@type':['Dentist','MedicalClinic'],name:'Aurelia Atelier',description:'Fictional clinic created as a web design concept.',url:URL_,image:URL_+'og.jpg',telephone:'+1-310-555-0142',priceRange:'$$$',medicalSpecialty:['Dentistry','Dermatology','PlasticSurgery'],address:{'@type':'PostalAddress',streetAddress:'000 Example Drive',addressLocality:'Beverly Hills',addressRegion:'CA',postalCode:'90210',addressCountry:'US'},geo:{'@type':'GeoCoordinates',latitude:34.07,longitude:-118.4},openingHoursSpecification:[{'@type':'OpeningHoursSpecification',dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday'],opens:'09:00',closes:'18:00'},{'@type':'OpeningHoursSpecification',dayOfWeek:'Saturday',opens:'10:00',closes:'15:00'}],availableLanguage:['en','fa']};
+// Describes the page as a design concept. No business, address, phone, credential, or rating is claimed.
+const ld={'@context':'https://schema.org','@type':'WebPage',name:en.title,description:en.desc,url:URL_,image:URL_+'og.jpg',inLanguage:['en','fa'],genre:'Design concept',creativeWorkStatus:'Portfolio demo',about:{'@type':'Thing',name:'Aurelia Atelier',description:'A fictional clinic invented for this portfolio piece.'}};
 const icon="data:image/svg+xml,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#1E2C28"/><path d="M7 29V15a9 9 0 0 1 18 0v14M11.5 29 16 13.500 20.500 29M13.200 23h5.600" fill="none" stroke="#D9BE90" stroke-width="1.7"/></svg>');
 const html=`<!DOCTYPE html>
 <html lang="en" dir="ltr" data-theme="light">
@@ -41,6 +42,9 @@ const html=`<!DOCTYPE html>
 <meta property="og:description" content="${e(en.desc)}">
 <meta property="og:url" content="${URL_}">
 <meta property="og:image" content="${URL_}og.jpg">
+<meta property="og:image:alt" content="${e(en.heroAlt)}">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fa_IR">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${icon}">
 <link rel="preconnect" href="https://images.unsplash.com">

@@ -1,204 +1,987 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Selected web work</title>
-<meta name="description" content="Web applications, interactive prototypes, and website concepts, in English and Persian.">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#F4F1EA">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231D3B2F'/%3E%3Cpath d='M9 11h14M9 16h9M9 21h12' stroke='%23F4F1EA' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<!-- 'unsafe-inline' is needed because this is one file you can edit by hand. No network calls are allowed (connect-src 'none'). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Adeleh Shafi | Full-stack web systems</title>
+<meta name="description" content="Booking engines, B2B commerce and ERP sync, analytics consoles, and bilingual English and Persian interfaces. Open the live demos and read how they work.">
+<!-- OWNER: "index, follow" lets search engines list this page. Use "noindex, nofollow" to stay private.
+     A robots.txt in the repository that says "Disallow: /" also blocks search engines, whatever is written here. -->
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://adelehshafi.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adelehshafi.github.io/">
+<meta property="og:title" content="Adeleh Shafi | Full-stack web systems">
+<meta property="og:description" content="Working demos of booking, commerce, claims, and analytics systems, with the engineering behind each one.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Adeleh Shafi | Full-stack web systems">
+<meta name="twitter:description" content="Working demos of booking, commerce, claims, and analytics systems, with the engineering behind each one.">
+<meta name="theme-color" content="#F8F7F4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141619'/%3E%3Cpath d='M8 25V15a8 8 0 0 1 16 0v10' fill='none' stroke='%23D69854' stroke-width='2.5'/%3E%3Cpath d='M5 25h22' stroke='%23F8F7F4' stroke-width='2.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Vazirmatn:wght@400;500;600;700&display=swap">
+<script type="application/ld+json" id="ld">{}</script>
 <style>
-@font-face{font-family:Vazirmatn;src:url(cyprus-property-concept/assets/vazirmatn.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--bg:#F4F1EA;--ink:#16211C;--soft:#55625B;--line:#D9D4C7;--card:#FFFDF8;--accent:#1D5B43}
-*{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:400 17px/1.6 "Segoe UI",system-ui,-apple-system,Vazirmatn,sans-serif;-webkit-font-smoothing:antialiased}
-[lang=fa] body{font-family:Vazirmatn,sans-serif;line-height:1.85}
-.wrap{max-width:1180px;margin-inline:auto;padding-inline:24px}
-header{padding-top:28px}
-.bar{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.bar>span{font-weight:650}
-button{font:600 15px/1 Vazirmatn,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;padding:12px 16px;min-height:44px;cursor:pointer}
-button:hover{border-color:var(--ink)}
-h1{font-size:clamp(34px,5.6vw,66px);line-height:1.08;letter-spacing:-.025em;font-weight:680;max-width:17ch;margin:64px 0 20px;text-wrap:balance}
-[lang=fa] h1{letter-spacing:0;line-height:1.35;font-weight:800;font-size:clamp(30px,4.8vw,56px)}
-.lead{font-size:19px;color:var(--soft);max-width:62ch;margin-bottom:52px}
-main{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;padding-bottom:72px}
-.card{grid-column:span 2;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.card.wide{grid-column:span 3}
-.card.full{grid-column:1/-1}
-@media(min-width:981px){.card.full{flex-direction:row}.card.full .shot{flex:1.55;border:0;border-inline-end:1px solid var(--line)}.card.full .body{flex:1;padding:34px 32px 26px}.card.full h2{font-size:27px}.card.full .body>p{font-size:17px}}
-.shot{display:block;overflow:hidden;border-bottom:1px solid var(--line);aspect-ratio:16/10}
-.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.card:hover .shot img{transform:scale(1.025)}
-.body{padding:22px 22px 20px;display:flex;flex-direction:column;flex:1}
-h2{font-size:21px;line-height:1.35;font-weight:650;margin-bottom:8px}
-.body>p{color:var(--soft);font-size:16px}
-ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:4px 14px;margin:14px 0 18px;font-size:14px;color:var(--soft)}
-li{direction:ltr}
-.go{margin-top:auto;display:flex;gap:20px;align-items:center}
-.go a{color:var(--accent);font-weight:620;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding:10px 0}
-.go a:hover{text-decoration-thickness:2px}
-.go a+a{color:var(--soft);font-weight:500}
-a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
-footer{border-top:1px solid var(--line);padding-block:28px 44px;color:var(--soft);font-size:15px}
+:root,[data-theme="light"]{--bg:#F8F7F4;--surface:#FFFFFF;--surface-subtle:#EFECE6;--surface-elevated:#FCFBFA;--ink:#141619;--ink-muted:#555B63;--border:#DFDAD0;--border-strong:#C5BEB0;--field:#857F74;--accent:#8F5B28;--accent-hover:#73471D;--accent-soft:rgba(143,91,40,.10);--on-accent:#FFFFFF;--positive:#1A644E;--warning:#9B5A07;--danger:#AB2D26;--veil:rgba(20,22,25,.45);--lift:0 10px 28px -14px rgba(60,45,25,.28);color-scheme:light}
+[data-theme="dark"]{--bg:#0E1013;--surface:#161A20;--surface-subtle:#1E232B;--surface-elevated:#1A1F26;--ink:#F3F0EA;--ink-muted:#9FA6B0;--border:#2A3039;--border-strong:#3B434F;--field:#6F7986;--accent:#D69854;--accent-hover:#E6B47C;--accent-soft:rgba(214,152,84,.14);--on-accent:#14100B;--positive:#3FB28A;--warning:#E5A23C;--danger:#E46157;--veil:rgba(0,0,0,.62);--lift:0 12px 30px -14px rgba(0,0,0,.8);color-scheme:dark}
+:root{--sans:"Plus Jakarta Sans","Vazirmatn",system-ui,"Segoe UI",sans-serif;--serif:"Instrument Serif",Georgia,"Times New Roman",serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--label:var(--mono);--ease:cubic-bezier(.2,0,0,1);--off:100%}
+html[lang="fa"]{--sans:"Vazirmatn","Plus Jakarta Sans",Tahoma,system-ui,sans-serif;--serif:"Vazirmatn",Tahoma,sans-serif;--label:"Vazirmatn","JetBrains Mono",Tahoma,sans-serif}
+html[dir="rtl"]{--off:-100%}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);transition:background-color .2s var(--ease),color .2s var(--ease)}
+html[lang="fa"] body{line-height:1.85}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+fieldset{border:0;min-width:0}ul,ol{list-style:none}
+h1,h2{font-family:var(--serif);font-weight:400;line-height:1.06;letter-spacing:-.015em;text-wrap:balance}
+html[lang="fa"] :is(h1,h2){font-weight:600;line-height:1.4;letter-spacing:0}
+h1{font-size:clamp(2.5rem,6.6vw,5.25rem)}h2{font-size:clamp(2rem,4.2vw,3.25rem)}
+html[lang="fa"] h1{font-size:clamp(1.85rem,4.7vw,3.6rem)}html[lang="fa"] h2{font-size:clamp(1.55rem,3vw,2.35rem)}
+h3{font-size:1.0625rem;font-weight:600;line-height:1.4}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:start}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.2em}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media(max-width:980px){.card,.card.wide{grid-column:span 3}}
-@media(max-width:660px){.card,.card.wide,.card.full{grid-column:1/-1}h1{margin-top:44px}.lead{font-size:17px;margin-bottom:36px}}
-@media(prefers-reduced-motion:reduce){.shot img{transition:none}}
+.wrap{width:min(1240px,100%);margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+.muted{color:var(--ink-muted)}.lab{font:400 .8125rem/1.5 var(--label);color:var(--ink-muted);font-variant-numeric:tabular-nums}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.skip{position:fixed;inset-block-start:8px;inset-inline-start:8px;z-index:60;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:4px;transform:translateY(-200%)}.skip:focus{transform:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 18px;border:1px solid var(--border-strong);border-radius:4px;background:var(--surface);font-weight:500;font-size:.9375rem;line-height:1.35;text-decoration:none;text-align:center;transition:background-color .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease),transform .18s var(--ease)}
+.btn:hover{border-color:var(--ink)}.btn:active{transform:translateY(1px)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.btn.pri:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+.btn.sm{min-height:36px;padding:5px 12px;font-size:.875rem}
+.btn[aria-disabled="true"]{background:transparent;border-style:dashed;color:var(--ink-muted);cursor:help}
+.btn.danger{color:var(--danger)}
+.link{color:var(--accent);font-weight:500;text-decoration:underline}.link:hover{color:var(--accent-hover)}
+.ib{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:40px;height:40px;border-radius:4px;transition:background-color .18s var(--ease)}.ib:hover{background:var(--surface-subtle)}
+.seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:4px;overflow:hidden;background:var(--surface)}
+.seg button{min-width:36px;min-height:34px;padding:4px 10px;font-size:.8125rem;font-weight:500;display:inline-flex;gap:6px;align-items:center;justify-content:center;color:var(--ink-muted)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}.seg button:focus-visible{outline-offset:-3px}
+/* notice + header */
+.notice{background:var(--surface-subtle);border-bottom:1px solid var(--border);font-size:.8438rem;line-height:1.5}
+.notice .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-block:7px}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--border)}
+.bar{display:flex;align-items:center;gap:6px;height:64px}
+.mark{font-family:var(--serif);font-size:1.5rem;text-decoration:none;margin-inline-end:auto;white-space:nowrap;line-height:1.2}html[lang="fa"] .mark{font-size:1.2rem;font-weight:700}
+.nav{display:flex;gap:clamp(12px,2vw,26px);margin-inline-end:clamp(4px,1.6vw,20px)}
+.nav a{font-size:.9063rem;text-decoration:none;padding-block:10px;color:var(--ink-muted);transition:color .18s var(--ease);white-space:nowrap}.nav a:hover{color:var(--ink)}
+kbd{font:500 .75rem/1 var(--mono);border:1px solid var(--border-strong);border-radius:3px;padding:4px 5px;color:var(--ink-muted)}
+.ctl{display:flex;align-items:center;gap:4px}.menu-btn{display:none}
+/* hero */
+.hero{padding-block:clamp(48px,8vw,104px) clamp(36px,5vw,64px)}
+.hero h1{max-width:15ch}html[lang="fa"] .hero h1{max-width:21ch}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);margin-top:clamp(32px,5vw,60px);align-items:end}
+.hero .sub{font-size:1.125rem;max-width:46ch;color:var(--ink-muted)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-block:26px 22px}
+.avail{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:.9063rem}.avail::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--positive)}
+.tourchip{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin-top:18px;font-size:.9063rem}
+.index{border:1px solid var(--border);background:var(--surface);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.index .plate{border:0;height:100%;min-height:270px;border-inline-end:1px solid var(--border)}
+.index li+li{border-top:1px solid var(--border)}
+.index li button{width:100%;min-height:44px;padding:10px 14px;font-size:.9063rem;line-height:1.4;color:var(--ink-muted);transition:background-color .18s var(--ease),color .18s var(--ease)}
+.index li button:hover,.index li button.on{color:var(--ink);background:var(--accent-soft)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 36px;border-block:1px solid var(--border);padding-block:14px;margin-top:clamp(36px,5vw,60px)}
+.facts b{font:500 1rem/1 var(--label);color:var(--ink);margin-inline-end:5px}
+/* plates */
+.plate{display:grid;place-items:center;overflow:hidden;background-color:var(--surface-elevated);background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:32px 32px;background-position:center;border-bottom:1px solid var(--border)}
+.plate svg{width:100%;height:auto;max-height:100%;display:block;direction:ltr}
+.plate :is(.l,.d,.m,.a,.f,.s,.w){vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.l{fill:none;stroke:var(--ink);stroke-width:1.5}.f{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}.m{fill:none;stroke:var(--ink-muted);stroke-width:1}.d{fill:none;stroke:var(--ink-muted);stroke-width:1.2;stroke-dasharray:4 4}
+.a{fill:var(--accent);stroke:var(--accent);stroke-width:1.5}.s{fill:color-mix(in srgb,var(--accent) 24%,var(--surface));stroke:var(--accent);stroke-width:1.5}.w{fill:none;stroke:var(--danger);stroke-width:1.8}
+/* sections */
+section{padding-block:clamp(56px,8vw,112px);border-top:1px solid var(--border)}section.hero{border:0}
+.sh{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px clamp(32px,5vw,80px);align-items:end;margin-bottom:clamp(28px,4vw,48px)}.sh p{color:var(--ink-muted);max-width:54ch}
+/* work */
+.filters{display:grid;gap:14px;padding-block:18px;border-block:1px solid var(--border);margin-bottom:18px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{min-height:36px;padding:5px 13px;border:1px solid var(--border-strong);border-radius:4px;font-size:.875rem;transition:background-color .18s var(--ease),border-color .18s var(--ease)}.pill:hover{border-color:var(--ink)}
+.pill[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.frow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.search{flex:1 1 240px;position:relative}.search svg{position:absolute;inset-inline-start:12px;top:13px;color:var(--ink-muted)}.search input{padding-inline-start:38px}
+.in{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--field);border-radius:4px;background:var(--surface);transition:border-color .18s var(--ease)}.in:hover{border-color:var(--ink)}.in::placeholder{color:var(--ink-muted);opacity:1}
+.in[aria-invalid="true"]{border-color:var(--danger)}select.in{width:auto;max-width:100%}.fld select.in{width:100%}textarea.in{min-height:132px;resize:vertical}
+.count{min-height:1.6em;margin-bottom:14px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);cursor:pointer;transition:transform .2s var(--ease),box-shadow .2s var(--ease),border-color .2s var(--ease)}
+@media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:var(--lift);border-color:var(--border-strong)}}
+.card .plate{aspect-ratio:400/230}.card .b{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3 button{font-weight:600;font-size:1.125rem;line-height:1.35}.card h3 button:hover{color:var(--accent)}
+.card p{font-size:.9375rem;color:var(--ink-muted)}.card .go{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;font-size:.8125rem}
+.st{display:inline-flex;gap:7px;align-items:center;font-weight:600}.st::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.st.live{color:var(--positive)}.st.wip{color:var(--warning)}.st.wip::before{background:none;box-shadow:inset 0 0 0 2px currentColor}
+.tags{display:flex;flex-wrap:wrap;gap:2px 14px}.tags li{font:400 .7813rem/1.7 var(--label);color:var(--ink-muted)}
+.card.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.card.feat .plate{aspect-ratio:auto;min-height:320px;border-bottom:0;border-inline-end:1px solid var(--border)}.card.feat .b{padding:clamp(20px,3vw,36px);gap:14px}.card.feat h3 button{font:400 2rem/1.15 var(--serif)}html[lang="fa"] .card.feat h3 button{font:600 1.45rem/1.5 var(--serif)}
+.cards.list{display:block;border-top:1px solid var(--ink)}
+.list .card,.list .card.feat{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) auto;gap:8px 28px;background:none;border:0;border-bottom:1px solid var(--border);padding:18px 4px;align-items:center;box-shadow:none;transform:none}.list .card:hover{background:var(--accent-soft)}
+.list .plate,.list .tags{display:none}.list .card .b{display:contents}.list .c1{display:grid;gap:4px}.list .card .go{margin:0;padding:0}.list .card h3 button,.list .card.feat h3 button{font:600 1.0625rem/1.4 var(--sans)}.c1{display:grid;gap:8px}
+.empty{grid-column:1/-1;padding:48px 20px;border:1px dashed var(--border-strong);text-align:center;display:grid;gap:14px;justify-items:center}
+/* capabilities, process, faq */
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink)}
+.cols>*{padding:22px 22px 8px 0;display:flex;flex-direction:column;gap:14px}html[dir="rtl"] .cols>*{padding:22px 0 8px 22px}
+.cols>*+*{border-inline-start:1px solid var(--border);padding-inline-start:22px}
+.cols p{font-size:.9375rem;color:var(--ink-muted)}.cols ul.pt{font-size:.9063rem;display:grid;gap:7px}.cols ul.pt li{border-top:1px solid var(--border);padding-top:7px}
+.proof{margin-top:auto;padding-top:10px;font-size:.875rem;display:grid;gap:4px;justify-items:start}.proof button{color:var(--accent);text-decoration:underline;text-underline-offset:.2em;padding-block:4px}
+.num{font:400 2.5rem/1 var(--serif);color:var(--accent)}
+.faq{margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px clamp(32px,5vw,80px)}
+.faq h3{font:400 1.75rem/1.2 var(--serif)}html[lang="fa"] .faq h3{font:600 1.35rem/1.5 var(--serif)}
+details>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;font-weight:500}details>summary::-webkit-details-marker{display:none}
+summary .i{transition:transform .2s var(--ease)}details[open]>summary .i.pl{transform:rotate(45deg)}
+.faq details{border-bottom:1px solid var(--border)}.faq details:first-of-type{border-top:1px solid var(--border)}.faq summary{padding-block:15px}.faq details p{color:var(--ink-muted);max-width:66ch;padding-bottom:18px}
+/* estimator */
+.est{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);border:1px solid var(--border);background:var(--surface)}
+.est>div{padding:clamp(18px,3vw,36px)}.sum{background:var(--surface-elevated);border-inline-start:1px solid var(--border);display:flex;flex-direction:column;gap:14px}
+.steps{display:flex;gap:4px;margin-bottom:26px}.steps button{flex:1;border-top:2px solid var(--border-strong);padding:9px 0 6px;font-size:.875rem;color:var(--ink-muted);line-height:1.4}.steps button[aria-current]{border-color:var(--accent);color:var(--ink);font-weight:600}
+legend{font-weight:600;font-size:1.125rem;margin-bottom:14px;padding:0}
+.opt{display:grid;gap:8px}.opt label{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:start;border:1px solid var(--border-strong);border-radius:4px;padding:11px 14px;cursor:pointer;transition:border-color .18s var(--ease),background-color .18s var(--ease)}.opt label:hover{border-color:var(--ink)}.opt label:has(:checked){border-color:var(--accent);background:var(--accent-soft)}.opt label:has(:focus-visible){outline:2px solid var(--accent);outline-offset:2px}.opt input{accent-color:var(--accent);width:17px;height:17px;margin:.28em 0 0}.opt small{grid-column:2;color:var(--ink-muted);font-size:.875rem;line-height:1.55}.opt b{font-weight:500}
+.wz{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.price{font:400 clamp(1.75rem,3.3vw,2.5rem)/1.15 var(--serif);font-variant-numeric:tabular-nums}html[lang="fa"] .price{font:600 1.45rem/1.6 var(--serif)}
+.kv{border-top:1px solid var(--border);font-size:.9063rem}.kv>div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--border);padding-block:9px}.kv dt{color:var(--ink-muted);flex:none}.kv dd{text-align:end}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+/* contact */
+.cgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5vw,80px);align-items:start}
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px}form .full{grid-column:1/-1}.fld{display:grid;gap:5px;align-content:start}.fld label{font-weight:500;font-size:.9063rem}.err{color:var(--danger);font-size:.875rem;min-height:0}.err:empty{display:none}
+.hp{position:absolute;inset-inline-start:-9999px;width:1px;height:1px;overflow:hidden}
+.att{border:1px solid var(--accent);background:var(--accent-soft);padding:12px 14px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:.9063rem;border-radius:4px}
+.result{border:1px solid var(--positive);padding:16px;display:grid;gap:12px;border-radius:4px}
+.lk li{border-bottom:1px solid var(--border)}.lk li:first-child{border-top:1px solid var(--border)}.lk :is(a,button){display:flex;width:100%;justify-content:space-between;align-items:center;padding-block:13px;text-decoration:none;font-weight:500;gap:12px}.lk :is(a,button):hover{color:var(--accent)}
+.drafts{margin-top:24px;border:1px solid var(--border);background:var(--surface)}.drafts>summary{padding:13px 16px}.drafts li{border-top:1px solid var(--border);padding:14px 16px;display:grid;gap:9px;overflow-wrap:anywhere}.drafts .none{padding:0 16px 16px;color:var(--ink-muted);font-size:.9063rem}
+footer{border-top:1px solid var(--border);padding-block:28px 96px;font-size:.875rem;color:var(--ink-muted)}footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+/* dialogs */
+dialog{color:var(--ink);background:var(--surface);border:0;padding:0}dialog::backdrop{background:var(--veil)}
+.sheet{position:fixed;inset-block:0;inset-inline:auto 0;height:100dvh;max-height:none;width:min(720px,100%);max-width:none;margin:0;border-inline-start:1px solid var(--border-strong);transform:translateX(var(--off));transition:transform .22s var(--ease),overlay .22s var(--ease) allow-discrete,display .22s var(--ease) allow-discrete}
+.sheet[open]{transform:none;display:flex;flex-direction:column}@starting-style{.sheet[open]{transform:translateX(var(--off))}}
+.db:focus-visible{outline-offset:-3px}.dh{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:1px solid var(--border);flex:none}.dh .t{margin-inline-end:auto;font-weight:600;min-width:0}
+.db{overflow:auto;flex:1;overscroll-behavior:contain;min-height:0}.df{border-top:1px solid var(--border);padding:12px 16px;display:flex;flex-wrap:wrap;gap:8px;flex:none}
+.case .plate{height:clamp(170px,30vh,290px)}.case .plate svg{height:100%}.case .in2{padding:clamp(18px,4vw,36px);display:grid;gap:26px}.case h2{font-size:clamp(1.9rem,4vw,2.6rem)}.case section{padding:0;border:0;display:grid;gap:8px}.case section li{border-top:1px solid var(--border);padding-block:9px}.case section p{max-width:64ch}
+#menu{width:min(330px,100%)}#menu nav a{display:block;padding:14px 20px;border-bottom:1px solid var(--border);text-decoration:none;font-size:1.0625rem}.menu-x{padding:20px;display:grid;gap:12px}
+.pal{width:min(620px,calc(100% - 24px));margin:min(12vh,96px) auto auto;border:1px solid var(--border-strong);border-radius:6px;overflow:hidden;box-shadow:var(--lift)}.pal input{border:0;border-bottom:1px solid var(--border);border-radius:0;width:100%;padding:16px 18px;background:none;font-size:1.0625rem}.pal input:focus{outline:none}
+.pal [role=listbox]{max-height:min(54vh,430px);overflow:auto;padding:6px}.pal [role=option]{display:flex;justify-content:space-between;gap:16px;padding:9px 12px;border-radius:4px;cursor:pointer;font-size:.9375rem}.pal [role=option] span:last-child{color:var(--ink-muted);font-size:.8125rem;flex:none}.pal [aria-selected=true]{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+/* inspector */
+#ib{position:fixed;inset-block-end:16px;inset-inline-end:16px;z-index:15;display:inline-flex;gap:8px;align-items:center;min-height:42px;padding:6px 14px;border-radius:4px;background:var(--ink);color:var(--bg);font-size:.875rem;font-weight:500;transition:opacity .16s var(--ease),transform .16s var(--ease)}#ib code{font:500 .875rem/1 var(--mono)}#ib.yield:not(:focus-visible){opacity:0;transform:translateY(8px);pointer-events:none}
+#insp{width:min(860px,100%)}.tabs{display:flex;border-bottom:1px solid var(--border);overflow-x:auto;flex:none;padding-inline:8px}.tabs button{padding:12px;font-size:.9063rem;color:var(--ink-muted);border-bottom:2px solid transparent;white-space:nowrap}.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--accent);font-weight:600}.tabs button:focus-visible{outline-offset:-3px}
+.pane{padding:18px clamp(14px,3vw,24px) 32px;display:grid;gap:16px;align-content:start;grid-template-columns:minmax(0,1fr)}
+.log details{border-bottom:1px solid var(--border)}.log summary{font:400 .8125rem/1.5 var(--mono);padding-block:10px;justify-content:flex-start;gap:10px;flex-wrap:wrap;direction:ltr}.log summary .p{flex:1 1 220px;overflow-wrap:anywhere;text-align:left}.code2{font-weight:500}.s2{color:var(--positive)}.s4{color:var(--danger)}.rp{color:var(--warning);font-family:var(--label)}
+pre{margin:0;direction:ltr;text-align:left;font:400 .7813rem/1.65 var(--mono);background:var(--surface-subtle);padding:12px 14px;border-radius:4px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}.log pre{margin-bottom:10px}
+.drills{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border)}.drills>div{background:var(--surface);padding:16px;display:grid;gap:9px;align-content:start;justify-items:start;min-width:0}.drills p{font-size:.9063rem;color:var(--ink-muted)}.drills .out{font-size:.875rem;justify-self:stretch;border-inline-start:2px solid var(--danger);padding-inline-start:10px}.drills code{font:500 .8125rem/1.6 var(--mono)}
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:10px}.diff>div{min-width:0;display:grid;gap:6px;align-content:start}.diff .bad pre{border-top:2px solid var(--danger)}.diff .ok pre{border-top:2px solid var(--positive)}.diff .bad .lab{color:var(--danger)}.diff .ok .lab{color:var(--positive)}
+.aud li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;border-bottom:1px solid var(--border);padding-block:10px;font-size:.9375rem}.aud small{grid-column:1;color:var(--ink-muted);overflow-wrap:anywhere}.aud b{font-weight:600;grid-row:1;grid-column:2}
+/* toast, tour */
+#toast{position:fixed;inset-block-end:22px;left:50%;transform:translate(-50%,12px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:4px;font-size:.9063rem;max-width:min(440px,calc(100vw - 32px));width:max-content;pointer-events:none;transition:opacity .18s var(--ease),transform .18s var(--ease);z-index:50}#toast.on{opacity:1;transform:translate(-50%,0)}
+#tour{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;background:none;overflow:hidden}#tour::backdrop{background:none}
+.spot{position:absolute;border-radius:6px;box-shadow:0 0 0 9999px var(--veil),0 0 0 2px var(--accent);transition:all .22s var(--ease)}
+.tc{position:absolute;width:min(350px,calc(100% - 24px));background:var(--surface);border:1px solid var(--border-strong);border-radius:6px;padding:18px;display:grid;gap:10px;box-shadow:var(--lift)}.tc p{font-size:.9375rem;color:var(--ink-muted)}
+@media(max-width:1020px){.t-lab,.kb-lab{display:none}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr 1fr}.cols>*:nth-child(odd){border-inline-start:0;padding-inline-start:0}.cols>*:nth-child(n+3){border-top:1px solid var(--border)}.cols>*{padding-bottom:26px}}
+@media(max-width:900px){.hgrid,.sh,.est,.cgrid,.faq{grid-template-columns:minmax(0,1fr)}.sum{border-inline-start:0;border-top:1px solid var(--border)}.card.feat{grid-template-columns:minmax(0,1fr)}.card.feat .plate{min-height:0;aspect-ratio:400/200;border-inline-end:0;border-bottom:1px solid var(--border)}.list .card,.list .card.feat{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:767px){.nav,.ctl .hm{display:none}.menu-btn{display:inline-flex}.bar{height:58px}.cards{grid-template-columns:minmax(0,1fr)}.index{grid-template-columns:minmax(0,1fr)}.index .plate{border-inline-end:0;border-bottom:1px solid var(--border);min-height:0;aspect-ratio:400/210}.diff,.drills{grid-template-columns:minmax(0,1fr)}#ib .x{display:none}}
+@media(max-width:560px){.cols,form{grid-template-columns:minmax(0,1fr)}.cols>*,.cols>*+*{border-inline-start:0;padding-inline:0}.cols>*+*{border-top:1px solid var(--border)}html[dir="rtl"] .cols>*{padding-inline:0}.frow select.in{flex:1 1 150px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
+@media print{header.top,#ib,.notice,#toast{display:none}}
 </style>
 </head>
 <body>
-<header class="wrap">
-  <div class="bar"><span data-fa="طراحی سایت و فرانت‌اند">Web design and front-end</span><button type="button" id="lang" lang="fa">فارسی</button></div>
-  <h1 data-fa="سایت و اپلیکیشن‌هایی که می‌شود با آن‌ها کار کرد">Websites and apps you can click through</h1>
-  <p class="lead" data-fa="همه‌ی این کارها همین‌جا در مرورگر و با داده‌ی نمونه اجرا می‌شوند و بیشترشان دکمه‌ی انگلیسی و فارسی دارند. توزیع سفارش، هماهنگی مغازه و رزرو ویلا کد کامل سرور هم دارند که با آزمون‌هایش در گیت‌هاب است؛ بقیه نمونه‌ی رابط کاربری و طرح مفهومی‌اند.">Every project here runs in your browser with sample data and opens in English, and most can switch to Persian. The delivery dispatch, stock sync, and villa booking projects also come with a tested back end in their repositories; the others are front-end prototypes and concept designs.</p>
-</header>
-<main class="wrap">
-    <article class="card full">
-      <a class="shot" href="/fleet-dispatch-demo/" data-fa-href="/fleet-dispatch-demo/?lang=fa" tabindex="-1" aria-hidden="true"><img src="portfolio/fleet.jpg" alt="" width="1200" height="750" decoding="async"></a>
-      <div class="body">
-        <h2 data-fa="توزیع سفارش و ردیابی زنده‌ی پیک‌ها">Delivery dispatch and live fleet tracking</h2>
-        <p data-fa="نقشه‌ی زنده روی خیابان‌های واقعی تهران، سپردن خودکار سفارش به بهترین پیک، گوشی مشتری با کد تحویل و تسویه‌ی پیک‌ها.">A live map on the real streets of Tehran, automatic assignment to the best courier, a customer view with a delivery code, and courier payouts.</p>
-        <ul><li>Node.js</li><li>WebSocket</li><li>React</li><li>MapLibre</li><li>EN / FA</li></ul>
-        <p class="go"><a class="open" href="/fleet-dispatch-demo/" data-fa-href="/fleet-dispatch-demo/?lang=fa"><span data-fa="دیدن نسخه‌ی زنده">Open the live demo</span><span class="sr"> <span data-fa="توزیع سفارش و ردیابی زنده‌ی پیک‌ها">Delivery dispatch and live fleet tracking</span></span></a><a href="https://github.com/Adelehshafi/fleet-dispatch-demo"><span data-fa="کد">Code</span><span class="sr"> <span data-fa="توزیع سفارش و ردیابی زنده‌ی پیک‌ها">Delivery dispatch and live fleet tracking</span></span></a></p>
-      </div>
-    </article>
-    <article class="card full">
-      <a class="shot" href="/meridian-wholesale/" data-fa-href="/meridian-wholesale/?lang=fa" tabindex="-1" aria-hidden="true"><img src="portfolio/meridian.jpg" alt="" width="1200" height="750" decoding="async"></a>
-      <div class="body">
-        <h2 data-fa="سامانه‌ی فروش عمده و پنل همکار">B2B wholesale portal</h2>
-        <p data-fa="سفارش سریع جدولی مثل اکسل، قیمت پلکانی، سقف اعتبار، تأیید سفارش و پیش‌فاکتور چاپی. نقش را عوض کنید تا قیمت‌ها زنده تغییر کند.">Spreadsheet-style ordering, volume prices, credit limits, order approvals, and printable proformas. Switch roles and watch the prices change live.</p>
-        <ul><li>JavaScript</li><li>B2B pricing</li><li>Approvals</li><li>Dark mode</li><li>EN / FA</li></ul>
-        <p class="go"><a class="open" href="/meridian-wholesale/" data-fa-href="/meridian-wholesale/?lang=fa"><span data-fa="دیدن نسخه‌ی زنده">Open the live demo</span><span class="sr"> <span data-fa="سامانه‌ی فروش عمده و پنل همکار">B2B wholesale portal</span></span></a><a href="https://github.com/Adelehshafi/adelehshafi.github.io/tree/main/meridian-wholesale"><span data-fa="کد">Code</span><span class="sr"> <span data-fa="سامانه‌ی فروش عمده و پنل همکار">B2B wholesale portal</span></span></a></p>
-      </div>
-    </article>
-    <article class="card full">
-      <a class="shot" href="/aurelia-atelier/" data-fa-href="/aurelia-atelier/?lang=fa" tabindex="-1" aria-hidden="true"><img src="portfolio/aurelia.jpg" alt="" width="1200" height="750" decoding="async"></a>
-      <div class="body">
-        <h2 data-fa="کلینیک زیبایی و دندان‌پزشکی">Aesthetic and dental clinic</h2>
-        <p data-fa="پیشنهاد درمان با سه سؤال، قبل و بعد کشیدنی، برآورد هزینه و قسط، و رزرو پنج‌مرحله‌ای با جابه‌جایی و لغو نوبت. فارسی با تقویم شمسی و تومان.">A three-question treatment finder, draggable before and after studies, a price and financing estimate, and five-step booking you can reschedule or cancel. Persian comes with its own calendar and currency.</p>
-        <ul><li>JavaScript</li><li>Accessibility</li><li>Booking</li><li>Dark mode</li><li>EN / FA</li></ul>
-        <p class="go"><a class="open" href="/aurelia-atelier/" data-fa-href="/aurelia-atelier/?lang=fa"><span data-fa="دیدن نسخه‌ی زنده">Open the live demo</span><span class="sr"> <span data-fa="کلینیک زیبایی و دندان‌پزشکی">Aesthetic and dental clinic</span></span></a><a href="https://github.com/Adelehshafi/adelehshafi.github.io/tree/main/aurelia-atelier"><span data-fa="کد">Code</span><span class="sr"> <span data-fa="کلینیک زیبایی و دندان‌پزشکی">Aesthetic and dental clinic</span></span></a></p>
-      </div>
-    </article>
-    <article class="card wide">
-      <a class="shot" href="/admetrics-ai-pro/" data-fa-href="/admetrics-ai-pro/?lang=fa" tabindex="-1" aria-hidden="true"><img src="portfolio/admetrics.jpg" alt="" width="1200" height="750" decoding="async"></a>
-      <div class="body">
-        <h2 data-fa="اتوماسیون تبلیغات تلگرام">Telegram ads automation desk</h2>
-        <p data-fa="تنظیم خودکار قیمت هر ۱۵ دقیقه، بستن کلیک فیک و آزمایش قوانین روی هفتهٔ گذشته. حملهٔ بات و جنگ قیمت را زنده اجرا کنید.">Adjusts bids every 15 minutes, blocks bot traffic, and tests rules against the past week. Run a bot attack or a bid war live.</p>
-        <ul><li>JavaScript</li><li>Chart.js</li><li>Python</li><li>Redis</li><li>EN / FA</li></ul>
-        <p class="go"><a class="open" href="/admetrics-ai-pro/" data-fa-href="/admetrics-ai-pro/?lang=fa"><span data-fa="دیدن نسخه‌ی زنده">Open the live demo</span><span class="sr"> <span data-fa="اتوماسیون تبلیغات تلگرام">Telegram ads automation desk</span></span></a><a href="https://github.com/Adelehshafi/adelehshafi.github.io/tree/main/admetrics-ai-pro"><span data-fa="کد">Code</span><span class="sr"> <span data-fa="اتوماسیون تبلیغات تلگرام">Telegram ads automation desk</span></span></a></p>
-      </div>
-    </article>
-    <article class="card wide">
-      <a class="shot" href="/ecommerce-erp-sync-demo/" data-fa-href="/ecommerce-erp-sync-demo/?lang=fa" tabindex="-1" aria-hidden="true"><img src="portfolio/omnisync.jpg" alt="" width="1200" height="750" decoding="async"></a>
-      <div class="body">
-        <h2 data-fa="هماهنگی مغازه با سایت، حسابداری و ترب">Store, accounting, and marketplace stock sync</h2>
-        <p data-fa="فروش در مغازه همان لحظه موجودی سایت و ترب را کم می‌کند، حتی با قطعی اینترنت و خرید هم‌زمان. با فاکتور و برچسب چاپی.">A sale at the counter updates the website and the price-comparison feed, even through outages and simultaneous orders. With printable invoices and labels.</p>
-        <ul><li>Laravel</li><li>React</li><li>TypeScript</li><li>Queues</li><li>EN / FA</li></ul>
-        <p class="go"><a class="open" href="/ecommerce-erp-sync-demo/" data-fa-href="/ecommerce-erp-sync-demo/?lang=fa"><span data-fa="دیدن نسخه‌ی زنده">Open the live demo</span><span class="sr"> <span data-fa="هماهنگی مغازه با سایت، حسابداری و ترب">Store, accounting, and marketplace stock sync</span></span></a><a href="https://github.com/Adelehshafi/ecommerce-erp-sync-demo"><span data-fa="کد">Code</span><span class="sr"> <span data-fa="هماهنگی مغازه با سایت، حسابداری و ترب">Store, accounting, and marketplace stock sync</span></span></a></p>
-      </div>
-    </article>
-    <article class="card ">
-      <a class="shot" href="/villa-booking-demo/" data-fa-href="/villa-booking-demo/?lang=fa" tabindex="-1" aria-hidden="true"><img src="portfolio/villa.jpg" alt="" width="1200" height="750" decoding="async"></a>
-      <div class="body">
-        <h2 data-fa="رزرو ویلا">Villa booking</h2>
-        <p data-fa="رزرو با تقویم شمسی که جلوی رزرو هم‌زمان، قیمت اشتباه و جابه‌جا شدن تاریخ را می‌گیرد. با حالت میزبان.">Bookings without double reservations, wrong prices, or shifted dates, on the Gregorian or the Persian calendar. Includes a host view.</p>
-        <ul><li>Laravel</li><li>Next.js</li><li>TypeScript</li><li>Booking</li><li>EN / FA</li></ul>
-        <p class="go"><a class="open" href="/villa-booking-demo/" data-fa-href="/villa-booking-demo/?lang=fa"><span data-fa="دیدن نسخه‌ی زنده">Open the live demo</span><span class="sr"> <span data-fa="رزرو ویلا">Villa booking</span></span></a><a href="https://github.com/Adelehshafi/villa-booking-demo"><span data-fa="کد">Code</span><span class="sr"> <span data-fa="رزرو ویلا">Villa booking</span></span></a></p>
-      </div>
-    </article>
-    <article class="card ">
-      <a class="shot" href="/music-platform-demo/" data-fa-href="/music-platform-demo/?lang=fa" tabindex="-1" aria-hidden="true"><img src="portfolio/music.jpg" alt="" width="1200" height="750" decoding="async"></a>
-      <div class="body">
-        <h2 data-fa="پلتفرم موسیقی آنلاین">Music streaming platform</h2>
-        <p data-fa="پخش‌کننده با صف و متن ترانه، فیلتر سبک و حال‌وهوا و قالب، پلن‌های اشتراک، تیکت پشتیبانی و پنل مدیریت کامل. دوزبانه.">A player with a queue and lyrics, filters for genre, mood, and format, subscription plans, support tickets, and a full admin panel.</p>
-        <ul><li>Tailwind CSS</li><li>JavaScript</li><li>Admin panel</li><li>EN / FA</li></ul>
-        <p class="go"><a class="open" href="/music-platform-demo/" data-fa-href="/music-platform-demo/?lang=fa"><span data-fa="دیدن نسخه‌ی زنده">Open the live demo</span><span class="sr"> <span data-fa="پلتفرم موسیقی آنلاین">Music streaming platform</span></span></a><a href="https://github.com/Adelehshafi/music-platform-demo"><span data-fa="کد">Code</span><span class="sr"> <span data-fa="پلتفرم موسیقی آنلاین">Music streaming platform</span></span></a></p>
-      </div>
-    </article>
-    <article class="card ">
-      <a class="shot" href="/farshid/" data-fa-href="/farshid/?lang=fa" tabindex="-1" aria-hidden="true"><img src="portfolio/farshid.jpg" alt="" width="1200" height="750" decoding="async"></a>
-      <div class="body">
-        <h2 data-fa="فرشید؛ راهنمای کسب‌وکارهای شهر">Farshid, local business guide</h2>
-        <p data-fa="جستجو روی نقشه‌ی شهر، نظر و عکس کاربران، رزرو، صفحه‌ی صاحب کسب‌وکار و پنل مدیریت؛ به سبک سایت‌های بزرگ نقد و بررسی.">Search on a city map, reviews and photos, bookings, pages for business owners, and an admin area, in the spirit of the big review sites.</p>
-        <ul><li>Interactive map</li><li>Reviews</li><li>Booking</li><li>EN / FA</li></ul>
-        <p class="go"><a class="open" href="/farshid/" data-fa-href="/farshid/?lang=fa"><span data-fa="دیدن نسخه‌ی زنده">Open the live demo</span><span class="sr"> <span data-fa="فرشید؛ راهنمای کسب‌وکارهای شهر">Farshid, local business guide</span></span></a><a href="https://github.com/Adelehshafi/farshid"><span data-fa="کد">Code</span><span class="sr"> <span data-fa="فرشید؛ راهنمای کسب‌وکارهای شهر">Farshid, local business guide</span></span></a></p>
-      </div>
-    </article>
-    <article class="card ">
-      <a class="shot" href="/cyprus-property-concept/" data-fa-href="/cyprus-property-concept/?lang=fa" tabindex="-1" aria-hidden="true"><img src="portfolio/cyprus.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"></a>
-      <div class="body">
-        <h2 data-fa="سایت املاک و اقامت مدیترانه">Mediterranean property site</h2>
-        <p data-fa="ویدیوی تمام‌صفحه، حرکت‌های نرم اسکرول، نقشه‌ی سه‌بعدی جزیره، کره‌ی زمین چرخان و محاسبه‌گر سود. طرح مفهومی با برند فرضی.">A video header, scroll animations, an interactive 3D island map, a dotted globe, and an investment calculator. A concept for a fictional brand.</p>
-        <ul><li>GSAP</li><li>3D map</li><li>Calculator</li><li>EN / FA</li></ul>
-        <p class="go"><a class="open" href="/cyprus-property-concept/" data-fa-href="/cyprus-property-concept/?lang=fa"><span data-fa="دیدن نسخه‌ی زنده">Open the live demo</span><span class="sr"> <span data-fa="سایت املاک و اقامت مدیترانه">Mediterranean property site</span></span></a><a href="https://github.com/Adelehshafi/adelehshafi.github.io/tree/main/cyprus-property-concept"><span data-fa="کد">Code</span><span class="sr"> <span data-fa="سایت املاک و اقامت مدیترانه">Mediterranean property site</span></span></a></p>
-      </div>
-    </article>
-    <article class="card ">
-      <a class="shot" href="/ninikolah/" data-fa-href="/ninikolah/?lang=fa" tabindex="-1" aria-hidden="true"><img src="portfolio/ninikolah.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"></a>
-      <div class="body">
-        <h2 data-fa="نی‌نی‌کلاه؛ فروشگاه کلاه کودک">Ninikolah, kids’ hat shop</h2>
-        <p data-fa="فروشگاه شاد با کلاه سه‌بعدی چرخان، راهنمای سایز بر اساس دور سر، علاقه‌مندی و سبد خرید.">A playful storefront with a 3D hat you can turn, size guidance by head measurement, a wish list, and a cart.</p>
-        <ul><li>E-commerce</li><li>3D</li><li>EN / FA</li></ul>
-        <p class="go"><a class="open" href="/ninikolah/" data-fa-href="/ninikolah/?lang=fa"><span data-fa="دیدن نسخه‌ی زنده">Open the live demo</span><span class="sr"> <span data-fa="نی‌نی‌کلاه؛ فروشگاه کلاه کودک">Ninikolah, kids’ hat shop</span></span></a><a href="https://github.com/Adelehshafi/ninikolah"><span data-fa="کد">Code</span><span class="sr"> <span data-fa="نی‌نی‌کلاه؛ فروشگاه کلاه کودک">Ninikolah, kids’ hat shop</span></span></a></p>
-      </div>
-    </article>
-    <article class="card ">
-      <a class="shot" href="/peyvand-app-demo/" data-fa-href="/peyvand-app-demo/?lang=fa" tabindex="-1" aria-hidden="true"><img src="portfolio/peyvand.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"></a>
-      <div class="body">
-        <h2 data-fa="پیوند؛ اپلیکیشن رشد کانال">Peyvand, channel growth app</h2>
-        <p data-fa="رابط اپلیکیشن موبایل با سکه، سفارش، مأموریت و جایزه، به‌همراه پنل مدیریت با نمودار و هشدار تقلب.">A mobile app interface with coins, orders, missions, and rewards, plus an admin panel with charts and fraud alerts.</p>
-        <ul><li>Mobile UI</li><li>Dashboard</li><li>EN / FA</li></ul>
-        <p class="go"><a class="open" href="/peyvand-app-demo/" data-fa-href="/peyvand-app-demo/?lang=fa"><span data-fa="دیدن نسخه‌ی زنده">Open the live demo</span><span class="sr"> <span data-fa="پیوند؛ اپلیکیشن رشد کانال">Peyvand, channel growth app</span></span></a><a href="https://github.com/Adelehshafi/peyvand-app-demo"><span data-fa="کد">Code</span><span class="sr"> <span data-fa="پیوند؛ اپلیکیشن رشد کانال">Peyvand, channel growth app</span></span></a></p>
-      </div>
-    </article>
-    <article class="card ">
-      <a class="shot" href="/plumbing-concept/" data-fa-href="/plumbing-concept/" tabindex="-1" aria-hidden="true"><img src="portfolio/plumbing.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"></a>
-      <div class="body">
-        <h2 data-fa="سایت شرکت خدماتی آمریکایی">US plumbing company site</h2>
-        <p data-fa="صفحه‌ی فرود برای تبدیل بازدید به تماس: فرم قیمت در بالای صفحه، تماس با یک لمس، محدوده‌ی خدمات و پاسخ سؤال‌ها. کسب‌وکار فرضی.">A landing page built to turn visitors into calls: a quote form at the top, click to call, the service area, and clear answers. A fictional business.</p>
-        <ul><li>Landing page</li><li>Lead form</li><li>Local business</li></ul>
-        <p class="go"><a class="open" href="/plumbing-concept/" data-fa-href="/plumbing-concept/"><span data-fa="دیدن نسخه‌ی زنده">Open the live demo</span><span class="sr"> <span data-fa="سایت شرکت خدماتی آمریکایی">US plumbing company site</span></span></a><a href="https://github.com/Adelehshafi/adelehshafi.github.io/tree/main/plumbing-concept"><span data-fa="کد">Code</span><span class="sr"> <span data-fa="سایت شرکت خدماتی آمریکایی">US plumbing company site</span></span></a></p>
-      </div>
-    </article>
-    <article class="card ">
-      <a class="shot" href="/aram-yad-demo/" data-fa-href="/aram-yad-demo/?lang=fa" tabindex="-1" aria-hidden="true"><img src="portfolio/aramyad.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"></a>
-      <div class="body">
-        <h2 data-fa="آرامِ یاد؛ خدمات مراسم ترحیم">Aram-e Yad, memorial services</h2>
-        <p data-fa="طراحی آرام برای موضوعی حساس: پکیج‌ها، فرم درخواست سریع و ساخت اعلامیه‌ی آنلاین.">A calm design for a sensitive subject: packages, a quick request form, and an online announcement maker.</p>
-        <ul><li>Service site</li><li>Form</li><li>EN / FA</li></ul>
-        <p class="go"><a class="open" href="/aram-yad-demo/" data-fa-href="/aram-yad-demo/?lang=fa"><span data-fa="دیدن نسخه‌ی زنده">Open the live demo</span><span class="sr"> <span data-fa="آرامِ یاد؛ خدمات مراسم ترحیم">Aram-e Yad, memorial services</span></span></a><a href="https://github.com/Adelehshafi/aram-yad-demo"><span data-fa="کد">Code</span><span class="sr"> <span data-fa="آرامِ یاد؛ خدمات مراسم ترحیم">Aram-e Yad, memorial services</span></span></a></p>
-      </div>
-    </article>
-    <article class="card ">
-      <a class="shot" href="/messenger-bot-demo/" data-fa-href="/messenger-bot-demo/?lang=fa" tabindex="-1" aria-hidden="true"><img src="portfolio/bot.jpg" alt="" width="1200" height="750" loading="lazy" decoding="async"></a>
-      <div class="body">
-        <h2 data-fa="ربات چندپلتفرمی پیام‌رسان">Multi-platform messenger bot</h2>
-        <p data-fa="مسیر قابل کلیک برای تلگرام، ایتا و روبیکا: ثبت‌نام، احراز هویت، لینک دعوت و پنل کاربران.">A clickable flow for Telegram, Eitaa, and Rubika: sign-up, identity check, referral link, and a small CRM.</p>
-        <ul><li>Chatbot</li><li>CRM</li><li>EN / FA</li></ul>
-        <p class="go"><a class="open" href="/messenger-bot-demo/" data-fa-href="/messenger-bot-demo/?lang=fa"><span data-fa="دیدن نسخه‌ی زنده">Open the live demo</span><span class="sr"> <span data-fa="ربات چندپلتفرمی پیام‌رسان">Multi-platform messenger bot</span></span></a><a href="https://github.com/Adelehshafi/adelehshafi.github.io/tree/main/messenger-bot-demo"><span data-fa="کد">Code</span><span class="sr"> <span data-fa="ربات چندپلتفرمی پیام‌رسان">Multi-platform messenger bot</span></span></a></p>
-      </div>
-    </article>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+<div class="notice" id="notice" role="note"><div class="wrap"><span data-t="notice">The estimator and inquiry form run only in your browser. Drafts stay on this device until you email, copy, or download them.</span><button class="ib" data-a="notice" data-ta="dismiss" aria-label="Dismiss"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
+<header class="top"><div class="wrap bar">
+<a class="mark" href="#main" id="mark">Adeleh Shafi</a>
+<nav class="nav" data-ta="navMain" aria-label="Main"><a href="#work" data-t="nWork">Work</a><a href="#capabilities" data-t="nCap">Capabilities</a><a href="#estimator" data-t="nEst">Estimator</a><a href="#process" data-t="nProc">Process</a><a href="#contact" data-t="nCon">Contact</a></nav>
+<div class="ctl">
+<button class="ib" data-a="palette" data-ta="search" aria-label="Search and commands"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd class="kb-lab" id="kb">⌘K</kbd></button>
+<div class="ctl" id="ctl"><div class="seg" role="group" data-ta="language" aria-label="Language"><button data-a="lang" data-v="en" data-ta="toEn" aria-label="EN, English" aria-pressed="true">EN</button><button data-a="lang" data-v="fa" data-ta="toFa" aria-label="FA, Persian" aria-pressed="false">FA</button></div>
+<button class="ib hm" data-a="theme" data-ta="theme" aria-label="Switch light or dark theme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button></div>
+<button class="ib hm" data-a="tour" data-ta="tour" aria-label="Quick Tour" style="padding-inline:10px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15 9-2 4.200-4 1.800 2-4.200z"/></svg><span class="t-lab" data-t="tour" style="font-size:.9063rem">Quick Tour</span></button>
+<button class="ib menu-btn" data-a="menu" data-ta="menu" aria-label="Menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+</div></div></header>
+<main id="main" tabindex="-1" style="outline:none">
+<section class="hero"><div class="wrap">
+<h1 data-t="h1">Full-stack web systems engineered for clarity, speed, and zero surprises.</h1>
+<div class="hgrid"><div>
+<p class="sub" data-t="sub">I build booking engines, B2B commerce and ERP sync, analytics consoles, and bilingual English and Persian interfaces. Every live demo below opens in your browser, so you can test the work before we talk.</p>
+<div class="cta"><a class="btn pri" href="#work" data-t="cta1">Explore live demos</a><a class="btn" href="#estimator" data-t="cta2">Start a project brief</a></div>
+<p class="avail" id="avail"></p><div class="tourchip" id="chip" hidden></div></div>
+<div class="index" id="index"></div></div>
+<div class="facts" id="facts"></div>
+</div></section>
+<section id="work"><div class="wrap"><div class="sh"><h2 data-t="workH">Work you can click through</h2><p data-t="workP">Each demo runs on sample data. Open one, try to break it, then read the case study to see what it was built to survive.</p></div>
+<div class="filters" id="filters"><div class="pills" id="pills" role="group" data-ta="byDomain" aria-label="Filter by domain"></div>
+<div class="frow"><div class="search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.500 4.500"/></svg><input class="in" type="search" id="q" data-tp="qPh" data-ta="qLab" aria-label="Search projects" autocomplete="off"></div>
+<select class="in" id="lf" data-ta="byLang" aria-label="Filter by language"></select><div class="seg" role="group" data-ta="view" aria-label="View" id="view"></div></div></div>
+<p class="lab count" id="count" aria-live="polite"></p><div class="cards" id="cards"></div></div></section>
+<section id="capabilities"><div class="wrap"><div class="sh"><h2 data-t="capH">What clients hire me for</h2><p data-t="capP">Four kinds of work, each with a demo you can check.</p></div><div class="cols" id="caps"></div></div></section>
+<section id="estimator"><div class="wrap"><div class="sh"><h2 data-t="estH">Plan the scope before the call</h2><p data-t="estP">Three short steps give you a planning range and a written brief you can keep, share, or attach to an inquiry.</p></div>
+<div class="est"><div id="wiz"></div><div class="sum" id="sum" role="region" data-ta="sumLab" aria-label="Estimate summary"></div></div></div></section>
+<section id="process"><div class="wrap"><div class="sh"><h2 data-t="procH">How a project runs</h2><p data-t="procP">You see working software early, and you know what is finished at every step.</p></div><ol class="cols" id="proc"></ol>
+<div class="faq"><h3 data-t="faqH">Questions clients ask first</h3><div id="faq"></div></div></div></section>
+<section id="contact"><div class="wrap"><div class="sh"><h2 data-t="conH">Tell me what you need built</h2><p data-t="conP">Write the inquiry here, then send it from your own email. This page has no server, so nothing leaves your device by itself.</p></div>
+<div class="cgrid"><div><form id="form" novalidate>
+<div class="fld"><label for="f-name" data-t="fName">Name</label><input class="in" id="f-name" name="name" autocomplete="name" maxlength="120" aria-required="true" aria-describedby="e-name"><p class="err" id="e-name" aria-live="polite"></p></div>
+<div class="fld"><label for="f-email" data-t="fEmail">Email</label><input class="in" id="f-email" name="email" type="email" autocomplete="email" maxlength="160" aria-required="true" aria-describedby="e-email"><p class="err" id="e-email" aria-live="polite"></p></div>
+<div class="fld full"><label for="f-company" data-t="fCompany">Company or website (optional)</label><input class="in" id="f-company" name="company" autocomplete="organization" maxlength="160"></div>
+<div class="fld"><label for="f-type" data-t="fType">Project type</label><select class="in" id="f-type" name="type" aria-required="true" aria-describedby="e-type"></select><p class="err" id="e-type" aria-live="polite"></p></div>
+<div class="fld"><label for="f-budget" data-t="fBudget">Budget band</label><select class="in" id="f-budget" name="budget"></select></div>
+<div class="fld full"><label for="f-message" data-t="fMsg">What should it do, and for whom?</label><textarea class="in" id="f-message" name="message" maxlength="4000" aria-required="true" aria-describedby="e-message"></textarea><p class="err" id="e-message" aria-live="polite"></p></div>
+<div class="hp" aria-hidden="true"><label for="f-hp" data-t="fHp">Leave this field empty</label><input id="f-hp" name="website_confirm" tabindex="-1" autocomplete="off"></div>
+<div class="full" id="att"></div>
+<div class="full acts"><button class="btn pri" type="submit" data-t="save">Save inquiry</button></div>
+<div class="full" id="result" aria-live="polite"></div></form>
+<details class="drafts" id="drafts"></details></div>
+<div><ul class="lk" id="links"></ul><p class="muted" id="reach" style="margin-top:18px;font-size:.9375rem"></p></div></div></div></section>
 </main>
-<footer><div class="wrap"><span data-fa="نام‌ها، قیمت‌ها، امتیازها و اطلاعات تماس داخل نمونه‌ها فرضی هستند.">Names, prices, ratings, and contact details in the demos are samples.</span></div></footer>
+<footer><div class="wrap"><span id="foot"></span><span data-t="foot2">No cookies, no trackers, no external scripts.</span></div></footer>
+<button id="ib" data-a="insp" data-ta="insp" aria-label="Open the system and security inspector"><code dir="ltr" aria-hidden="true">&gt;_</code><span class="x" data-t="inspS">Inspector</span></button>
+<dialog class="sheet" id="case"></dialog><dialog class="sheet" id="insp"></dialog><dialog class="sheet" id="menu"></dialog><dialog class="pal" id="pal"></dialog><dialog id="tour"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
 <script>
-(() => {
-  const root = document.documentElement, btn = document.getElementById('lang');
-  const texts = [...document.querySelectorAll('[data-fa]')].map(el => [el, el.textContent, el.dataset.fa]);
-  const links = [...document.querySelectorAll('[data-fa-href]')].map(el => [el, el.getAttribute('href'), el.dataset.faHref]);
-  const titles = ['Selected web work', 'نمونه‌کارهای طراحی سایت'];
-  let fa = new URLSearchParams(location.search).get('lang') === 'fa';
-  const apply = () => {
-    root.lang = fa ? 'fa' : 'en'; root.dir = fa ? 'rtl' : 'ltr'; document.title = titles[+fa];
-    texts.forEach(t => t[0].textContent = t[1 + fa]);
-    links.forEach(l => l[0].setAttribute('href', l[1 + fa]));
-    btn.textContent = fa ? 'English' : 'فارسی'; btn.lang = fa ? 'en' : 'fa';
+"use strict";
+/* ═══════════════════════════════════════════════════════════════════
+   1. PROFILE: edit your details here. Leave a value "" to hide it.
+   ═══════════════════════════════════════════════════════════════════ */
+const PROFILE = {
+  name:     { en: "Adeleh Shafi", fa: "عادله شفیع" },          // your display name
+  tagline:  { en: "Full-stack web systems", fa: "سامانه‌های وب فول‌استک" }, // shown in the browser tab
+  github:   "https://github.com/Adelehshafi",
+  linkedin: "",   // e.g. "https://www.linkedin.com/in/your-name"
+  upwork:   "",   // e.g. "https://www.upwork.com/freelancers/~your-id"
+  email:    "shafi.rahimi1367@gmail.com",   // shown publicly on the page
+  availability: { en: "Accepting Q1 2027 projects", fa: "پذیرش پروژه برای سه‌ماههٔ اول ۲۰۲۷" },
+  timezone: { en: "UTC+3:30, async-friendly", fa: "UTC+3:30، همراه با کار غیرهم‌زمان" },
+  siteUrl:  "https://adelehshafi.github.io/"
+};
+
+/* ═══════════════════════════════════════════════════════════════════
+   2. PROJECTS: the catalog. Counts, filters and search follow it.
+      url    ""  = "In progress" with no link. Paste a link to make it live.
+      urlFa      = optional Persian version, used when the site is in Persian.
+      repo       = optional source code link.
+      image      = optional screenshot. If it fails to load, the drawing is shown.
+      languages  = ["en","fa"] for bilingual, ["fa"] for Persian only.
+      domain     = a key of DOMAINS.   estType = a key of ESTIMATE.types.
+   ═══════════════════════════════════════════════════════════════════ */
+const DOMAINS = {
+  commerce: { en: "Commerce & ERP", fa: "فروشگاه و ERP" },
+  health:   { en: "Healthcare & Luxury", fa: "سلامت و خدمات لوکس" },
+  insur:    { en: "InsurTech & B2B", fa: "بیمه و B2B" },
+  adtech:   { en: "AdTech & Analytics", fa: "تبلیغات و تحلیل داده" },
+  travel:   { en: "Travel & Booking", fa: "سفر و رزرو" },
+  media:    { en: "Media & Streaming", fa: "رسانه و پخش آنلاین" }
+};
+const PROJECTS = [
+  { id: "aurelia", domain: "health", estType: "clinic", languages: ["en","fa"], image: "",
+    url: "https://adelehshafi.github.io/aurelia-atelier/?lang=en", urlFa: "https://adelehshafi.github.io/aurelia-atelier/?lang=fa",
+    repo: "https://github.com/Adelehshafi/adelehshafi.github.io/tree/main/aurelia-atelier",
+    title: { en: "Aurelia Atelier", fa: "آرلیا آتلیه" }, kind: { en: "Luxury clinic and booking platform", fa: "کلینیک لوکس و سامانهٔ نوبت‌دهی" },
+    problem: { en: "Turns clinic visitors into booked consultations with a three-question treatment matcher and a five-step booking flow.", fa: "بازدیدکنندهٔ کلینیک را با سه پرسش به درمان مناسب می‌رساند و در پنج مرحله نوبت مشاوره می‌دهد." },
+    tags: { en: ["EN/FA","Booking wizard","ICS calendar","WCAG AA target"], fa: ["دوزبانه","رزرو مرحله‌ای","تقویم ICS","هدف: WCAG AA"] },
+    challenge: { en: "High-value clinics lose people between interest and appointment. Visitors want to know the plan, the price, and the recovery time before they give their details.", fa: "کلینیک‌های گران‌قیمت بین علاقه و نوبت، مراجع از دست می‌دهند. مراجع می‌خواهد پیش از دادن اطلاعاتش، برنامهٔ درمان، هزینه و دورهٔ نقاهت را بداند." },
+    arch: { en: ["The matcher, the cost estimator, and the booking flow share one state, so an answer given once is carried forward.","Dates, digits, currency, and layout direction all come from the chosen language.","The clinic, its team, prices, and reviews are fictional, and the page says so."], fa: ["پیشنهاد درمان، برآورد هزینه و رزرو یک حالت مشترک دارند؛ پاسخی که یک بار داده شود تا آخر همراه کاربر می‌ماند.","تاریخ، رقم، واحد پول و جهت صفحه همگی از زبان انتخابی پیروی می‌کنند.","کلینیک، تیم، قیمت‌ها و نظرها ساختگی‌اند و خود صفحه این را می‌گوید."] },
+    edge: { en: ["A slot taken by someone else is refused with a conflict message instead of being booked twice.","Bookings can be rescheduled or cancelled after confirmation."], fa: ["نوبتی که دیگری گرفته باشد با پیام تداخل رد می‌شود و دو بار رزرو نمی‌شود.","نوبت پس از تأیید هم قابل جابه‌جایی یا لغو است."] },
+    features: { en: ["Three-question treatment matcher","Draggable before and after studies","Five-step booking with calendar file export"], fa: ["پیشنهاد درمان با سه پرسش","مقایسهٔ قبل و بعد با کشیدن","رزرو پنج‌مرحله‌ای با خروجی فایل تقویم"] },
+    stack: "Next.js, TypeScript, PostgreSQL, Stripe" },
+  { id: "admetrics", domain: "adtech", estType: "console", languages: ["en","fa"], image: "",
+    url: "https://adelehshafi.github.io/admetrics-ai-pro/", urlFa: "https://adelehshafi.github.io/admetrics-ai-pro/?lang=fa",
+    repo: "https://github.com/Adelehshafi/adelehshafi.github.io/tree/main/admetrics-ai-pro",
+    title: { en: "AdMetrics AI Pro", fa: "ادمتریکس AI Pro" }, kind: { en: "Ad automation and guardrails console", fa: "کنسول خودکارسازی و کنترل تبلیغات" },
+    problem: { en: "Watches campaign spend, freezes budgets under fake-click attacks, and tests bidding rules on the past seven days.", fa: "هزینهٔ کمپین را زیر نظر می‌گیرد، هنگام حملهٔ کلیک جعلی بودجه را متوقف می‌کند و قوانین قیمت را روی هفت روز گذشته می‌آزماید." },
+    tags: { en: ["Rate limiting","Rules engine","CSV export","EN/FA"], fa: ["محدودسازی درخواست","موتور قوانین","خروجی CSV","دوزبانه"] },
+    challenge: { en: "Ad accounts burn money fastest when nobody is watching: bot clicks, bid wars, and rules that looked sensible but were never tested.", fa: "حساب تبلیغاتی وقتی کسی حواسش نیست سریع‌تر پول می‌سوزاند: کلیک ربات، جنگ قیمت و قوانینی که منطقی به نظر می‌رسیدند ولی آزموده نشدند." },
+    arch: { en: ["Bids are reviewed on a fixed 15-minute cycle, so every change has a reason and a timestamp.","Rules run against past data before they touch a live budget.","A token bucket keeps calls to the ad platform under its limits."], fa: ["قیمت‌ها در چرخهٔ ثابت ۱۵ دقیقه‌ای بازبینی می‌شوند؛ هر تغییر دلیل و زمان مشخص دارد.","قوانین پیش از اثر گذاشتن روی بودجهٔ واقعی، روی دادهٔ گذشته اجرا می‌شوند.","روش Token Bucket تماس با سرویس تبلیغات را زیر سقف مجاز نگه می‌دارد."] },
+    edge: { en: ["403 freeze when click patterns look automated.","429 handling that waits and retries instead of losing the change."], fa: ["توقف با کد 403 وقتی الگوی کلیک‌ها خودکار به نظر برسد.","مدیریت 429 با صبر و تلاش دوباره، بدون از دست رفتن تغییر."] },
+    features: { en: ["Run a bot attack or a bid war live","Seven-day rule backtest","CSV reports"], fa: ["اجرای زندهٔ حملهٔ ربات یا جنگ قیمت","آزمایش قوانین روی هفت روز گذشته","گزارش CSV"] },
+    stack: "React, Python, Redis, PostgreSQL" },
+  { id: "omnisync", domain: "commerce", estType: "b2b", languages: ["en","fa"], image: "",
+    url: "https://adelehshafi.github.io/ecommerce-erp-sync-demo/", urlFa: "https://adelehshafi.github.io/ecommerce-erp-sync-demo/?lang=fa",
+    repo: "https://github.com/Adelehshafi/ecommerce-erp-sync-demo",
+    title: { en: "OmniSync Pro", fa: "آمنی‌سینک پرو" }, kind: { en: "E-commerce and ERP sync hub", fa: "هماهنگ‌ساز فروشگاه و ERP" },
+    problem: { en: "Stops overselling between an online store and a physical shop with queued webhooks and safe retries.", fa: "با صف وب‌هوک و تلاش دوبارهٔ امن، جلوی فروش بیش از موجودی میان سایت و مغازه را می‌گیرد." },
+    tags: { en: ["Idempotency","Offline queue","Fiscal invoice","EN/FA"], fa: ["جلوگیری از ثبت تکراری","صف آفلاین","فاکتور","دوزبانه"] },
+    challenge: { en: "A shop sells the last pair at the counter while a customer pays for it online. The internet drops, a webhook arrives twice, and three systems disagree about stock.", fa: "مغازه آخرین جفت را حضوری می‌فروشد و هم‌زمان مشتری دیگری همان را آنلاین می‌خرد. اینترنت قطع می‌شود، وب‌هوک دو بار می‌رسد و سه سامانه سر موجودی اختلاف دارند." },
+    arch: { en: ["One stock count is the source of truth. Every channel receives changes through a queue.","The Laravel back end is in the repository. The live demo simulates the same rules in the browser.","Accounting and marketplace connectors are written behind an interface and have not been connected to real accounts."], fa: ["یک موجودی مرجع وجود دارد و همهٔ کانال‌ها تغییر را از راه صف می‌گیرند.","کد سرور Laravel در مخزن هست. دموی زنده همان قوانین را در مرورگر شبیه‌سازی می‌کند.","اتصال به حسابداری و بازارگاه پشت یک رابط مشترک نوشته شده و به حساب واقعی وصل نشده است."] },
+    edge: { en: ["Two buyers for the last item: one succeeds, the other gets a clear refusal.","Repeated webhooks are recognised and ignored.","Messages wait in the queue during an outage and go out in order."], fa: ["دو خریدار برای آخرین کالا: یکی موفق می‌شود و دیگری پاسخ روشن می‌گیرد.","وب‌هوک تکراری شناخته و نادیده گرفته می‌شود.","هنگام قطعی، پیام‌ها در صف می‌مانند و به ترتیب ارسال می‌شوند."] },
+    features: { en: ["Eight failure scenarios you can run","Printable invoices and shipping labels","Code before and after, side by side"], fa: ["هشت سناریوی خطا برای اجرا","فاکتور و برچسب پستی قابل چاپ","مقایسهٔ کد قبل و بعد"] },
+    stack: "Laravel, React, TypeScript, MySQL, Redis queues" },
+  { id: "estima", domain: "insur", estType: "console", languages: ["en","fa"], image: "",
+    url: "https://adelehshafi.github.io/estima-demo/", urlFa: "https://adelehshafi.github.io/estima-demo/?lang=fa",
+    repo: "https://github.com/Adelehshafi/estima-demo",
+    title: { en: "Estima", fa: "استیما" }, kind: { en: "Automotive claims and repair estimating", fa: "خسارت خودرو و برآورد تعمیر" },
+    problem: { en: "Lets an assessor click damaged parts on a vehicle and get a repair estimate that is ready to print.", fa: "کارشناس قطعهٔ آسیب‌دیده را روی خودرو انتخاب می‌کند و برآورد تعمیرِ آمادهٔ چاپ می‌گیرد." },
+    tags: { en: ["Interactive SVG","Cost engine","Print PDF","EN/FA"], fa: ["SVG تعاملی","موتور هزینه","چاپ PDF","دوزبانه"] },
+    challenge: { en: "Repair estimates are slow and easy to dispute when labour overlaps are counted twice or a total loss is noticed late.", fa: "برآورد تعمیر وقتی دستمزد هم‌پوشان دو بار حساب شود یا خسارت کلی دیر دیده شود، هم کند است و هم محل اختلاف." },
+    arch: { en: ["The vehicle drawing is the main input. Each part is a real, selectable element.","The cost engine is separate from the screen, so each line can be traced to a rule.","The idea is inspired by tools such as Audatex and Cogniseven, with no affiliation."], fa: ["نقشهٔ خودرو ورودی اصلی است و هر قطعه یک عنصر واقعی و قابل انتخاب است.","موتور هزینه از صفحه جداست؛ هر سطر به یک قانون برمی‌گردد.","ایده از ابزارهایی مثل Audatex و Cogniseven الهام گرفته و وابستگی به آن‌ها ندارد."] },
+    edge: { en: ["Overlapping labour is deducted once.","A total-loss threshold warns before more work is added."], fa: ["دستمزد هم‌پوشان یک بار کسر می‌شود.","پیش از افزودن کار بیشتر، آستانهٔ خسارت کلی هشدار می‌دهد."] },
+    features: { en: ["Clickable part map","Live cost mix","Printable claim sheet"], fa: ["نقشهٔ قطعات قابل کلیک","ترکیب هزینهٔ زنده","برگهٔ خسارت قابل چاپ"] },
+    stack: "React, TypeScript, Laravel, PostgreSQL" },
+  { id: "villa", domain: "travel", estType: "booking", languages: ["en","fa"], image: "",
+    url: "https://adelehshafi.github.io/villa-booking-demo/", urlFa: "https://adelehshafi.github.io/villa-booking-demo/?lang=fa",
+    repo: "https://github.com/Adelehshafi/villa-booking-demo",
+    title: { en: "Villa Booking", fa: "رزرو ویلا" }, kind: { en: "Reservations and race-condition lab", fa: "رزرو اقامتگاه و آزمایشگاه تداخل هم‌زمان" },
+    problem: { en: "Prevents two guests from booking the same nights, and shows the conflict happening live.", fa: "نمی‌گذارد دو مهمان یک شب را رزرو کنند و همین تداخل را زنده نشان می‌دهد." },
+    tags: { en: ["Concurrency 409","Pricing engine","Gallery","EN/FA"], fa: ["تداخل هم‌زمان 409","موتور قیمت","گالری","دوزبانه"] },
+    challenge: { en: "Booking sites fail in familiar ways: double bookings, a check-out day that gets charged, dates that shift by a day, and two bookings after one lost connection.", fa: "خطاهای سایت رزرو تکراری‌اند: رزرو دوباره، حساب شدن روز خروج، جابه‌جا شدن یک‌روزهٔ تاریخ و دو رزرو پس از یک قطع اتصال." },
+    arch: { en: ["A row lock and a unique rule on property and night protect the calendar in the database.","Nights are a half-open range, so the check-out day is never charged.","The Laravel back end and its tests are in the repository. The live demo simulates the server in the browser."], fa: ["قفل ردیف و قید یکتای اقامتگاه و شب، تقویم را در پایگاه داده محافظت می‌کند.","شب‌ها بازهٔ نیم‌باز هستند؛ روز خروج هرگز حساب نمی‌شود.","کد سرور Laravel و آزمون‌هایش در مخزن هست. دموی زنده سرور را در مرورگر شبیه‌سازی می‌کند."] },
+    edge: { en: ["Simultaneous bookings return 409 for the later request.","A retry after a lost connection reuses the same idempotency key."], fa: ["در رزرو هم‌زمان، درخواست دیرتر کد 409 می‌گیرد.","تلاش دوباره پس از قطع اتصال، همان کلید یکتا را به کار می‌برد."] },
+    features: { en: ["Live conflict simulator","Host mode for closing nights","Gregorian and Persian calendars"], fa: ["شبیه‌ساز زندهٔ تداخل","حالت میزبان برای بستن شب‌ها","تقویم میلادی و شمسی"] },
+    stack: "Laravel, Next.js, TypeScript, MySQL" },
+  { id: "music", domain: "media", estType: "console", languages: ["en","fa"], image: "",
+    url: "https://adelehshafi.github.io/music-platform-demo/", urlFa: "https://adelehshafi.github.io/music-platform-demo/?lang=fa",
+    repo: "https://github.com/Adelehshafi/music-platform-demo",
+    title: { en: "Music Platform", fa: "پلتفرم موسیقی" }, kind: { en: "Streaming architecture and taxonomy", fa: "معماری پخش و دسته‌بندی موسیقی" },
+    problem: { en: "Keeps music playing across pages while filters stay shareable and each plan sees the right options.", fa: "پخش را میان صفحه‌ها قطع نمی‌کند، فیلترها لینک قابل اشتراک دارند و هر پلن گزینه‌های خودش را می‌بیند." },
+    tags: { en: ["Sticky player","URL taxonomy","Tier RBAC","EN/FA"], fa: ["پخش‌کنندهٔ ثابت","دسته‌بندی در نشانی","دسترسی پلنی","دوزبانه"] },
+    challenge: { en: "A music catalog needs fast discovery, playback that never stops, and clear limits between guest, free, and paid listeners.", fa: "آرشیو موسیقی به کشف سریع، پخش بی‌وقفه و مرز روشن میان مهمان، رایگان و اشتراکی نیاز دارد." },
+    arch: { en: ["Genre, mood, characteristics, and format combine into one address, always in the same order.","The player lives outside the page content, so navigation does not interrupt it.","This is a front-end prototype with no server behind it yet."], fa: ["سبک، حال‌وهوا، ویژگی و قالب همیشه با یک ترتیب در یک نشانی ترکیب می‌شوند.","پخش‌کننده بیرون از محتوای صفحه است و جابه‌جایی آن را قطع نمی‌کند.","این کار پیش‌نمونهٔ رابط کاربری است و هنوز سرور ندارد."] },
+    edge: { en: ["If the video source is blocked, a generated sample track takes over.","Download options follow the listener's plan."], fa: ["اگر منبع ویدیو در دسترس نباشد، یک قطعهٔ نمونه جایش را می‌گیرد.","گزینه‌های دانلود از پلن شنونده پیروی می‌کنند."] },
+    features: { en: ["Queue, lyrics, and a persistent player","Guest, Free, and Pro switching","Admin panel with one-button backup"], fa: ["صف، متن ترانه و پخش‌کنندهٔ ماندگار","جابه‌جایی میان مهمان، رایگان و پرو","پنل مدیریت با پشتیبان‌گیری یک‌دکمه‌ای"] },
+    stack: "Next.js, Node.js, PostgreSQL, S3-compatible storage" },
+  { id: "meridian", domain: "commerce", estType: "b2b", languages: ["en","fa"], image: "",
+    url: "https://adelehshafi.github.io/meridian-wholesale/", urlFa: "https://adelehshafi.github.io/meridian-wholesale/?lang=fa",
+    repo: "https://github.com/Adelehshafi/adelehshafi.github.io/tree/main/meridian-wholesale",
+    title: { en: "Meridian Wholesale", fa: "مریدین عمده‌فروشی" }, kind: { en: "B2B partner portal and matrix ordering", fa: "پرتال همکاران و سفارش جدولی" },
+    problem: { en: "Gives wholesale buyers spreadsheet-speed ordering with tiered prices, minimums, and approvals.", fa: "به خریدار عمده سفارش‌گیری با سرعت صفحه‌گسترده می‌دهد؛ با قیمت پلکانی، حداقل سفارش و تأیید." },
+    tags: { en: ["EN/FA","Tiered pricing","Maker-checker","Idempotency"], fa: ["دوزبانه","قیمت پلکانی","ثبت و تأیید دونفره","جلوگیری از ثبت تکراری"] },
+    challenge: { en: "Wholesale buyers order hundreds of size and colour combinations. A normal cart is too slow, and a spreadsheet by email has no price or minimum checks.", fa: "خریدار عمده صدها ترکیب سایز و رنگ سفارش می‌دهد. سبد خرید معمولی کند است و فایل ایمیلی قیمت و حداقل سفارش را بررسی نمی‌کند." },
+    arch: { en: ["Money is whole minor units in every currency, so lines and totals always add up.","A buyer order above $5,000 waits for an administrator to approve it.","The server is simulated in the browser. The company, products, and prices are samples."], fa: ["پول در هر ارز به‌صورت عدد صحیح نگه داشته می‌شود تا جمع سطرها و کل همیشه بخواند.","سفارش خریدار بالاتر از ۵٬۰۰۰ دلار منتظر تأیید مدیر می‌ماند.","سرور در مرورگر شبیه‌سازی شده و شرکت، کالاها و قیمت‌ها نمونه‌اند."] },
+    edge: { en: ["Rows pasted from Excel are checked first and only ever shown as text.","Minimum quantities and carton sizes are checked, with a one-click fix.","A repeated request returns the same order instead of a second one."], fa: ["ردیف‌های چسبانده‌شده از اکسل اول بررسی می‌شوند و فقط متن‌اند.","حداقل سفارش و اندازهٔ کارتن بررسی و با یک کلیک اصلاح می‌شود.","درخواست تکراری همان سفارش را برمی‌گرداند و سفارش دوم نمی‌سازد."] },
+    features: { en: ["Keyboard-first order matrix","Pallet fill meter","Freight terms by Incoterm","Printable proforma with a QR code"], fa: ["جدول سفارش با صفحه‌کلید","سنجهٔ پر شدن پالت","شرایط حمل بر پایهٔ اینکوترمز","پیش‌فاکتور قابل چاپ با کد QR"] },
+    stack: "Next.js, TypeScript, NestJS, PostgreSQL" }
+];
+
+/* ═══════════════════════════════════════════════════════════════════
+   3. ESTIMATE: sample prices. All money is integer US cents.
+      Replace these with your real rates. tomanPerUsd is a planning rate
+      (free market, 24 December 2026), so update it now and then.
+   ═══════════════════════════════════════════════════════════════════ */
+const ESTIMATE = {
+  tomanPerUsd: 290000,
+  types: {
+    booking: { cents: 320000, days: 25, en: "Booking platform", fa: "سامانهٔ رزرو" },
+    b2b:     { cents: 540000, days: 40, en: "B2B portal or ERP sync", fa: "پرتال B2B یا اتصال ERP" },
+    console: { cents: 380000, days: 30, en: "Analytics or admin console", fa: "کنسول تحلیل یا مدیریت" },
+    clinic:  { cents: 280000, days: 20, en: "Clinic or service platform", fa: "سایت کلینیک یا خدمات" },
+    audit:   { cents: 60000,  days: 5,  en: "Fix and audit an existing app", fa: "بررسی و رفع ایراد برنامهٔ موجود" }
+  },
+  modules: {
+    fa:   { cents: 50000,  days: 4, en: "Bilingual EN/FA with RTL", fa: "دوزبانهٔ فارسی و انگلیسی", den: "Both directions designed and tested", dfa: "طراحی و آزمایش هر دو جهت صفحه" },
+    rbac: { cents: 90000,  days: 6, en: "Role-based approvals", fa: "نقش‌ها و تأیید مرحله‌ای", den: "Who can see, edit, and approve", dfa: "چه کسی ببیند، ویرایش کند و تأیید کند" },
+    pay:  { cents: 110000, days: 7, en: "Payments and invoicing", fa: "پرداخت و فاکتور", den: "Checkout, refunds, invoice records", dfa: "پرداخت، بازگشت وجه و ثبت فاکتور" },
+    api:  { cents: 140000, days: 9, en: "External API or webhook sync", fa: "اتصال به API یا وب‌هوک", den: "Queues, retries, duplicate protection", dfa: "صف، تلاش دوباره و جلوگیری از تکرار" },
+    pdf:  { cents: 45000,  days: 3, en: "Printable PDF and export", fa: "چاپ PDF و خروجی داده", den: "Reports, claim sheets, CSV files", dfa: "گزارش، برگهٔ چاپی و فایل CSV" },
+    docs: { cents: 60000,  days: 4, en: "Technical discovery and docs", fa: "تحلیل فنی و مستندات", den: "Written scope, risks, and handover notes", dfa: "دامنهٔ مکتوب، ریسک‌ها و راهنمای تحویل" }
+  },
+  times: {
+    mvp:  { cost: 80,  time: 70,  en: "Focused MVP", fa: "نسخهٔ اولیهٔ متمرکز", den: "The core flow only, shipped first", dfa: "فقط مسیر اصلی، برای عرضهٔ زودتر" },
+    std:  { cost: 100, time: 100, en: "Standard production", fa: "نسخهٔ کامل استاندارد", den: "Full scope with edge-case testing", dfa: "دامنهٔ کامل با آزمایش حالت‌های خاص" },
+    ext:  { cost: 115, time: 150, en: "Extended or phased", fa: "بلندمدت یا مرحله‌ای", den: "Released in stages, with reviews between", dfa: "انتشار مرحله‌به‌مرحله با بازبینی" }
+  }
+};
+/* Budget bands in US cents: [from, to]. null = open end. */
+const BUDGETS = { b1: [0, 100000], b2: [100000, 300000], b3: [300000, 800000], b4: [800000, null] };
+/* ═════════════ End of the settings. Everything below is code. ═════════════ */
+
+const T = {
+skip:["Skip to content","رفتن به محتوا"],
+notice:["The estimator and inquiry form run only in your browser. Drafts stay on this device until you email, copy, or download them.","برآورد هزینه و فرم تماس فقط در مرورگر شما کار می‌کنند. پیش‌نویس‌ها تا وقتی خودتان ایمیل، کپی یا دانلودشان نکنید همین‌جا می‌مانند."],
+dismiss:["Dismiss","بستن"],navMain:["Main","اصلی"],nWork:["Work","کارها"],nCap:["Capabilities","توانایی‌ها"],nEst:["Estimator","برآورد"],nProc:["Process","روند کار"],nCon:["Contact","تماس"],
+search:["Search and commands","جستجو و فرمان‌ها"],language:["Language","زبان"],toEn:["EN, English","EN، انگلیسی"],toFa:["FA, Persian","FA، فارسی"],theme:["Switch light or dark theme","تغییر حالت روشن و تیره"],tour:["Quick Tour","راهنمای سریع"],menu:["Menu","منو"],close:["Close","بستن"],
+h1:["Full-stack web systems engineered for clarity, speed, and zero surprises.","سامانه‌های وب فول‌استک؛ روشن، سریع و بدون غافلگیری."],
+sub:["I build booking engines, B2B commerce and ERP sync, analytics consoles, and bilingual English and Persian interfaces. Every live demo below opens in your browser, so you can test the work before we talk.","سامانهٔ رزرو، فروش B2B و اتصال ERP، کنسول تحلیل داده و رابط دوزبانهٔ فارسی و انگلیسی می‌سازم. دموهای زندهٔ پایین در مرورگر باز می‌شوند تا پیش از گفتگو کار را خودتان امتحان کنید."],
+cta1:["Explore live demos","دیدن دموهای زنده"],cta2:["Start a project brief","شروع شرح پروژه"],chip:["New here? See the page in four steps.","بار اول است؟ صفحه را در چهار قدم ببینید."],chipGo:["Take the tour","شروع راهنما"],
+fLive:["live demos","دموی زنده"],fWip:["in progress","در حال ساخت"],fLang:["interface languages","زبان رابط کاربری"],fDom:["business domains","حوزهٔ کاری"],
+indexLab:["Project index","فهرست پروژه‌ها"],
+workH:["Work you can click through","کارهایی که می‌شود امتحانشان کرد"],workP:["Each demo runs on sample data. Open one, try to break it, then read the case study to see what it was built to survive.","هر دمو با دادهٔ نمونه کار می‌کند. یکی را باز کنید، سعی کنید خرابش کنید و بعد در شرح پروژه ببینید برای چه شرایطی ساخته شده است."],
+byDomain:["Filter by domain","فیلتر حوزه"],byLang:["Filter by language","فیلتر زبان"],view:["View","نمایش"],grid:["Grid","شبکه"],list:["Ledger","فهرست"],all:["All","همه"],allLang:["All languages","همهٔ زبان‌ها"],bil:["Bilingual EN/FA","دوزبانهٔ فارسی و انگلیسی"],per:["Persian UI","رابط فارسی"],qPh:["Search title, problem, or tag","جستجوی نام، مسئله یا برچسب"],qLab:["Search projects","جستجوی پروژه‌ها"],
+count:["{n} of {m} projects","{n} از {m} پروژه"],none:["No project matches these filters.","پروژه‌ای با این فیلترها پیدا نشد."],clear:["Clear filters","پاک کردن فیلترها"],
+live:["Live","زنده"],wip:["In progress","در حال ساخت"],read:["Read case study","شرح پروژه"],open:["Open live demo","دموی زنده"],soon:["Coming soon","به‌زودی"],soonTip:["This demo is not public yet. You can request a walkthrough from the case study.","این دمو هنوز عمومی نیست. از شرح پروژه می‌توانید درخواست معرفی بدهید."],newTab:["opens in a new tab","در زبانهٔ جدید باز می‌شود"],
+cCh:["Business challenge","مسئلهٔ کسب‌وکار"],cAr:["Architecture and key decisions","معماری و تصمیم‌های اصلی"],cEd:["Edge cases handled","حالت‌های خاص پوشش‌داده‌شده"],cEdW:["Edge cases in the design","حالت‌های خاص در طراحی"],cFe:["Interactive features","قابلیت‌های تعاملی"],cFeW:["Planned features","قابلیت‌های برنامه‌ریزی‌شده"],cSt:["Suggested production stack","فناوری پیشنهادی برای نسخهٔ نهایی"],
+copyDemo:["Copy demo link","کپی لینک دمو"],similar:["Request similar build","درخواست کار مشابه"],walk:["Request walkthrough","درخواست معرفی"],source:["Source code","کد منبع"],prev:["Previous project","پروژهٔ قبلی"],next:["Next project","پروژهٔ بعدی"],
+prefilled:["The estimator is now set up like {x}.","برآورد هزینه بر اساس «{x}» تنظیم شد."],walkMsg:["I would like a walkthrough of {x}.","می‌خواهم معرفی {x} را ببینم."],
+capH:["What clients hire me for","مشتری‌ها برای چه کاری سراغم می‌آیند"],capP:["Four kinds of work, each with a demo you can check.","چهار نوع کار که برای هر کدام دمویی برای بررسی هست."],proof:["See it in","نمونه:"],
+estH:["Plan the scope before the call","پیش از گفتگو، دامنهٔ کار را مشخص کنید"],estP:["Three short steps give you a planning range and a written brief you can keep, share, or attach to an inquiry.","با سه قدم کوتاه، بازهٔ هزینه و یک شرح مکتوب می‌گیرید که می‌توانید نگه دارید، بفرستید یا به پیام پیوست کنید."],
+s1:["Project type","نوع پروژه"],s2:["Scope","دامنه"],s3:["Timeline","زمان‌بندی"],l1:["What are you building?","چه چیزی می‌سازید؟"],l2:["What should it include?","چه بخش‌هایی داشته باشد؟"],l3:["How should it ship?","چطور عرضه شود؟"],back:["Back","قبلی"],nextS:["Next","بعدی"],toSum:["Attach to inquiry","پیوست به پیام"],
+sumLab:["Estimate summary","خلاصهٔ برآورد"],rough:["Rough demo estimate, not a binding quote.","برآورد تقریبی نمایشی است و پیشنهاد قیمت قطعی نیست."],rate:["Converted at {x} toman per US dollar.","با نرخ هر دلار {x} تومان محاسبه شده است."],range:["Indicative planning range","بازهٔ تقریبی هزینه"],win:["Delivery window","زمان تحویل"],weeks:["{a} to {b} weeks","{a} تا {b} هفته"],noMod:["Core build only","فقط بخش اصلی"],copyBrief:["Copy brief to clipboard","کپی شرح پروژه"],dl:["Download brief","دانلود شرح پروژه"],dlTxt:["Download .txt","دانلود .txt"],dlJson:["Download .json","دانلود .json"],
+procH:["How a project runs","پروژه چطور پیش می‌رود"],procP:["You see working software early, and you know what is finished at every step.","نسخهٔ قابل استفاده را زود می‌بینید و در هر مرحله می‌دانید چه چیزی تمام شده است."],faqH:["Questions clients ask first","پرسش‌های اول مشتری‌ها"],
+conH:["Tell me what you need built","بگویید چه چیزی لازم دارید"],conP:["Write the inquiry here, then send it from your own email. This page has no server, so nothing leaves your device by itself.","پیام را اینجا بنویسید و بعد از ایمیل خودتان بفرستید. این صفحه سرور ندارد و چیزی خودبه‌خود از دستگاه شما خارج نمی‌شود."],
+fName:["Name","نام"],fEmail:["Email","ایمیل"],fCompany:["Company or website (optional)","شرکت یا وب‌سایت (اختیاری)"],fType:["Project type","نوع پروژه"],fBudget:["Budget band","بازهٔ بودجه"],fMsg:["What should it do, and for whom?","چه کاری انجام دهد و برای چه کسانی؟"],fHp:["Leave this field empty","این قسمت را خالی بگذارید"],choose:["Choose one","انتخاب کنید"],unsure:["Not sure yet","هنوز مشخص نیست"],under:["Under {x}","کمتر از {x}"],over:["Over {x}","بیشتر از {x}"],betw:["{a} to {b}","{a} تا {b}"],save:["Save inquiry","ذخیرهٔ پیام"],
+eName:["Enter your name (at least 2 characters).","نام خود را بنویسید (دست‌کم ۲ نویسه)."],eEmail:["Enter an email address like name@company.com.","ایمیل را به شکل name@company.com بنویسید."],eType:["Choose a project type.","نوع پروژه را انتخاب کنید."],eMessage:["Describe the project in at least 20 characters.","پروژه را در دست‌کم ۲۰ نویسه توضیح دهید."],
+attached:["Brief attached: {x}","شرح پیوست شد: {x}"],remove:["Remove","حذف"],
+saved:["Saved on this device. It has not been sent yet.","روی همین دستگاه ذخیره شد. هنوز ارسال نشده است."],replay:["You already saved this exact inquiry, so no second copy was made.","همین پیام قبلاً ذخیره شده بود و نسخهٔ دوم ساخته نشد."],limited:["Too many attempts. Try again in {x} seconds.","تلاش‌ها زیاد بود. {x} ثانیهٔ دیگر دوباره امتحان کنید."],spam:["This looks like an automated submission, so it was refused.","این ارسال خودکار به نظر رسید و پذیرفته نشد."],fixErr:["Check the marked fields.","قسمت‌های مشخص‌شده را بررسی کنید."],
+copyMail:["Copy formatted email","کپی متن ایمیل"],mail:["Open in email app","باز کردن در برنامهٔ ایمیل"],dlInq:["Download JSON brief","دانلود JSON"],del:["Delete draft","حذف پیش‌نویس"],drafts:["Saved drafts ({n})","پیش‌نویس‌ها ({n})"],noDrafts:["Inquiries you save will appear here.","پیام‌هایی که ذخیره کنید اینجا می‌آیند."],
+copyMe:["Copy email address","کپی نشانی ایمیل"],noMail:["A public email address has not been added yet. You can save your inquiry and add the recipient yourself.","هنوز ایمیل عمومی اضافه نشده است. می‌توانید پیام را ذخیره کنید و گیرنده را خودتان بنویسید."],tz:["Working hours: {x}","ساعت کاری: {x}"],foot2:["No cookies, no trackers, no external scripts.","بدون کوکی، ردیاب و اسکریپت بیرونی."],
+copied:["Copied to clipboard","کپی شد"],copyFail:["Your browser blocked copying. Use download instead.","مرورگر اجازهٔ کپی نداد. از دانلود استفاده کنید."],downloaded:["File downloaded","فایل دانلود شد"],attachedT:["Brief attached to your inquiry","شرح پروژه به پیام پیوست شد"],deleted:["Draft deleted","پیش‌نویس حذف شد"],resetDone:["Local data cleared","داده‌های این دستگاه پاک شد"],
+palPh:["Type a project, section, or command","نام پروژه، بخش یا فرمان را بنویسید"],palNone:["Nothing found. Try a project name or \"theme\".","چیزی پیدا نشد. نام پروژه یا «تیره» را امتحان کنید."],gCase:["Case study","شرح پروژه"],gDemo:["Live demo","دموی زنده"],gSec:["Section","بخش"],gFil:["Filter","فیلتر"],gAct:["Action","فرمان"],results:["Results","نتیجه‌ها"],
+aEst:["Open Estimator","باز کردن برآورد"],aInsp:["Open Inspector","باز کردن بازرس سامانه"],aLang:["Switch Language EN/FA","تغییر زبان فارسی و انگلیسی"],aDark:["Toggle Dark Mode","تغییر حالت تیره"],aMail:["Copy Contact Email","کپی ایمیل تماس"],aReset:["Reset Local Data","پاک کردن داده‌های این دستگاه"],
+insp:["Open the system and security inspector","باز کردن بازرس سامانه و امنیت"],inspS:["Inspector","بازرس"],inspT:["System and security inspector","بازرس سامانه و امنیت"],t1:["API trace","ردیابی API"],t2:["Failure drills","آزمایش خطا"],t3:["Before and after","قبل و بعد"],t4:["Self-audit","بررسی خودکار"],
+trP:["These calls are simulated in your browser. The rules are real code, and the latency is an example value.","این درخواست‌ها در مرورگر شبیه‌سازی می‌شوند. قوانین کد واقعی‌اند و زمان پاسخ عددی نمونه است."],clearLog:["Clear trace","پاک کردن ردیابی"],noLog:["No calls yet. Change a filter or the estimator.","هنوز درخواستی نیست. فیلتر یا برآورد را تغییر دهید."],replayed:["Replayed","تکراری"],req:["Request","درخواست"],res:["Response","پاسخ"],ms:["{x} ms","{x} میلی‌ثانیه"],
+drP:["Each drill sends a request through the same checks the contact form uses, with separate storage, so your drafts are not touched.","هر آزمایش درخواستی را از همان بررسی‌های فرم تماس عبور می‌دهد، با حافظهٔ جدا؛ پیش‌نویس‌های شما دست نمی‌خورند."],run:["Run drill","اجرای آزمایش"],
+d409:["Idempotency collision","تداخل کلید یکتا"],d409p:["Sends two different inquiries with one Idempotency-Key.","دو پیام متفاوت را با یک Idempotency-Key می‌فرستد."],d422:["Invalid project brief","شرح پروژهٔ نامعتبر"],d422p:["Sends a brief with a bad email and an empty message.","پیامی با ایمیل نادرست و متن خالی می‌فرستد."],d429:["Contact form rate limit","سقف ارسال فرم تماس"],d429p:["Sends requests until the token bucket is empty.","آن‌قدر درخواست می‌فرستد تا سهمیه تمام شود."],d403:["Spam trap","تلهٔ هرزنامه"],d403p:["Fills the hidden field that only bots can see.","قسمت پنهانی را پر می‌کند که فقط ربات‌ها می‌بینند."],
+retry:["Retry-After: {x} s","Retry-After: {x} ثانیه"],ready:["The limit has reset. You can send again.","سهمیه تازه شد. دوباره می‌توانید بفرستید."],
+m409:["This key was already used with a different payload.","این کلید قبلاً با محتوای دیگری استفاده شده است."],m422:["Some fields are not valid.","بعضی قسمت‌ها معتبر نیستند."],m429:["Too many requests.","تعداد درخواست‌ها زیاد است."],m403:["The hidden field was filled in.","قسمت پنهان پر شده بود."],m201:["Draft saved locally.","پیش‌نویس روی دستگاه ذخیره شد."],m200:["Idempotent replay. The first result is returned.","ارسال تکراری. همان نتیجهٔ اول برگشت."],
+before:["Before","قبل"],after:["After","بعد"],df1:["Search and inquiry text shown as HTML","نمایش متن جستجو و پیام به‌صورت HTML"],df1p:["Text typed by a visitor could run as code. Now it is always shown as plain text.","متن کاربر می‌توانست مثل کد اجرا شود. حالا همیشه متن ساده است."],df2:["Double-click sends the form twice","دو کلیک، دو ارسال"],df2p:["The same content always gives the same key, so a repeat returns the first result.","محتوای یکسان همیشه کلید یکسان می‌سازد؛ تکرار همان نتیجهٔ اول را برمی‌گرداند."],df3:["Fixed text breaks right-to-left layout","متن ثابت، چیدمان راست‌به‌چپ را خراب می‌کند"],df3p:["Language, direction, font, and text now change together.","زبان، جهت، فونت و متن با هم عوض می‌شوند."],
+auP:["These checks run on this page each time you open this tab.","این بررسی‌ها هر بار که این زبانه را باز کنید روی همین صفحه اجرا می‌شوند."],rerun:["Run again","اجرای دوباره"],pass:["Pass","قبول"],fail:["Fail","رد"],info:["Info","اطلاع"],
+au1:["Unnamed interactive controls","دکمه و ورودی بدون نام"],au1d:["{n} unnamed of {m} controls","{n} بی‌نام از {m} مورد"],au2:["Broken images","تصویر خراب"],au2d:["{n} broken of {m} image files, {k} inline drawings","{n} خراب از {m} فایل تصویر، {k} طرح داخلی"],au3:["External scripts and frames","اسکریپت و قاب بیرونی"],au3d:["{n} found","{n} مورد"],au4:["Text contrast, light and dark","تضاد رنگ متن در حالت روشن و تیره"],au4d:["Lowest of {m} colour pairs is {n}:1. The minimum is 4.5:1.","کمترین مقدار میان {m} جفت رنگ {n} به ۱ است. حداقل لازم ۴٫۵ به ۱ است."],au5:["Content Security Policy","سیاست امنیت محتوا (CSP)"],au5n:["Policy not found or too open","سیاست پیدا نشد یا بیش از حد باز است"],au6:["claude:* meta tags","برچسب‌های claude:*"],au7:["Sideways page overflow","بیرون‌زدگی افقی صفحه"],au7d:["{n} px at a width of {m} px","{n} پیکسل در عرض {m} پیکسل"],au8:["Language, direction, and font","زبان، جهت و فونت"],au9:["Duplicate element IDs","شناسهٔ تکراری"],au10:["Search engine setting","تنظیم موتور جستجو"],au11:["Largest content painted","زمان نمایش محتوای اصلی"],au11n:["Not reported by this browser","این مرورگر گزارش نمی‌دهد"],au12:["Local storage used","حافظهٔ محلی مصرف‌شده"],bytes:["{n} bytes","{n} بایت"],
+reset:["Reset demo data","پاک کردن داده‌های دمو"],resetSure:["Click again to erase drafts and settings","برای پاک شدن پیش‌نویس‌ها و تنظیمات دوباره بزنید"],
+tr1:["Language and theme","زبان و حالت نمایش"],tr1p:["Switch between English and Persian, or light and dark. Your filters and drafts stay as they are.","فارسی و انگلیسی یا روشن و تیره را عوض کنید. فیلترها و پیش‌نویس‌ها سر جایشان می‌مانند."],tr2:["Demos and case studies","دموها و شرح پروژه‌ها"],tr2p:["Filter by business domain, then open a case study for the decisions behind it.","بر اساس حوزه فیلتر کنید و برای دیدن تصمیم‌های فنی، شرح پروژه را باز کنید."],tr3:["Scope estimator","برآورد دامنهٔ کار"],tr3p:["Choose the parts you need and take away a written planning brief.","بخش‌های لازم را انتخاب کنید و یک شرح مکتوب بگیرید."],tr4:["Inspector","بازرس سامانه"],tr4p:["Read the API trace, run the 409, 422, 429, and 403 drills, and audit this page live.","ردیابی API را ببینید، خطاهای 409، 422، 429 و 403 را اجرا کنید و همین صفحه را زنده بررسی کنید."],done:["Done","پایان"],skipT:["Skip tour","رد کردن"],
+bTitle:["PROJECT BRIEF","شرح پروژه"],ref:["Reference project","پروژهٔ مرجع"],date:["Date","تاریخ"],subj:["Project inquiry from {x}","درخواست پروژه از طرف {x}"],
+};
+const CAPS = [
+ { t:["Booking, scheduling, and reservation engines","سامانهٔ رزرو و نوبت‌دهی"], p:["For clinics, stays, and services where a double booking costs real money.","برای کلینیک، اقامتگاه و خدماتی که رزرو دوباره برایشان ضرر واقعی است."], l:[["Guards against simultaneous bookings","جلوگیری از رزرو هم‌زمان"],["Timezone-safe dates","تاریخ درست در هر منطقهٔ زمانی"],["Calendar file export (.ics)","خروجی فایل تقویم (.ics)"],["Multi-step flows people finish","مسیر چندمرحله‌ای که کاربر تا آخر می‌رود"]], x:["villa","aurelia"] },
+ { t:["B2B commerce, tiered pricing, and ERP sync","فروش B2B، قیمت پلکانی و اتصال ERP"], p:["For sellers whose stock and prices live in more than one system.","برای فروشنده‌ای که موجودی و قیمتش در چند سامانه است."], l:[["Fast order tables","جدول سفارش سریع"],["Webhooks that are safe to repeat","وب‌هوکی که تکرارش بی‌خطر است"],["Retry queues for outages","صف تلاش دوباره هنگام قطعی"],["Invoice engines","موتور صدور فاکتور"]], x:["omnisync","meridian"] },
+ { t:["Operational dashboards and internal tools","داشبورد عملیاتی و ابزار داخلی"], p:["For teams who spend the whole day in one screen.","برای تیمی که تمام روز با یک صفحه کار می‌کند."], l:[["Live state you can trust","وضعیت زنده و قابل اعتماد"],["Keyboard-first workflows","کار سریع با صفحه‌کلید"],["Printable reports","گزارش قابل چاپ"],["CSV and JSON pipelines","ورود و خروج CSV و JSON"]], x:["admetrics","estima"] },
+ { t:["Bilingual EN/FA interfaces and technical audits","رابط دوزبانه و بررسی فنی"], p:["For products entering a second market, or apps that need a careful repair.","برای محصولی که وارد بازار دوم می‌شود یا برنامه‌ای که تعمیر دقیق می‌خواهد."], l:[["Equal quality in RTL and LTR","کیفیت یکسان در راست‌چین و چپ‌چین"],["Performance work","بهبود سرعت"],["Accessibility against WCAG 2.2 AA","دسترس‌پذیری بر اساس WCAG 2.2 AA"],["Bug diagnosis with a written cause","یافتن ایراد با شرح مکتوب علت"]], x:["aurelia","music"] }];
+const PROC = [
+ [["Scope and risk audit","بررسی دامنه و ریسک"],["We agree on what is in, what is out, and what could go wrong. You get it in writing.","مشخص می‌کنیم چه چیزی داخل کار است، چه چیزی نیست و چه خطری دارد. همه را مکتوب می‌گیرید."]],
+ [["Interactive prototype","پیش‌نمونهٔ تعاملی"],["You click through the main flow with sample data before the full build starts.","پیش از شروع ساخت کامل، مسیر اصلی را با دادهٔ نمونه امتحان می‌کنید."]],
+ [["Production build and edge-case testing","ساخت نهایی و آزمایش حالت‌های خاص"],["The real back end, plus tests for conflicts, retries, bad input, and slow networks.","سرور واقعی به‌همراه آزمون تداخل، تلاش دوباره، ورودی نادرست و اینترنت کند."]],
+ [["Handover, docs, and support","تحویل، مستندات و پشتیبانی"],["Code, setup notes, and a walkthrough. The support period is agreed in the scope.","کد، راهنمای راه‌اندازی و جلسهٔ معرفی. مدت پشتیبانی در دامنهٔ کار توافق می‌شود."]]];
+const FAQ = [
+ [["How do we work across timezones?","با اختلاف ساعت چطور کار می‌کنیم؟"],["Mostly in writing, with short recorded demos and calls when a decision needs one. My working timezone is listed beside the contact form.","بیشتر مکتوب، با ویدیوهای کوتاه و تماس برای تصمیم‌هایی که گفتگو لازم دارند. منطقهٔ زمانی من کنار فرم تماس آمده است."]],
+ [["Who owns the source code?","مالک کد کیست؟"],["Ownership is written into the agreement before work starts. The usual arrangement is that the code for your project becomes yours once it is paid for.","مالکیت پیش از شروع کار در قرارداد نوشته می‌شود. روال معمول این است که کد پروژه پس از پرداخت متعلق به شماست."]],
+ [["Are these demos connected to real servers?","این دموها به سرور واقعی وصل‌اند؟"],["No. They run in the browser with sample data. The OmniSync and Villa Booking repositories also include Laravel back-end code. Your production build would have its own server, database, and access control.","نه. در مرورگر و با دادهٔ نمونه اجرا می‌شوند. مخزن آمنی‌سینک و رزرو ویلا کد سرور Laravel هم دارد. نسخهٔ نهایی شما سرور، پایگاه داده و کنترل دسترسی خودش را خواهد داشت."]],
+ [["How accurate is the estimate?","برآورد چقدر دقیق است؟"],["It is a starting point for planning. A firm quote comes after the scope and risk audit, when the unknowns are listed.","نقطهٔ شروعی برای برنامه‌ریزی است. قیمت قطعی پس از بررسی دامنه و ریسک داده می‌شود."]],
+ [["Do you take on bug fixes in an existing app?","رفع ایراد برنامهٔ موجود را هم می‌پذیرید؟"],["Yes. It starts with a short audit that names the cause, then you decide which fixes to go ahead with.","بله. کار با بررسی کوتاهی شروع می‌شود که علت را مشخص می‌کند و بعد شما تصمیم می‌گیرید کدام موارد اصلاح شوند."]],
+ [["What does bilingual support include?","پشتیبانی دوزبانه شامل چیست؟"],["Text, layout direction, fonts, digits, dates, currency, and error messages. Switching language keeps your work in place, as it does on this page.","متن، جهت صفحه، فونت، رقم، تاریخ، واحد پول و پیام خطا. تغییر زبان کار شما را پاک نمی‌کند، درست مثل همین صفحه."]]];
+const DIFFS = [
+["df1","df1p",
+`results.innerHTML =
+  "<p>No match for " + query + "</p>";`,
+`const escapeHtml = (s) =>
+  String(s).replace(/[&<>"'\`]/g,
+    (c) => "&#" + c.charCodeAt(0) + ";");
+
+message.textContent = query;
+card.innerHTML = html\`<h3>\${title}</h3>\`;
+// html\`\` runs escapeHtml on every value`],
+["df2","df2p",
+`form.onsubmit = () => {
+  drafts.push(readForm());
+  save(drafts);
+};`,
+`const key = "inq_" + hash(stable(payload));
+const first = store.get(key);
+
+if (first)
+  return first.hash === hash(stable(payload))
+    ? { status: 200, replayed: true }
+    : { status: 409 };
+
+store.set(key, payload);
+return { status: 201 };`],
+["df3","df3p",
+`button.textContent = "Save inquiry";
+card.style.marginLeft = "20px";`,
+`root.lang = lang;
+root.dir = lang === "fa" ? "rtl" : "ltr";
+button.textContent = t("save");
+
+/* CSS */
+html[lang="fa"] { --sans: "Vazirmatn", … }
+.card { margin-inline-start: 20px; }`]];
+/* ── helpers ── */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const root = document.documentElement;
+const escapeHtml = s => String(s).replace(/[&<>"'`]/g, c => "&#" + c.charCodeAt(0) + ";");
+class Safe { constructor(s) { this.s = s; } }
+const ren = v => v instanceof Safe ? v.s : Array.isArray(v) ? v.map(ren).join("") : v == null || v === false ? "" : escapeHtml(v);
+/* Every value placed in an html`` template is escaped unless it is itself an html`` result. */
+const html = (st, ...v) => new Safe(st.reduce((o, p, i) => o + p + (i < v.length ? ren(v[i]) : ""), ""));
+function put(el, x) { // re-render and keep keyboard focus on the same control
+  const a = document.activeElement, k = el.contains(a) && a !== el ? a.dataset.k : null;
+  el.innerHTML = ren(x);
+  if (k) $(`[data-k="${k}"]`, el)?.focus({ preventScroll: true });
+}
+const ICON = { x:"M6 6l12 12M18 6 6 18", ext:"M8 16 17 7M9 7h8v8", plus:"M12 5v14M5 12h14", grid:"M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z", list:"M4 6h16M4 12h16M4 18h16", prev:"M14 6l-6 6 6 6", next:"M10 6l6 6-6 6", copy:"M9 9h11v11H9zM15 9V4H4v11h5" };
+const icon = (n, c = "") => html`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n]}"/></svg>`;
+
+/* ── state ── */
+const KEY = "portfolio.v1";
+const fresh = () => ({ lang: "en", theme: "light", domain: "all", q: "", lf: "all", view: "grid", notice: true, chip: true, est: { step: 1, type: "booking", mods: ["fa"], time: "std", ref: "" }, att: null, form: {}, drafts: [] });
+let S = fresh();
+try {
+  const p = JSON.parse(localStorage.getItem(KEY) || "null");
+  if (p && typeof p === "object") S = { ...S, ...p, est: { ...S.est, ...p.est } };
+} catch { /* storage blocked or damaged: start clean */ }
+const okEst = e => !!(e && ESTIMATE.types[e.type] && ESTIMATE.times[e.time] && Array.isArray(e.mods));
+const askedLang = new URLSearchParams(location.search).get("lang"); // ?lang=fa opens the Persian version
+if (["en", "fa"].includes(askedLang)) S.lang = askedLang;
+if (!["en", "fa"].includes(S.lang)) S.lang = "en";
+if (S.theme !== "dark") S.theme = "light";
+if (!okEst(S.est)) S.est = fresh().est;
+if (!okEst(S.att)) S.att = null;
+if (!Array.isArray(S.drafts)) S.drafts = [];
+if (S.domain !== "all" && !DOMAINS[S.domain]) S.domain = "all";
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* private mode */ } };
+
+/* ── language ── */
+const fa = () => S.lang === "fa";
+const L = o => Array.isArray(o) ? o[fa() ? 1 : 0] : o[S.lang];
+const t = (k, v) => L(T[k]).replace(/\{(\w+)\}/g, (_, n) => v?.[n] ?? "");
+const num = (n, o) => new Intl.NumberFormat(fa() ? "fa-IR" : "en-US", o).format(n);
+function money(cents) {
+  if (!fa()) return "$" + num(Math.round(cents / 100));
+  const toman = Math.round(cents * ESTIMATE.tomanPerUsd / 100);
+  if (toman >= 1e9) return num(Math.round(toman / 1e7) / 100) + " میلیارد تومان";
+  return num(Math.round(toman / 1e6)) + " میلیون تومان";
+}
+const when = ts => new Intl.DateTimeFormat(fa() ? "fa-IR" : "en-US", { dateStyle: "medium", timeStyle: "short" }).format(ts);
+
+/* ── copy, download, toast ── */
+const topLayer = () => $$("dialog[open]").pop() || document.body;
+const toastEl = $("#toast"); let toastT;
+function toast(msg) {
+  const el = toastEl; topLayer().append(el);
+  el.textContent = ""; clearTimeout(toastT);
+  requestAnimationFrame(() => { el.textContent = msg; el.classList.add("on"); });
+  toastT = setTimeout(() => el.classList.remove("on"), 3200);
+}
+async function copy(text) {
+  let ok = false;
+  try { await navigator.clipboard.writeText(text); ok = true; }
+  catch {
+    const a = document.createElement("textarea"), f = document.activeElement;
+    a.value = text; a.setAttribute("aria-label", t("copied")); a.style.cssText = "position:fixed;opacity:0";
+    topLayer().append(a); a.select();
+    try { ok = document.execCommand("copy"); } catch { /* reported below */ }
+    a.remove(); f?.focus?.({ preventScroll: true });
+  }
+  toast(t(ok ? "copied" : "copyFail"));
+}
+function download(name, text, type) {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name; a.hidden = true; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000); toast(t("downloaded"));
+}
+
+/* ── simulated API ── */
+const stable = o => Array.isArray(o) ? "[" + o.map(stable).join() + "]" : o && typeof o === "object" ? "{" + Object.keys(o).sort().map(k => JSON.stringify(k) + ":" + stable(o[k])).join() + "}" : JSON.stringify(o ?? null);
+function hash(s) { // two FNV-1a passes, enough to spot an identical payload
+  let a = 0x811c9dc5, b = 0x9e3779b9;
+  for (let i = 0; i < s.length; i++) { a = Math.imul(a ^ s.charCodeAt(i), 16777619); b = Math.imul(b ^ s.charCodeAt(s.length - 1 - i), 16777619); }
+  return (a >>> 0).toString(16).padStart(8, "0") + (b >>> 0).toString(16).padStart(8, "0");
+}
+const LOG = []; let logN = 0;
+function trace(method, path, status, req, res, key, replayed) {
+  LOG.unshift({ id: ++logN, method, path, status, req, res, key, replayed, ms: 18 + parseInt(hash(path + logN).slice(0, 4), 16) % 90 });
+  LOG.length = Math.min(LOG.length, 60);
+  if ($("#insp").open && inspTab === 0) renderInsp();
+}
+const loc = o => Array.isArray(o) ? o.map(loc) : o && typeof o === "object" ? (o.$t ? t(o.$t, o.v) : Object.fromEntries(Object.entries(o).map(([k, v]) => [k, loc(v)]))) : o;
+function bucket(cap, refillMs) {
+  let tokens = cap, last = Date.now();
+  const fill = () => { const n = Math.floor((Date.now() - last) / refillMs); if (n > 0) { tokens = Math.min(cap, tokens + n); last += n * refillMs; } };
+  const wait = () => { fill(); return tokens > 0 ? 0 : Math.max(1, Math.ceil((last + refillMs - Date.now()) / 1000)); };
+  return { wait, take() { const w = wait(); if (w) return w; if (tokens === cap) last = Date.now(); tokens--; return 0; } };
+}
+const RULES = {
+  name: v => (v || "").trim().length < 2 && "eName",
+  email: v => !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((v || "").trim()) && "eEmail",
+  type: v => !Object.hasOwn(ESTIMATE.types, v || "") && "eType",
+  message: v => (v || "").trim().length < 20 && "eMessage"
+};
+const validate = b => Object.keys(RULES).map(f => [f, RULES[f](b[f])]).filter(e => e[1]);
+/* One endpoint for the real form and for the drills. */
+function postInquiry(body, key, store, limit) {
+  const run = () => {
+    if (body.website_confirm) return { status: 403, res: { error: "forbidden", message: { $t: "m403" } } };
+    const w = limit.take();
+    if (w) return { status: 429, wait: w, res: { error: "rate_limited", retry_after: w, message: { $t: "m429" } } };
+    const bad = validate(body);
+    if (bad.length) return { status: 422, bad, res: { error: "validation_failed", message: { $t: "m422" }, errors: bad.map(([f, m]) => ({ pointer: "/" + f, detail: { $t: m } })) } };
+    const h = hash(stable(body)), first = store.get(key);
+    if (first) return first.hash === h ? { status: 200, replayed: true, id: first.id, res: { id: first.id, replayed: true, message: { $t: "m200" } } } : { status: 409, res: { error: "idempotency_conflict", message: { $t: "m409" } } };
+    const id = "inq_" + h.slice(0, 8);
+    store.set(key, { id, key, hash: h, body, at: Date.now() });
+    return { status: 201, id, res: { id, status: "draft", message: { $t: "m201" } } };
   };
-  btn.addEventListener('click', () => { fa = !fa; history.replaceState(null, '', fa ? '?lang=fa' : location.pathname); apply(); });
-  apply();
-})();
+  const r = run();
+  trace("POST", "/api/v1/inquiries", r.status, body, r.res, key, r.replayed);
+  return r;
+}
+const draftStore = { get: k => S.drafts.find(d => d.key === k), set: (k, v) => { S.drafts.unshift(v); save(); } };
+const formLimit = bucket(5, 12000), drillLimit = bucket(3, 15000);
+
+/* ── project drawings ── */
+const P = (c, d) => html`<path class="${c}" d="${d}"/>`;
+const R = (c, x, y, w, h) => html`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
+const C = (c, x, y, r) => html`<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`;
+const seq = (n, f) => Array.from({ length: n }, (_, i) => f(i));
+const PLATES = {
+  aurelia: () => [seq(5, i => { const x = 50 + i * 62, y = [112, 92, 78, 92, 112][i]; return [P(i === 2 ? "s" : "f", `M${x} 186V${y}a26 26 0 0 1 52 0V186z`), P("m", `M${x + 26} ${y - 26}V186`)]; }), P("l", "M30 186H370"), P("m", "M50 206H350M50 202v8M350 202v8"), seq(5, i => C(i < 3 ? "a" : "f", 76 + i * 62, 206, 5))],
+  admetrics: () => [seq(12, i => { const v = [44, 58, 52, 70, 84, 78, 98, 112, 134, 146, 60, 48][i]; return R(i === 8 || i === 9 ? "w" : i > 9 ? "s" : "f", 48 + i * 26, 196 - v, 16, v); }), P("d", "M34 76H366"), P("l", "M34 196H366M34 196V34"), P("m", "M264 62l12-18 12 18"), P("w", "M262 34h28")],
+  omnisync: () => [seq(4, i => [R("f", 40, 50 + i * 36, 84, 28), C(i === 1 ? "a" : "l", 54, 64 + i * 36, 3), P("m", `M68 ${64 + i * 36}h42`), R("f", 276, 50 + i * 36, 84, 28), C(i === 1 ? "a" : "l", 290, 64 + i * 36, 3), P("m", `M304 ${64 + i * 36}h42`)]), P("l", "M124 64H276M124 172H276"), P("d", "M124 118H276"), seq(4, i => R(i === 3 ? "a" : "s", 138 + i * 22, 110, 14, 16)), P("l", "M268 58l8 6-8 6M132 166l-8 6 8 6"), P("w", "M240 106v24")],
+  estima: () => [P("f", "M38 160V132c4-12 24-16 54-20 26-30 48-42 96-42 44 0 62 14 88 42 40 2 72 10 80 26v22z"), P("s", "M126 112c18-22 34-30 62-30v66h-58c-8-10-8-24-4-36z"), P("l", "M198 82c32 0 46 10 64 30h-64zM198 112v36h62c6-8 6-26 2-36M136 118h14M206 122h14"), C("f", 104, 162, 24), C("m", 104, 162, 11), C("f", 298, 162, 24), C("m", 298, 162, 11), P("l", "M24 187H376"), P("m", "M126 44H188M126 40v8M188 40v8M157 44V78"), C("a", 157, 104, 4), P("m", "M104 206H298M104 202v8M298 202v8")],
+  villa: () => [P("f", "M70 140V84L146 46l76 38v56z"), P("l", "M56 91 146 46l90 45M36 140H364"), R("s", 126, 102, 38, 38), R("f", 84, 96, 28, 24), R("f", 180, 96, 28, 24), P("m", "M98 96v24M194 96v24"), P("s", "M250 140h96v14h-96z"), P("m", "M258 148q8-5 16 0t16 0 16 0 16 0"), P("l", "M318 140v-40M318 100c-16-10-24-2-28 6M318 100c16-10 24-2 28 6M318 100c-2-14-12-16-20-14"), seq(9, i => P("m", `M${60 + i * 35} 172v44`)), R("a", 95, 176, 105, 14), R("w", 165, 198, 105, 14), P("w", "M280 200l10 10M290 200l-10 10")],
+  music: () => [seq(46, i => { const v = 10 + Math.abs(Math.sin(i * .62) * 40 + Math.sin(i * .23 + 1) * 30); return P(i < 19 ? "a" : "l", `M${42 + i * 7} ${104 - v}V${104 + v}`); }), P("m", "M174 18V190"), C("a", 174, 18, 4), R("f", 42, 194, 316, 28), P("a", "M56 201v14l11-7z"), P("m", "M84 208H340"), P("a", "M84 208H174"), C("f", 174, 208, 5)],
+  meridian: () => [seq(5, r => seq(8, c => R([10, 11, 12, 19, 20, 27, 5].includes(r * 8 + c) ? "s" : r * 8 + c === 18 ? "a" : "f", 40 + c * 30, 60 + r * 28, 30, 28))), P("l", "M40 60H280M40 46H280"), P("f", "M312 60h48v140h-48z"), P("s", "M312 116h48v84h-48z"), P("m", "M312 144h48M312 172h48"), P("d", "M304 88h64"), P("l", "M306 206h60M312 200v10M336 200v10M360 200v10")]
+};
+const drawing = id => html`<svg viewBox="0 0 400 230" aria-hidden="true" focusable="false">${(PLATES[id] || PLATES.meridian)()}</svg>`;
+const plate = p => html`<div class="plate" data-plate="${p.id}">${p.image ? html`<img src="${p.image}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover">` : drawing(p.id)}</div>`;
+document.addEventListener("error", e => { const b = e.target.tagName === "IMG" && e.target.closest("[data-plate]"); if (b) put(b, drawing(b.dataset.plate)); }, true);
+
+/* ── projects ── */
+const byId = id => PROJECTS.find(p => p.id === id);
+const demoUrl = p => (fa() && p.urlFa) || p.url;
+const langLabel = p => p.languages.length > 1 ? t("bil") : p.languages[0] === "fa" ? t("per") : "EN";
+const status = p => html`<span class="st ${p.url ? "live" : "wip"}">${t(p.url ? "live" : "wip")}</span>`;
+const demoBtn = (p, k, cls = "sm") => p.url
+  ? html`<a class="btn ${cls}" data-k="${k}" href="${demoUrl(p)}" target="_blank" rel="noopener">${t("open")} ${icon("ext")}<span class="sr">${L(p.title)}, ${t("newTab")}</span></a>`
+  : html`<button type="button" class="btn ${cls}" data-k="${k}" aria-disabled="true" title="${t("soonTip")}" data-a="soon">${t("soon")}<span class="sr">: ${L(p.title)}. ${t("soonTip")}</span></button>`;
+const norm = s => s.toLowerCase().replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/\u200c/g, " ").trim();
+function filtered() {
+  const q = norm(S.q).split(/\s+/).filter(Boolean);
+  return PROJECTS.filter(p => {
+    if (S.domain !== "all" && p.domain !== S.domain) return false;
+    if (S.lf === "bi" && p.languages.length < 2) return false;
+    if (S.lf === "fa" && !p.languages.includes("fa")) return false;
+    const hay = norm(["en", "fa"].map(l => [p.title[l], p.kind[l], p.problem[l], DOMAINS[p.domain][l], ...p.tags[l]].join(" ")).join(" ") + " " + p.stack);
+    return q.every(w => hay.includes(w));
+  });
+}
+function renderWork(log) {
+  put($("#pills"), [["all", t("all")], ...Object.keys(DOMAINS).map(d => [d, L(DOMAINS[d])])].map(([k, l]) => html`<button type="button" class="pill" data-k="d-${k}" data-a="domain" data-v="${k}" aria-pressed="${S.domain === k}">${l}</button>`));
+  put($("#lf"), [["all", "allLang"], ["bi", "bil"], ["fa", "per"]].map(([v, k]) => html`<option value="${v}">${t(k)}</option>`)); $("#lf").value = S.lf;
+  put($("#view"), ["grid", "list"].map(v => html`<button type="button" data-k="v-${v}" data-a="view" data-v="${v}" aria-pressed="${S.view === v}">${icon(v)}${t(v)}</button>`));
+  if ($("#q").value !== S.q) $("#q").value = S.q;
+  const r = filtered();
+  $("#count").textContent = t("count", { n: num(r.length), m: num(PROJECTS.length) });
+  $("#cards").className = "cards" + (S.view === "list" ? " list" : "");
+  put($("#cards"), r.length ? r.map((p, i) => html`<article class="card${i === 0 && r.length > 3 ? " feat" : ""}" data-card="${p.id}">${plate(p)}<div class="b"><div class="c1"><div class="meta">${status(p)}<span class="muted">${langLabel(p)}</span></div><h3><button type="button" data-k="t-${p.id}" data-a="case" data-v="${p.id}">${L(p.title)}</button></h3><span class="lab">${L(p.kind)}</span></div><p>${L(p.problem)}</p><ul class="tags">${L(p.tags).map(x => html`<li>${x}</li>`)}</ul><div class="go"><button type="button" class="btn sm" data-k="c-${p.id}" data-a="case" data-v="${p.id}">${t("read")}<span class="sr">: ${L(p.title)}</span></button>${demoBtn(p, "o-" + p.id)}</div></div></article>`)
+    : html`<div class="empty"><p>${t("none")}</p><button type="button" class="btn sm" data-a="clear">${t("clear")}</button></div>`);
+  if (log) logFilter(r);
+}
+let logT; const logFilter = r => { clearTimeout(logT); logT = setTimeout(() => trace("GET", "/api/v1/portfolio/projects", 200, { domain: S.domain, q: S.q, language: S.lf }, { total: r.length, items: r.map(p => ({ id: p.id, status: p.url ? "live" : "in_progress" })) }), 300); };
+
+let caseId = null, plateId = PROJECTS[0].id;
+function renderCase(top) {
+  const p = byId(caseId); if (!p) return;
+  const el = $("#case"), y = top ? 0 : $(".db", el)?.scrollTop || 0, sec = (h, b) => html`<section><h3>${h}</h3>${b}</section>`, ul = a => html`<ul>${a.map(x => html`<li>${x}</li>`)}</ul>`;
+  el.setAttribute("aria-label", L(p.title));
+  put(el, html`<div class="dh"><span class="t lab">${L(DOMAINS[p.domain])}</span>${langSeg("c")}<button type="button" class="ib" data-k="prev" data-a="step" data-v="-1" aria-label="${t("prev")}">${icon(fa() ? "next" : "prev")}</button><button type="button" class="ib" data-k="next" data-a="step" data-v="1" aria-label="${t("next")}">${icon(fa() ? "prev" : "next")}</button><button type="button" class="ib" data-k="x" data-a="close" aria-label="${t("close")}">${icon("x")}</button></div>
+  <div class="db case" tabindex="0" role="region" aria-label="${L(p.title)}">${plate(p)}<div class="in2"><div class="c1"><div class="meta">${status(p)}<span class="muted">${langLabel(p)}</span></div><h2>${L(p.title)}</h2><p class="muted">${L(p.kind)}</p></div>
+  ${sec(t("cCh"), html`<p>${L(p.challenge)}</p>`)}${sec(t("cAr"), ul(L(p.arch)))}${sec(t(p.url ? "cEd" : "cEdW"), ul(L(p.edge)))}${sec(t(p.url ? "cFe" : "cFeW"), ul(L(p.features)))}${sec(t("cSt"), html`<p class="ltr" style="text-align:${fa() ? "right" : "left"}">${p.stack}</p>`)}</div></div>
+  <div class="df"><button type="button" class="btn pri sm" data-k="sim" data-a="similar" data-v="${p.id}">${t("similar")}</button>${p.url ? [demoBtn(p, "demo"), html`<button type="button" class="btn sm" data-k="cp" data-a="copyDemo" data-v="${p.id}">${t("copyDemo")}</button>`] : html`<button type="button" class="btn sm" data-k="walk" data-a="walk" data-v="${p.id}">${t("walk")}</button>`}${p.repo && html`<a class="btn sm" data-k="src" href="${p.repo}" target="_blank" rel="noopener">${t("source")}<span class="sr"> ${t("newTab")}</span></a>`}</div>`);
+  $(".db", el).scrollTop = y;
+}
+const langSeg = k => html`<div class="seg" role="group" aria-label="${t("language")}">${["en", "fa"].map(l => html`<button type="button" data-k="${k}-${l}" data-a="lang" data-v="${l}" aria-label="${t(l === "en" ? "toEn" : "toFa")}" aria-pressed="${S.lang === l}">${l.toUpperCase()}</button>`)}</div>`;
+function openCase(id) {
+  if (!byId(id)) return;
+  caseId = id; renderCase(true);
+  const d = $("#case"); if (!d.open) { d.showModal(); $(".db", d).focus({ preventScroll: true }); }
+  history.replaceState(null, "", "#case-" + id);
+  trace("GET", "/api/v1/portfolio/projects/" + id, 200, null, { id, status: byId(id).url ? "live" : "in_progress" });
+}
+
+/* ── hero, capabilities, process, contact links ── */
+function renderHero() {
+  const live = PROJECTS.filter(p => p.url).length, langs = new Set(PROJECTS.flatMap(p => p.languages)).size, doms = new Set(PROJECTS.map(p => p.domain)).size;
+  $("#avail").textContent = L(PROFILE.availability);
+  $("#chip").hidden = !S.chip;
+  put($("#chip"), html`<span>${t("chip")}</span><button type="button" class="link" data-a="tour">${t("chipGo")}</button><button type="button" class="ib" data-a="chip" aria-label="${t("dismiss")}">${icon("x")}</button>`);
+  put($("#index"), [plate(byId(plateId)), html`<ul aria-label="${t("indexLab")}">${PROJECTS.map(p => html`<li><button type="button" data-k="i-${p.id}" data-a="case" data-v="${p.id}" data-pv="${p.id}" class="${p.id === plateId ? "on" : ""}">${L(p.title)}</button></li>`)}</ul>`]);
+  put($("#facts"), [[live, "fLive"], [PROJECTS.length - live, "fWip"], [doms, "fDom"], [langs, "fLang"]].filter(f => f[0]).map(([n, k]) => html`<span class="muted"><b>${num(n)}</b>${t(k)}</span>`));
+}
+function preview(e) {
+  const id = e.target.closest?.("[data-pv]")?.dataset.pv; if (!id || id === plateId) return;
+  plateId = id; $$("[data-pv]").forEach(b => b.classList.toggle("on", b.dataset.pv === id)); $("#index .plate").outerHTML = ren(plate(byId(id)));
+}
+["mouseover", "focusin"].forEach(ev => $("#index").addEventListener(ev, preview));
+function renderStatic() {
+  put($("#caps"), CAPS.map((c, i) => html`<div><h3>${L(c.t)}</h3><p>${L(c.p)}</p><ul class="pt">${c.l.map(x => html`<li>${L(x)}</li>`)}</ul><div class="proof"><span class="muted">${t("proof")}</span>${c.x.map(byId).filter(Boolean).map(p => html`<button type="button" data-k="cap${i}-${p.id}" data-a="case" data-v="${p.id}">${L(p.title)}</button>`)}</div></div>`));
+  put($("#proc"), PROC.map((s, i) => html`<li><span class="num" aria-hidden="true">${num(i + 1)}</span><h3>${L(s[0])}</h3><p>${L(s[1])}</p></li>`));
+  const open = $$("#faq details").map(d => d.open);
+  put($("#faq"), FAQ.map((q, i) => html`<details${open[i] ? new Safe(" open") : ""}><summary>${L(q[0])}${icon("plus", "pl")}</summary><p>${L(q[1])}</p></details>`));
+  put($("#links"), [[PROFILE.github, "GitHub"], [PROFILE.linkedin, "LinkedIn"], [PROFILE.upwork, "Upwork"]].filter(l => l[0]).map(([u, n]) => html`<li><a href="${u}" target="_blank" rel="noopener">${n}${icon("ext")}<span class="sr">${t("newTab")}</span></a></li>`).concat(PROFILE.email ? html`<li><button type="button" data-a="copyMail"><span>${t("copyMe")}</span><span class="ltr muted">${PROFILE.email}</span></button></li>` : []));
+  put($("#reach"), [t("tz", { x: L(PROFILE.timezone) }), !PROFILE.email && html`<br>${t("noMail")}`]);
+  $("#foot").textContent = L(PROFILE.name) + ", " + num(new Date().getFullYear(), { useGrouping: false });
+  if (fa()) $("#foot").textContent = $("#foot").textContent.replace(",", "،");
+}
+
+/* ── estimator (integer cents throughout) ── */
+function calc(e) {
+  const ty = ESTIMATE.types[e.type], tm = ESTIMATE.times[e.time], ms = e.mods.map(m => ESTIMATE.modules[m]).filter(Boolean), scale = e.type === "audit" ? 40 : 100;
+  const cents = Math.round((ty.cents + ms.reduce((s, m) => s + Math.round(m.cents * scale / 100), 0)) * tm.cost / 100);
+  const days = Math.ceil((ty.days + ms.reduce((s, m) => s + Math.ceil(m.days * scale / 100), 0)) * tm.time / 100);
+  const r = (pct, f) => f(cents * pct / 100 / 5000) * 5000, a = Math.max(1, Math.floor(days / 5));
+  return { low: r(85, Math.floor), high: r(125, Math.ceil), weeks: [a, Math.max(a + 1, Math.ceil(days * 13 / 50))] };
+}
+const rangeText = c => t("betw", { a: money(c.low), b: money(c.high) });
+const weeksText = c => t("weeks", { a: num(c.weeks[0]), b: num(c.weeks[1]) });
+const modsText = e => e.mods.length ? e.mods.map(m => L(ESTIMATE.modules[m])).join(fa() ? "، " : ", ") : t("noMod");
+const estRows = e => { const c = calc(e); return [[t("s1"), L(ESTIMATE.types[e.type])], [t("s2"), modsText(e)], [t("s3"), L(ESTIMATE.times[e.time])], [t("win"), weeksText(c)], ...(e.ref && byId(e.ref) ? [[t("ref"), L(byId(e.ref).title)]] : [])]; };
+const briefText = e => [t("bTitle"), ...estRows(e).map(r => r[0] + ": " + r[1]), t("range") + ": " + rangeText(calc(e)), t("rough")].join("\n");
+const briefJson = e => { const c = calc(e); return { type: e.type, modules: e.mods, timeline: e.time, reference_project: e.ref || null, estimate: { currency: "USD", low_cents: c.low, high_cents: c.high, weeks: c.weeks, binding: false } }; };
+function renderEst() {
+  const e = S.est, n = e.step;
+  const opt = (kind, name, map, on) => html`<div class="opt">${Object.keys(map).map(k => html`<label><input type="${kind}" name="${name}" value="${k}" data-k="${name}-${k}"${on(k) ? new Safe(" checked") : ""}><b>${L(map[k])}</b>${map[k].den && html`<small>${fa() ? map[k].dfa : map[k].den}</small>`}</label>`)}</div>`;
+  put($("#wiz"), html`<div class="steps">${[1, 2, 3].map(i => html`<button type="button" data-k="s${i}" data-a="estep" data-v="${i}"${i === n ? new Safe(' aria-current="step"') : ""}>${num(i)}. ${t("s" + i)}</button>`)}</div>
+  <fieldset><legend>${t("l" + n)}</legend>${n === 1 ? opt("radio", "etype", ESTIMATE.types, k => e.type === k) : n === 2 ? opt("checkbox", "emod", ESTIMATE.modules, k => e.mods.includes(k)) : opt("radio", "etime", ESTIMATE.times, k => e.time === k)}</fieldset>
+  <div class="wz">${n > 1 ? html`<button type="button" class="btn" data-k="bk" data-a="estep" data-v="${n - 1}">${t("back")}</button>` : html`<span></span>`}${n < 3 ? html`<button type="button" class="btn pri" data-k="nx" data-a="estep" data-v="${n + 1}">${t("nextS")}</button>` : html`<button type="button" class="btn pri" data-k="nx" data-a="attach">${t("toSum")}</button>`}</div>`);
+  renderSum();
+}
+function renderSum() {
+  const c = calc(S.est);
+  put($("#sum"), html`<div aria-live="polite"><h3 class="lab">${t("range")}</h3><p class="price">${rangeText(c)}</p></div><p class="muted" style="font-size:.875rem">${t("rough")}${fa() && " " + t("rate", { x: num(ESTIMATE.tomanPerUsd) })}</p><dl class="kv">${estRows(S.est).map(r => html`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`)}</dl>
+  <div class="acts">${S.est.step < 3 && html`<button type="button" class="btn sm" data-k="at" data-a="attach">${t("toSum")}</button>`}<button type="button" class="btn sm" data-k="cb" data-a="copyBrief">${t("copyBrief")}</button><button type="button" class="btn sm" data-k="dt" data-a="dlBrief" data-v="txt">${t("dlTxt")}</button><button type="button" class="btn sm" data-k="dj" data-a="dlBrief" data-v="json">${t("dlJson")}</button></div>`);
+}
+let calcT;
+function estChanged() {
+  save(); renderSum(); clearTimeout(calcT);
+  calcT = setTimeout(() => { const b = briefJson(S.est), { estimate, ...req } = b; trace("POST", "/api/v1/estimator/calculate", 200, req, estimate); }, 300);
+}
+
+/* ── inquiry form ── */
+const form = $("#form"), FIELDS = ["name", "email", "company", "type", "budget", "message"];
+let last = null; const shown = new Set();
+const bandText = k => { const b = BUDGETS[k]; return !b ? t("unsure") : b[1] === null ? t("over", { x: money(b[0]) }) : b[0] ? t("betw", { a: money(b[0]), b: money(b[1]) }) : t("under", { x: money(b[1]) }); };
+function renderForm() {
+  put($("#f-type"), [html`<option value="">${t("choose")}</option>`, Object.keys(ESTIMATE.types).map(k => html`<option value="${k}">${L(ESTIMATE.types[k])}</option>`)]);
+  put($("#f-budget"), [html`<option value="">${t("unsure")}</option>`, Object.keys(BUDGETS).map(k => html`<option value="${k}">${bandText(k)}</option>`)]);
+  FIELDS.forEach(f => { form.elements[f].value = S.form[f] || ""; });
+  shown.forEach(showErr); renderAtt(); renderResult(); renderDrafts();
+}
+function renderAtt() { put($("#att"), S.att ? html`<div class="att"><span>${t("attached", { x: L(ESTIMATE.types[S.att.type]) + (fa() ? "، " : ", ") + rangeText(calc(S.att)) })}</span><button type="button" class="link" data-a="detach">${t("remove")}</button></div>` : ""); }
+function showErr(f) {
+  shown.add(f); const m = RULES[f]?.(form.elements[f].value), i = form.elements[f];
+  $("#e-" + f).textContent = m ? t(m) : ""; m ? i.setAttribute("aria-invalid", "true") : i.removeAttribute("aria-invalid");
+}
+const mailText = d => { const b = d.body; return [b.message, "", t("fName") + ": " + b.name, t("fEmail") + ": " + b.email, b.company && t("fCompany").replace(/ \(.*/, "") + ": " + b.company, t("fType") + ": " + L(ESTIMATE.types[b.type]), t("fBudget") + ": " + bandText(b.budget), b.brief && "\n" + briefText(b.brief)].filter(x => x !== undefined && x !== null && x !== "" || x === "").join("\n"); };
+const draftActs = d => html`<div class="acts">${[["copyDraft", "copyMail"], ["mailDraft", "mail"], ["dlDraft", "dlInq"]].map(([a, k]) => html`<button type="button" class="btn sm" data-a="${a}" data-v="${d.key}">${t(k)}</button>`)}</div>`;
+function renderResult() {
+  const r = last, el = $("#result"); if (!r) return put(el, "");
+  const d = r.key && draftStore.get(r.key);
+  if (r.status < 300) return put(el, d ? html`<div class="result"><p><strong>${t(r.status === 201 ? "saved" : "replay")}</strong></p>${draftActs(d)}</div>` : "");
+  put(el, html`<p class="err" style="margin:0">${r.status === 429 ? t("limited", { x: num(r.wait) }) : t(r.status === 403 ? "spam" : r.status === 409 ? "m409" : "fixErr")}</p>`);
+}
+function renderDrafts() {
+  put($("#drafts"), html`<summary>${t("drafts", { n: num(S.drafts.length) })}${icon("plus", "pl")}</summary>${S.drafts.length ? html`<ul>${S.drafts.map(d => html`<li><div><strong>${d.body.name}</strong>, ${L(ESTIMATE.types[d.body.type])}<br><span class="lab">${when(d.at)}</span></div>${draftActs(d)}<button type="button" class="link" style="justify-self:start;color:var(--danger);font-size:.875rem" data-a="delDraft" data-v="${d.key}">${t("del")}<span class="sr">: ${d.body.name}</span></button></li>`)}</ul>` : html`<p class="none">${t("noDrafts")}</p>`}`);
+}
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const body = Object.fromEntries(FIELDS.map(f => [f, form.elements[f].value.trim()]));
+  if (S.att) body.brief = { type: S.att.type, mods: [...S.att.mods].sort(), time: S.att.time, ref: S.att.ref || "" };
+  if (form.elements.website_confirm.value) body.website_confirm = form.elements.website_confirm.value;
+  const key = "inq_" + hash(stable(body)), r = postInquiry(body, key, draftStore, formLimit);
+  last = { ...r, key };
+  if (r.status === 422) { Object.keys(RULES).forEach(showErr); form.elements[r.bad[0][0]].focus(); }
+  else shown.clear();
+  renderResult(); renderDrafts();
+});
+form.addEventListener("input", e => { const f = e.target.name; if (FIELDS.includes(f)) { S.form[f] = e.target.value; save(); if (shown.has(f)) showErr(f); } });
+form.addEventListener("focusout", e => { const f = e.target.name; if (RULES[f] && e.target.value) showErr(f); });
+
+/* ── command palette ── */
+let palSel = 0, palItems = [];
+function commands() {
+  const go = id => () => $("#" + id).scrollIntoView();
+  return [
+    ...PROJECTS.map(p => [L(p.title), "gCase", () => openCase(p.id), L(p.kind) + " " + L(p.tags).join(" ")]),
+    ...PROJECTS.filter(p => p.url).map(p => [L(p.title), "gDemo", () => window.open(demoUrl(p), "_blank", "noopener"), L(p.kind)]),
+    ...[["work", "nWork"], ["capabilities", "nCap"], ["estimator", "nEst"], ["process", "nProc"], ["contact", "nCon"]].map(([i, k]) => [t(k), "gSec", go(i), i]),
+    ...Object.keys(DOMAINS).map(d => [L(DOMAINS[d]), "gFil", () => { ACT.domain(d); go("work")(); }, "filter"]),
+    [t("aEst"), "gAct", go("estimator"), "estimate"], [t("aInsp"), "gAct", () => ACT.insp(), "inspector api"], [t("aLang"), "gAct", () => ACT.lang(fa() ? "en" : "fa"), "language persian english"],
+    [t("aDark"), "gAct", () => ACT.theme(), "theme light dark روشن"], ...(PROFILE.email ? [[t("aMail"), "gAct", () => ACT.copyMail(), "email"]] : []), [t("tour"), "gAct", () => ACT.tour(), "tour help"], [t("aReset"), "gAct", () => { ACT.insp(); inspTab = 3; renderInsp(); $("[data-a=reset]").focus(); }, "clear reset"]
+  ];
+}
+function renderPal(full) {
+  const d = $("#pal"), old = $("input", d)?.value || "";
+  if (full) { d.setAttribute("aria-label", t("search")); put(d, html`<input type="text" role="combobox" aria-expanded="true" aria-controls="pl" aria-autocomplete="list" aria-label="${t("search")}" placeholder="${t("palPh")}" autocomplete="off" spellcheck="false" data-k="pi"><div role="listbox" id="pl" aria-label="${t("results")}"></div>`); $("input", d).value = old; }
+  const q = norm($("input", d).value).split(/\s+/).filter(Boolean);
+  palItems = commands().filter(c => { const s = norm(c[0] + " " + t(c[1]) + " " + c[3]); return q.every(w => s.includes(w)); });
+  palSel = Math.min(palSel, Math.max(0, palItems.length - 1));
+  put($("#pl"), palItems.length ? palItems.map((c, i) => html`<div role="option" id="po${i}" data-a="pal" data-v="${i}" aria-selected="${i === palSel}"><span>${c[0]}</span><span>${t(c[1])}</span></div>`) : html`<p class="muted" style="padding:14px" role="status">${t("palNone")}</p>`);
+  palItems.length ? $("input", d).setAttribute("aria-activedescendant", "po" + palSel) : $("input", d).removeAttribute("aria-activedescendant");
+  $("#po" + palSel)?.scrollIntoView({ block: "nearest" });
+}
+$("#pal").addEventListener("input", () => { palSel = 0; renderPal(); });
+$("#pal").addEventListener("keydown", e => {
+  const n = palItems.length;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (n) { palSel = (palSel + (e.key === "ArrowDown" ? 1 : n - 1)) % n; renderPal(); } }
+  else if (e.key === "Enter") { e.preventDefault(); runPal(palSel); }
+});
+function runPal(i) {
+  const c = palItems[i]; if (!c) return;
+  $("#pal").close();
+  if (c[1] === "gSec" || c[1] === "gFil" || c[0] === t("aEst")) $("#case").close();
+  c[2]();
+}
+
+/* ── inspector ── */
+let inspTab = 0; const DR = {}; let drillStore = new Map(), drillT;
+function renderInsp() {
+  const d = $("#insp"), y = $(".db", d)?.scrollTop || 0, open = new Set($$(".log details[open]", d).map(x => x.dataset.id));
+  d.setAttribute("aria-label", t("inspT"));
+  const pane = [paneLog, paneDrill, paneDiff, paneAudit][inspTab];
+  put(d, html`<div class="dh"><span class="t">${t("inspT")}</span>${langSeg("i")}<button type="button" class="ib" data-k="x" data-a="close" aria-label="${t("close")}">${icon("x")}</button></div>
+  <div class="tabs" role="tablist" aria-label="${t("inspT")}">${[1, 2, 3, 4].map(i => html`<button type="button" role="tab" id="tab${i}" aria-controls="pane" data-k="tab${i}" data-a="itab" data-v="${i - 1}" aria-selected="${inspTab === i - 1}" tabindex="${inspTab === i - 1 ? 0 : -1}">${t("t" + i)}</button>`)}</div><div class="db"><div class="pane" id="pane" role="tabpanel" aria-labelledby="tab${inspTab + 1}">${inspTab === 3 ? "" : pane(open)}</div></div>`);
+  if (inspTab === 3) put($("#pane"), paneAudit());
+  $(".db", d).scrollTop = y; tickDrill();
+}
+const json = o => JSON.stringify(loc(o), null, 2);
+const paneLog = open => html`<p class="muted">${t("trP")}</p>${LOG.length ? html`<div class="log">${LOG.map(l => html`<details data-id="${l.id}"${open.has(String(l.id)) ? new Safe(" open") : ""}><summary><span class="code2 ${l.status < 400 ? "s2" : "s4"}">${l.status}</span><span class="p">${l.method} ${l.path}</span>${l.replayed && html`<span class="rp">${t("replayed")}</span>`}<span class="muted" dir="auto">${t("ms", { x: num(l.ms) })}</span></summary>${l.key && html`<pre>Idempotency-Key: ${l.key}</pre>`}${l.req && html`<p class="lab">${t("req")}</p><pre>${json(l.req)}</pre>`}<p class="lab">${t("res")}</p><pre>${json(l.res)}</pre></details>`)}</div><div><button type="button" class="btn sm" data-a="clearLog">${t("clearLog")}</button></div>` : html`<p>${t("noLog")}</p>`}`;
+const paneDrill = () => html`<p class="muted">${t("drP")}</p><div class="drills">${[409, 422, 429, 403].map(c => html`<div><h3><code class="ltr">${c} ${{ 409: "Conflict", 422: "Unprocessable", 429: "Too Many Requests", 403: "Forbidden" }[c]}</code><br>${t("d" + c)}</h3><p>${t("d" + c + "p")}</p><button type="button" class="btn sm" data-k="dr${c}" data-a="drill" data-v="${c}">${t("run")}<span class="sr"> ${c}</span></button><div role="status" style="justify-self:stretch">${DR[c] && html`<div class="out"><strong>${t("m" + c)}</strong>${DR[c].bad?.map(([f, m]) => html`<br><code class="ltr">/${f}</code> ${t(m)}`)}${c === 429 && html`<br><span id="ra"></span>`}</div>`}</div></div>`)}</div>`;
+const paneDiff = () => DIFFS.map(([h, p, a, b]) => html`<div class="c1"><h3>${t(h)}</h3><p class="muted">${t(p)}</p><div class="diff"><div class="bad"><span class="lab">${t("before")}</span><pre>${a}</pre></div><div class="ok"><span class="lab">${t("after")}</span><pre>${b}</pre></div></div></div>`);
+function tickDrill() {
+  clearTimeout(drillT); const el = $("#ra"); if (!el) return;
+  const w = drillLimit.wait(); el.textContent = w ? t("retry", { x: num(w) }) : t("ready");
+  if (w && $("#insp").open) drillT = setTimeout(tickDrill, 250);
+}
+function drill(c) {
+  const ok = { name: "Test Buyer", email: "buyer@example.com", type: "booking", message: "A sample inquiry used only for this drill." }, open = { take: () => 0 };
+  let r;
+  if (c === 409) { drillStore = new Map(); postInquiry(ok, "drill-key-1", drillStore, open); r = postInquiry({ ...ok, message: ok.message + " Changed." }, "drill-key-1", drillStore, open); }
+  if (c === 422) r = postInquiry({ ...ok, email: "buyer@", message: "" }, "drill-key-2", new Map(), open);
+  if (c === 429) for (let i = 0; i < 5; i++) { r = postInquiry(ok, "drill-key-" + (3 + i), new Map(), drillLimit); if (r.status === 429) break; }
+  if (c === 403) r = postInquiry({ ...ok, website_confirm: "http://spam.example" }, "drill-key-9", new Map(), open);
+  DR[c] = r; renderInsp();
+}
+let lcp = 0;
+try { new PerformanceObserver(l => { lcp = Math.round(l.getEntries().pop().startTime); }).observe({ type: "largest-contentful-paint", buffered: true }); } catch { /* unsupported */ }
+const accName = el => (el.getAttribute("aria-label") || (el.getAttribute("aria-labelledby") || "").split(" ").map(i => i && document.getElementById(i)?.textContent).join("") || [...(el.labels || [])].map(l => l.textContent).join("") || (el.matches("input,select,textarea") ? "" : el.textContent) || el.title || "").trim();
+function contrast() {
+  const rgb = c => { const m = c.trim().replace("#", ""); return [0, 2, 4].map(i => parseInt(m.slice(i, i + 2), 16) / 255); };
+  const lum = c => rgb(c).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
+  const pairs = [["ink", "bg"], ["ink", "surface"], ["ink-muted", "bg"], ["ink-muted", "surface"], ["ink-muted", "surface-subtle"], ["accent", "bg"], ["accent", "surface"], ["positive", "surface"], ["warning", "surface"], ["danger", "surface"], ["on-accent", "accent"]], out = [];
+  for (const th of ["light", "dark"]) {
+    const el = document.createElement("i"); el.dataset.theme = th; el.hidden = true; document.body.append(el);
+    const s = getComputedStyle(el), g = n => s.getPropertyValue("--" + n);
+    pairs.forEach(([a, b]) => { const x = lum(g(a)), y = lum(g(b)); out.push((Math.max(x, y) + .05) / (Math.min(x, y) + .05)); });
+    el.remove();
+  }
+  return { n: out.length, min: Math.min(...out) };
+}
+function audit() {
+  const ctr = $$("a[href],button,input,select,textarea,summary,[role=option],[role=tab]"), bad = ctr.filter(e => !accName(e)), im = [...document.images], br = im.filter(i => i.complete && !i.naturalWidth), ext = $$("script[src],iframe").length, c = contrast();
+  const csp = $('meta[http-equiv="Content-Security-Policy"]')?.content || "", cspOk = /connect-src 'none'/.test(csp) && /object-src 'none'/.test(csp) && /base-uri 'self'/.test(csp), cm = $$("meta").filter(m => /^claude:/i.test(m.name || m.getAttribute("property") || "")).length;
+  const over = Math.max(0, document.body.scrollWidth - root.clientWidth), font = getComputedStyle(document.body).fontFamily.split(",")[0].replace(/"/g, ""), ids = $$("[id]").map(e => e.id), dup = ids.length - new Set(ids).size, ld = root.lang === S.lang && root.dir === (fa() ? "rtl" : "ltr") && font === (fa() ? "Vazirmatn" : "Plus Jakarta Sans");
+  let bytes = 0; try { bytes = new Blob([localStorage.getItem(KEY) || ""]).size; } catch { /* blocked */ }
+  return [["au1", !bad.length, t("au1d", { n: num(bad.length), m: num(ctr.length) })], ["au2", !br.length, t("au2d", { n: num(br.length), m: num(im.length), k: num($$(".plate svg").length) })], ["au3", !ext, t("au3d", { n: num(ext) })],
+    ["au4", c.min >= 4.5, t("au4d", { n: num(Math.floor(c.min * 100) / 100), m: num(c.n) })], ["au5", cspOk, cspOk ? "connect-src 'none', object-src 'none', base-uri 'self'" : t("au5n")], ["au6", !cm, t("au3d", { n: num(cm) })], ["au7", !over, t("au7d", { n: num(over), m: num(root.clientWidth) })], ["au8", ld, `${root.lang}, ${root.dir}, ${font}`], ["au9", !dup, t("au3d", { n: num(dup) })],
+    ["au10", null, $("meta[name=robots]")?.content || "-"], ["au11", null, lcp ? t("ms", { x: num(lcp) }) : t("au11n")], ["au12", null, t("bytes", { n: num(bytes) })]];
+}
+const paneAudit = () => html`<p class="muted">${t("auP")}</p><ul class="aud">${audit().map(([k, ok, d]) => html`<li><span>${t(k)}</span><b class="${ok === null ? "muted" : ok ? "s2" : "s4"}">${t(ok === null ? "info" : ok ? "pass" : "fail")}</b><small dir="auto">${d}</small></li>`)}</ul><div class="acts"><button type="button" class="btn sm" data-k="rr" data-a="rerun">${t("rerun")}</button><button type="button" class="btn sm danger" data-k="rs" data-a="reset">${t("reset")}</button></div>`;
+
+/* ── tour ── */
+let tourN = 0; const TOUR = ["#ctl", "#filters", ".est", "#ib"];
+function renderTour() {
+  const d = $("#tour"), el = $(TOUR[tourN]), n = tourN + 1;
+  $("#ib").classList.remove("yield");
+  if (tourN === 0) scrollTo({ top: 0, behavior: "instant" }); else if (tourN < 3) scrollTo({ top: scrollY + el.getBoundingClientRect().top - 90, behavior: "instant" });
+  d.setAttribute("aria-label", t("tour"));
+  put(d, html`<div class="spot"></div><div class="tc"><div style="display:flex;justify-content:space-between;align-items:center"><span class="lab">${num(n)}/${num(4)}</span><button type="button" class="link" data-k="sk" data-a="close" style="font-size:.875rem">${t("skipT")}</button></div><h3 id="tt">${t("tr" + n)}</h3><p aria-live="polite">${t("tr" + n + "p")}</p>${n === 1 && html`<div class="acts">${langSeg("t")}<button type="button" class="btn sm" data-k="th" data-a="theme">${t("aDark")}</button></div>`}<div class="acts" style="justify-content:space-between">${n > 1 ? html`<button type="button" class="btn sm" data-k="tb" data-a="tourGo" data-v="-1">${t("back")}</button>` : html`<span></span>`}<button type="button" class="btn sm pri" data-k="tn" data-a="tourGo" data-v="1">${t(n === 4 ? "done" : "nextS")}</button></div></div>`);
+  const r = el.getBoundingClientRect(), s = $(".spot", d), c = $(".tc", d), W = d.clientWidth, H = d.clientHeight, pad = 8;
+  const top = Math.max(4, r.top - pad), bot = Math.min(H - 4, r.bottom + pad), le = Math.max(4, r.left - pad), ri = Math.min(W - 4, r.right + pad);
+  Object.assign(s.style, { top: top + "px", left: le + "px", width: ri - le + "px", height: bot - top + "px" });
+  const ch = c.offsetHeight, cw = c.offsetWidth;
+  c.style.top = (H - bot > ch + 20 ? bot + 12 : top > ch + 20 ? top - ch - 12 : H - ch - 12) + "px";
+  c.style.left = Math.min(W - cw - 12, Math.max(12, fa() ? ri - cw : le)) + "px";
+}
+addEventListener("resize", () => { if ($("#tour").open) renderTour(); });
+
+/* ── language and theme ── */
+function applyTheme() { root.dataset.theme = S.theme; $("meta[name=theme-color]").content = S.theme === "dark" ? "#0E1013" : "#F8F7F4"; }
+function applyLang() {
+  root.lang = S.lang; root.dir = fa() ? "rtl" : "ltr";
+  $$("[data-t]").forEach(e => { e.textContent = t(e.dataset.t); });
+  $$("[data-ta]").forEach(e => e.setAttribute("aria-label", t(e.dataset.ta)));
+  $$("[data-tp]").forEach(e => { e.placeholder = t(e.dataset.tp); });
+  $$("header [data-a=lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S.lang));
+  const title = L(PROFILE.name) + " | " + L(PROFILE.tagline);
+  document.title = title; $("#mark").textContent = L(PROFILE.name);
+  $('meta[name="description"]').content = t("sub");
+  ["og:title", "twitter:title"].forEach(n => { $(`meta[property="${n}"],meta[name="${n}"]`).content = title; });
+  ["og:description", "twitter:description"].forEach(n => { $(`meta[property="${n}"],meta[name="${n}"]`).content = t("sub"); });
+  $("#kb").textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘K" : "Ctrl K";
+}
+function renderMenu() {
+  $("#menu").setAttribute("aria-label", t("menu"));
+  put($("#menu"), html`<div class="dh"><span class="t">${t("menu")}</span><button type="button" class="ib" data-k="x" data-a="close" aria-label="${t("close")}">${icon("x")}</button></div><div class="db"><nav aria-label="${t("menu")}">${[["work", "nWork"], ["capabilities", "nCap"], ["estimator", "nEst"], ["process", "nProc"], ["contact", "nCon"]].map(([i, k]) => html`<a href="#${i}" data-a="nav">${t(k)}</a>`)}</nav><div class="menu-x">${langSeg("m")}<button type="button" class="btn" data-k="mt" data-a="theme">${t("aDark")}</button><button type="button" class="btn" data-a="tour">${t("tour")}</button><button type="button" class="btn" data-a="insp">${t("aInsp")}</button></div></div>`);
+}
+function renderAll() {
+  applyLang(); applyTheme(); $("#notice").hidden = !S.notice;
+  renderHero(); renderWork(); renderStatic(); renderEst(); renderForm();
+  if ($("#case").open) renderCase(); if ($("#insp").open) renderInsp(); if ($("#menu").open) renderMenu(); if ($("#pal").open) renderPal(true); if ($("#tour").open) renderTour();
+}
+
+/* ── actions ── */
+const inquiry = id => S.drafts.find(d => d.key === id);
+const ACT = {
+  lang(v) { if (v === S.lang) return; S.lang = v; save(); renderAll(); },
+  theme() { S.theme = S.theme === "dark" ? "light" : "dark"; save(); applyTheme(); },
+  notice() { S.notice = false; save(); $("#notice").hidden = true; $("#mark").focus({ preventScroll: true }); },
+  chip() { S.chip = false; save(); $("#chip").hidden = true; $(".cta a").focus({ preventScroll: true }); },
+  domain(v) { S.domain = v; save(); renderWork(true); }, view(v) { S.view = v; save(); renderWork(); },
+  clear() { Object.assign(S, { domain: "all", q: "", lf: "all" }); save(); renderWork(true); $("#q").focus(); },
+  case: openCase, soon() { toast(t("soonTip")); },
+  step(v) { const i = PROJECTS.findIndex(p => p.id === caseId); openCase(PROJECTS[(i + +v + PROJECTS.length) % PROJECTS.length].id); },
+  close(_, el) { el.closest("dialog").close(); },
+  copyDemo(v) { copy(demoUrl(byId(v))); },
+  similar(v) { const p = byId(v); S.est = { step: 2, type: p.estType, mods: p.languages.length > 1 ? ["fa"] : [], time: "std", ref: v }; S.form.type = p.estType; $("#case").close(); renderEst(); estChanged(); renderForm(); $("#estimator").scrollIntoView(); toast(t("prefilled", { x: L(p.title) })); },
+  walk(v) { const p = byId(v); S.form.type = p.estType; if (!S.form.message?.trim()) S.form.message = t("walkMsg", { x: L(p.title) }); save(); $("#case").close(); renderForm(); $("#contact").scrollIntoView(); form.elements.name.focus({ preventScroll: true }); },
+  estep(v) { S.est.step = +v; save(); renderEst(); if (!$("#wiz").contains(document.activeElement)) $("#wiz .steps [aria-current]").focus({ preventScroll: true }); },
+  attach() { S.att = { type: S.est.type, mods: [...S.est.mods], time: S.est.time, ref: S.est.ref }; S.form.type = S.est.type; save(); renderForm(); $("#contact").scrollIntoView(); form.elements.name.focus({ preventScroll: true }); toast(t("attachedT")); },
+  detach() { S.att = null; save(); renderAtt(); $("[type=submit]", form).focus(); },
+  copyBrief() { copy(briefText(S.est)); },
+  dlBrief(v) { v === "txt" ? download("project-brief.txt", "\ufeff" + briefText(S.est), "text/plain;charset=utf-8") : download("project-brief.json", JSON.stringify(briefJson(S.est), null, 2), "application/json"); },
+  copyDraft(v) { copy(mailText(inquiry(v))); },
+  mailDraft(v) { const d = inquiry(v); location.href = `mailto:${PROFILE.email}?subject=${encodeURIComponent(t("subj", { x: d.body.name }))}&body=${encodeURIComponent(mailText(d))}`; },
+  dlDraft(v) { const { id, key, at, body } = inquiry(v), { brief, ...rest } = body; download(id + ".json", JSON.stringify({ id, idempotency_key: key, saved_at: new Date(at).toISOString(), ...rest, brief: brief ? briefJson(brief) : null }, null, 2), "application/json"); },
+  delDraft(v) { S.drafts = S.drafts.filter(d => d.key !== v); save(); renderDrafts(); renderResult(); $("#drafts summary").focus(); toast(t("deleted")); },
+  copyMail() { copy(PROFILE.email); },
+  palette() { const d = $("#pal"); if (d.open) return d.close(); palSel = 0; if ($("input", d)) $("input", d).value = ""; renderPal(true); d.showModal(); $("input", d).focus(); },
+  pal(v) { runPal(+v); },
+  menu() { renderMenu(); $("#menu").showModal(); }, nav() { $("#menu").close(); },
+  insp() { $("#menu").close(); $("#case").close(); if ($("#insp").open) return; $("#insp").showModal(); renderInsp(); $(`#tab${inspTab + 1}`).focus(); },
+  itab(v) { inspTab = +v; renderInsp(); $(".db", $("#insp")).scrollTop = 0; }, clearLog() { LOG.length = 0; renderInsp(); $("#tab1").focus(); }, drill(v) { drill(+v); }, rerun() { renderInsp(); },
+  reset(_, el) {
+    if (!el.dataset.sure) { el.dataset.sure = 1; el.textContent = t("resetSure"); return; }
+    try { localStorage.removeItem(KEY); } catch { /* blocked */ }
+    S = fresh(); last = null; shown.clear(); LOG.length = 0; $$("[aria-invalid]").forEach(e => e.removeAttribute("aria-invalid")); $$(".err[id]").forEach(e => { e.textContent = ""; }); form.reset(); renderAll(); toast(t("resetDone"));
+  },
+  tour() { $("#menu").close(); S.chip = false; save(); $("#chip").hidden = true; tourN = 0; $("#tour").showModal(); renderTour(); $("[data-k=tn]", $("#tour")).focus(); },
+  tourGo(v) { tourN += +v; if (tourN > 3) return $("#tour").close(); tourN = Math.max(0, tourN); renderTour(); if (!$("#tour").contains(document.activeElement) || document.activeElement === $("#tour")) $("[data-k=tn]").focus(); }
+};
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-a]");
+  if (b) return ACT[b.dataset.a](b.dataset.v, b);
+  if (e.target.tagName === "DIALOG" && e.target.id !== "tour") return e.target.close(); // click on the backdrop
+  const c = e.target.closest("[data-card]");
+  if (c && !e.target.closest("a,button") && !String(getSelection())) openCase(c.dataset.card);
+});
+document.addEventListener("change", e => {
+  const { name, value, checked, id } = e.target;
+  if (id === "lf") { S.lf = value; save(); renderWork(true); }
+  if (name === "etype") { S.est.type = value; estChanged(); }
+  if (name === "etime") { S.est.time = value; estChanged(); }
+  if (name === "emod") { S.est.mods = Object.keys(ESTIMATE.modules).filter(m => m === value ? checked : S.est.mods.includes(m)); estChanged(); }
+});
+$("#q").addEventListener("input", e => { S.q = e.target.value; save(); renderWork(true); });
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); if (!$("#tour").open) ACT.palette(); return; }
+  if (e.key !== "ArrowLeft" && e.key !== "ArrowRight" || e.altKey || e.ctrlKey || e.metaKey || $("#pal").open) return;
+  const dir = (e.key === "ArrowRight" ? 1 : -1) * (fa() ? -1 : 1);
+  if ($("#tour").open) { e.preventDefault(); ACT.tourGo(dir); }
+  else if ($("#case").open) { e.preventDefault(); ACT.step(dir); }
+  else if ($("#insp").open && e.target.role === "tab") { e.preventDefault(); ACT.itab((inspTab + dir + 4) % 4); $("#tab" + (inspTab + 1)).focus(); }
+});
+$("#case").addEventListener("close", () => history.replaceState(null, "", location.pathname + location.search));
+$$("dialog").forEach(d => d.addEventListener("close", () => { if (d.contains(toastEl)) topLayer().append(toastEl); }));
+
+/* The Inspector button steps aside when it would cover a control. */
+let yq = false;
+function yieldCheck() {
+  yq = false; if ($("#tour").open) return;
+  const b = $("#ib"), r = b.getBoundingClientRect(), hit = $$("main :is(a,button,input,select,textarea,summary,label),footer span").some(e => { const q = e.getBoundingClientRect(); return q.width && q.left < r.right + 6 && q.right > r.left - 6 && q.top < innerHeight - 10 && q.bottom > innerHeight - 64; });
+  b.classList.toggle("yield", hit);
+}
+["scroll", "resize"].forEach(ev => addEventListener(ev, () => { if (!yq) { yq = true; requestAnimationFrame(yieldCheck); } }, { passive: true }));
+
+/* ── start ── */
+$("#ld").textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", url: PROFILE.siteUrl, inLanguage: ["en", "fa"], mainEntity: { "@type": "Person", name: PROFILE.name.en, url: PROFILE.siteUrl, sameAs: [PROFILE.github, PROFILE.linkedin, PROFILE.upwork].filter(Boolean) } });
+renderAll(); logFilter(filtered()); yieldCheck();
+if (location.hash.startsWith("#case-")) openCase(location.hash.slice(6));
 </script>
+<noscript><p style="padding:24px">The project gallery and estimator need JavaScript. You can also see the work at <a href="https://github.com/Adelehshafi">github.com/Adelehshafi</a>.</p></noscript>
 </body>
 </html>

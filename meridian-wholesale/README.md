@@ -36,7 +36,7 @@ A B2B wholesale portal you can use, not just look at: spreadsheet-style ordering
 - A simulated server prices every order again, checks quantities, stock, and credit, and returns the same order when a request is repeated with the same key.
 - A Content Security Policy allows one script by its hash. Pasted text is only ever shown as text.
 
-A real shop needs these checks on a real server. The simulation shows the behaviour; it is not a security control. The page asks search engines not to index it, because the company is not real.
+A real shop needs these checks on a real server. The simulation shows the behaviour; it is not a security control. The company is not real, and the page says so.
 
 ## Editing
 

@@ -1,2 +1,19 @@
+# The home page and the ten portfolio demos are open to search engines.
+# Other folders are redesign proposals and stay out.
 User-agent: *
+Allow: /$
+Allow: /?lang=
+Allow: /sitemap.xml
+Allow: /aurelia-atelier/
+Allow: /admetrics-ai-pro/
+Allow: /ecommerce-erp-sync-demo/
+Allow: /estima-demo/
+Allow: /villa-booking-demo/
+Allow: /music-platform-demo/
+Allow: /meridian-wholesale/
+Allow: /fleet-dispatch-demo/
+Allow: /farshid/
+Allow: /ninikolah/
 Disallow: /
+
+Sitemap: https://adelehshafi.github.io/sitemap.xml

@@ -49,7 +49,7 @@ writeFileSync(join(root, 'index.html'), `<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${title}</title>
   <meta name="description" content="${about}">
-  <meta name="robots" content="noindex, nofollow">
+  <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#080b0e">
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${about}">

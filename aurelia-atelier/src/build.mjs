@@ -34,7 +34,7 @@ const html=`<!DOCTYPE html>
 <title>${e(en.title)}</title>
 <meta name="description" content="${e(en.desc)}">
 <!-- Design concept with a fictional clinic, so search engines are asked not to index it. -->
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <meta name="theme-color" content="#FAF8F5">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://images.unsplash.com data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta property="og:type" content="website">

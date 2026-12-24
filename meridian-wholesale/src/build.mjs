@@ -35,7 +35,7 @@ const html = `<!DOCTYPE html>
 <link rel="icon" href="${icon}">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <style>
-${R('style.css').replace('{{FONTS}}', () => fonts)}</style>
+${R('style.css')}</style>
 </head>
 <body>
 <a id="skip" href="#main">Skip to content</a>
@@ -49,6 +49,10 @@ ${R('style.css').replace('{{FONTS}}', () => fonts)}</style>
 <div id="live" class="sr" role="status" aria-live="polite"></div>
 <noscript><p style="padding:24px">This demo needs JavaScript. Everything runs inside this page.</p></noscript>
 <script>${js}</script>
+<!-- Fonts come last, so a slow connection shows a working page first. -->
+<style>
+${fonts}
+</style>
 </body>
 </html>
 `;

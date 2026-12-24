@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- 'unsafe-inline' is needed because this is one file you can edit by hand. No network calls are allowed (connect-src 'none'). -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
-<title>Adeleh Shafi | Full-stack web systems</title>
+<title>Mohammad Rahimi | Full-stack web systems</title>
 <meta name="description" content="Booking engines, B2B commerce and ERP sync, analytics consoles, and bilingual English and Persian interfaces. Open the live demos and read how they work.">
 <!-- OWNER: "index, follow" lets search engines list this page. Use "noindex, nofollow" to stay private.
      A robots.txt in the repository that says "Disallow: /" also blocks search engines, whatever is written here. -->
@@ -14,11 +14,11 @@
 <link rel="canonical" href="https://adelehshafi.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://adelehshafi.github.io/">
-<meta property="og:title" content="Adeleh Shafi | Full-stack web systems">
+<meta property="og:title" content="Mohammad Rahimi | Full-stack web systems">
 <meta property="og:description" content="Working demos of booking, commerce, claims, and analytics systems, with the engineering behind each one.">
 <meta property="og:image" content="https://adelehshafi.github.io/docs/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Adeleh Shafi | Full-stack web systems">
+<meta name="twitter:title" content="Mohammad Rahimi | Full-stack web systems">
 <meta name="twitter:description" content="Working demos of booking, commerce, claims, and analytics systems, with the engineering behind each one.">
 <meta name="theme-color" content="#F8F7F4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141619'/%3E%3Cpath d='M8 25V15a8 8 0 0 1 16 0v10' fill='none' stroke='%23D69854' stroke-width='2.5'/%3E%3Cpath d='M5 25h22' stroke='%23F8F7F4' stroke-width='2.5'/%3E%3C/svg%3E">
@@ -181,6 +181,8 @@ pre{margin:0;direction:ltr;text-align:left;font:400 .7813rem/1.65 var(--mono);ba
 @media(max-width:900px){.hgrid,.sh,.est,.cgrid,.faq{grid-template-columns:minmax(0,1fr)}.sum{border-inline-start:0;border-top:1px solid var(--border)}.card.feat{grid-template-columns:minmax(0,1fr)}.card.feat .plate{min-height:0;aspect-ratio:400/200;border-inline-end:0;border-bottom:1px solid var(--border)}.list .card,.list .card.feat{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:767px){.nav,.ctl .hm{display:none}.menu-btn{display:inline-flex}.bar{height:58px}.cards{grid-template-columns:minmax(0,1fr)}.index{grid-template-columns:minmax(0,1fr)}.index .plate{border-inline-end:0;border-bottom:1px solid var(--border);min-height:0;aspect-ratio:400/210}.diff,.drills{grid-template-columns:minmax(0,1fr)}#ib .x{display:none}}
 @media(max-width:560px){.cols,form{grid-template-columns:minmax(0,1fr)}.cols>*,.cols>*+*{border-inline-start:0;padding-inline:0}.cols>*+*{border-top:1px solid var(--border)}html[dir="rtl"] .cols>*{padding-inline:0}.frow select.in{flex:1 1 150px}}
+@media(min-width:768px) and (max-width:860px){.mark{font-size:1.2rem}.bar{gap:2px}}
+@media(max-width:380px){html[lang="en"] .mark{font-size:1.12rem;white-space:normal;line-height:1.1}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
 @media print{header.top,#ib,.notice,#toast{display:none}}
 </style>
@@ -189,7 +191,7 @@ pre{margin:0;direction:ltr;text-align:left;font:400 .7813rem/1.65 var(--mono);ba
 <a class="skip" href="#main" data-t="skip">Skip to content</a>
 <div class="notice" id="notice" role="note"><div class="wrap"><span data-t="notice">The estimator and inquiry form run only in your browser. Drafts stay on this device until you email, copy, or download them.</span><button class="ib" data-a="notice" data-ta="dismiss" aria-label="Dismiss"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div></div>
 <header class="top"><div class="wrap bar">
-<a class="mark" href="#main" id="mark">Adeleh Shafi</a>
+<a class="mark" href="#main" id="mark">Mohammad Rahimi</a>
 <nav class="nav" data-ta="navMain" aria-label="Main"><a href="#work" data-t="nWork">Work</a><a href="#capabilities" data-t="nCap">Capabilities</a><a href="#estimator" data-t="nEst">Estimator</a><a href="#process" data-t="nProc">Process</a><a href="#contact" data-t="nCon">Contact</a></nav>
 <div class="ctl">
 <button class="ib" data-a="palette" data-ta="search" aria-label="Search and commands"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><kbd class="kb-lab" id="kb">⌘K</kbd></button>
@@ -243,7 +245,7 @@ pre{margin:0;direction:ltr;text-align:left;font:400 .7813rem/1.65 var(--mono);ba
    1. PROFILE: edit your details here. Leave a value "" to hide it.
    ═══════════════════════════════════════════════════════════════════ */
 const PROFILE = {
-  name:     { en: "Adeleh Shafi", fa: "عادله شفیع" },          // your display name
+  name:     { en: "Mohammad Rahimi", fa: "محمد رحیمی" },          // your display name
   tagline:  { en: "Full-stack web systems", fa: "سامانه‌های وب فول‌استک" }, // shown in the browser tab
   github:   "https://github.com/Adelehshafi",
   linkedin: "",   // e.g. "https://www.linkedin.com/in/your-name"

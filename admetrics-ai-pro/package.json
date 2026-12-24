@@ -8,6 +8,8 @@
     "test": "node --test"
   },
   "devDependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "@fontsource-variable/vazirmatn": "^5.3.1",
     "chart.js": "^4.6.3",
     "lucide-static": "^1.95.0"

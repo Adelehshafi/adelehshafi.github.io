@@ -6,6 +6,7 @@ import pytest
 
 from fx_guard import EuroRate, RateLocked
 from rate_limiter import BidQueue
+import report_day
 from tehran_time import conversions_per_day, day_bounds_utc, tehran_day
 
 
@@ -140,3 +141,19 @@ def test_naive_time_is_rejected():
 def test_count_per_day():
     times = [datetime(2026, 12, 21, h, 0, tzinfo=timezone.utc) for h in (19, 20, 21, 22)]
     assert conversions_per_day(times) == {date(2026, 12, 21): 2, date(2026, 12, 22): 2}
+
+
+def test_evening_sign_up_belongs_to_the_same_day_in_new_york():
+    # 9 PM in New York is already the next day in UTC
+    moment = datetime(2026, 12, 23, 2, 0, tzinfo=timezone.utc)
+    assert report_day.report_day(moment) == date(2026, 12, 22)
+
+
+def test_account_day_has_23_hours_when_the_clock_moves_forward():
+    start, end = report_day.day_bounds_utc(date(2026, 3, 8))
+    assert (end - start).total_seconds() == 23 * 3600
+
+
+def test_account_day_rejects_naive_time():
+    with pytest.raises(ValueError):
+        report_day.report_day(datetime(2026, 12, 22))

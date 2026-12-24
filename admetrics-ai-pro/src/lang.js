@@ -13,14 +13,3 @@ if (isFa) {
   }
 }
 document.querySelectorAll('[data-unit]').forEach(el => { el.textContent = T('', 'تومان'); });
-{
-  const button = document.getElementById('langBtn');
-  button.textContent = T('فارسی', 'English');
-  button.lang = T('fa', 'en');
-  button.addEventListener('click', () => {
-    const next = T('fa', 'en'), url = new URL(location.href);
-    try { localStorage.setItem('admetrics-lang', next); } catch { /* the address below still carries the choice */ }
-    url.searchParams.set('lang', next);
-    location.replace(url);
-  });
-}

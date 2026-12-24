@@ -1,10 +1,10 @@
 # AdMetrics AI Pro
 
-A Telegram Ads automation desk that adjusts bids, stops spending on fake clicks, and explains each decision.
+An ad automation desk for Meta, Google, TikTok, and Telegram that adjusts bids, stops spending on fake clicks, and explains each decision.
 
 **[Open the live demo](https://adelehshafi.github.io/admetrics-ai-pro/)** · [Persian version](https://adelehshafi.github.io/admetrics-ai-pro/?lang=fa)
 
-> **Status:** Client-side interactive demo. No live backend or payments connected. Campaigns, channels, and rates are samples, and the page sends nothing to Telegram.
+> **Status:** Client-side interactive demo. No live backend or payments connected. Campaigns, audiences, and rates are samples, and the page sends nothing to any ad platform. The Persian version covers Telegram Ads only.
 
 ![AdMetrics dashboard](docs/dashboard.jpg)
 
@@ -16,10 +16,11 @@ Ad budgets are easiest to lose when nobody is watching. Bots click, a competitor
 
 1. Press **See a fake-click attack** and watch the campaign freeze and the IP ranges get blocked with `403`.
 2. Turn the protection off and run the attack again to compare the cost.
-3. Run **Telegram Ads rate limit** and see how 40 bid changes are queued after a `429`.
+3. Run **Ad platform rate limit** and see how 40 bid changes are queued after a `429`.
 4. Change a rule and compare it with fixed bids in the seven-day backtest.
 5. Open **Weekly report** and export the week as CSV or PDF.
-6. Switch to Persian with the **فارسی** button.
+6. Open **System & Security Inspector** at the bottom of the page: a live API trace, failure scenarios, a before-and-after code diff, and a self-audit.
+7. Switch between English and Persian with **EN | FA**, or press Ctrl+K (⌘K on a Mac) for every command.
 
 ## Architecture and edge cases
 
@@ -52,7 +53,7 @@ Simulated auction --> Rules engine (every 15 min) --> Bid decision + reason
 | Exports are created in the browser | Scheduled reports with access control |
 | No accounts or keys are used | Sign-in, roles, and secret storage |
 
-`server/` contains tested Python reference code for the rate limiter, exchange-rate guard, and reporting day. The live page does not call it. Telegram's public API list does not include an advertiser API for Telegram Ads, so a live version needs a connection agreed with the ad account or reseller.
+`server/` contains tested Python reference code for the rate limiter, exchange-rate guard, and reporting day. The live page does not call it. Telegram's public API list does not include an advertiser API for Telegram Ads, so a live version needs a connection agreed with the ad account or reseller. Meta, Google, and TikTok have their own advertiser APIs, which this demo does not call. There is no affiliation with any of these companies.
 
 ## Local preview
 
@@ -63,7 +64,7 @@ To work on the source, run `npm install`, `npm run build`, and `npm test`. For t
 
 ## Credits
 
-Chart.js (MIT), Vazirmatn (OFL 1.1), and Lucide (ISC).
+Chart.js (MIT), Lucide (ISC), and the Vazirmatn, Plus Jakarta Sans, and JetBrains Mono typefaces (OFL 1.1).
 
 ## Related demos and contact
 

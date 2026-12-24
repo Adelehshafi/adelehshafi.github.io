@@ -12,7 +12,8 @@
       <a href="#rules">Rules</a>
       <a href="#calculator">Waste calculator</a>
     </nav>
-    <button class="btn" type="button" id="langBtn" lang="fa">فارسی</button>
+    <div class="seg lang" role="group" aria-label="Language" id="langSeg"><button type="button" data-lang="en">EN</button><button type="button" data-lang="fa">FA</button></div>
+    <button class="icon-btn" type="button" id="themeBtn" aria-label="Light theme">{{icon:sun}}</button>
     <button class="btn" type="button" data-open="report">{{icon:file-text}}<span>Weekly report</span></button>
   </div>
   <div class="clock" role="group" aria-label="Simulation clock">
@@ -26,7 +27,7 @@
       <button class="mini" type="button" id="speedBtn" aria-pressed="false">5× speed</button>
       <button class="mini" type="button" id="nightBtn">{{icon:moon}}<span>Skip to midnight</span></button>
     </div>
-    <div class="clock-fx"><span>Euro</span> <b id="fxRate"></b> <span data-unit></span> <span class="muted">sample rate</span></div>
+    <div class="clock-fx"><span>EUR rate</span> <b id="fxRate"></b> <span data-unit></span> <span class="muted">sample rate</span></div>
   </div>
   <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
 </header>
@@ -35,8 +36,8 @@
   <section id="dashboard" aria-labelledby="h-main">
     <div class="intro">
       <div>
-        <h1 id="h-main">Adjusts your Telegram Ads bids every 15 minutes and stops wasted spend</h1>
-        <p>The bot watches bids, fake clicks, and weak channels, and explains every decision right here. <span class="sample">Demo with simulated data</span></p>
+        <h1 id="h-main">Adjusts your Meta, Google, TikTok, and Telegram bids every 15 minutes and stops wasted spend</h1>
+        <p>The bot watches bids, fake clicks, and weak ad sets, and explains every decision right here. <span class="sample">Client-side interactive architecture demo with simulated data</span></p>
       </div>
       <div class="intro-act">
         <button class="btn primary" type="button" id="heroAttack">{{icon:shield-alert}}<span>See a fake-click attack</span></button>
@@ -61,7 +62,7 @@
         <p class="kpi-n" id="kBudgetNote"></p>
       </article>
       <article class="kpi">
-        <h2>Average cost per member <abbr title="Cost per Acquisition">CPA</abbr></h2>
+        <h2>Average cost per sign-up <abbr title="Cost per Acquisition">CPA</abbr></h2>
         <p class="kpi-v"><b id="kCpa"></b> <small data-unit></small></p>
         <svg class="spark" id="sCpa" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"></svg>
         <p class="kpi-n" id="kCpaNote"></p>
@@ -89,8 +90,8 @@
         <div class="seg metric" role="group" aria-label="Chart metric" id="metricSeg">
           <button type="button" data-metric="views" aria-pressed="true"><i style="--c:var(--cyan)"></i>Views</button>
           <button type="button" data-metric="clicks"><i style="--c:var(--violet)"></i>Clicks</button>
-          <button type="button" data-metric="joins"><i style="--c:var(--green)"></i>Joins</button>
-          <button type="button" data-metric="cpa"><i style="--c:var(--amber)"></i>Cost per member</button>
+          <button type="button" data-metric="joins"><i style="--c:var(--green)"></i>Sign-ups</button>
+          <button type="button" data-metric="cpa"><i style="--c:var(--amber)"></i>Cost per sign-up</button>
         </div>
         <div class="canvas" id="mainWrap"><canvas id="mainChart" role="img" aria-label="Trend of the selected metric"></canvas></div>
         <div class="table-view" id="mainTable" hidden tabindex="0"></div>
@@ -103,11 +104,11 @@
 
     <div class="split even">
       <article class="panel">
-        <header><div><h2>With and without the bot</h2><p class="muted">Same week, same channels, same market</p></div></header>
+        <header><div><h2>With and without the bot</h2><p class="muted">Same week, same ad sets, same market</p></div></header>
         <div id="versus"></div>
       </article>
       <article class="panel">
-        <header><div><h2>When do people join?</h2><p class="muted">Joins per 1,000 views, last 7 days</p></div></header>
+        <header><div><h2>When do people sign up?</h2><p class="muted">Sign-ups per 1,000 views, last 7 days</p></div></header>
         <div id="heat"></div>
       </article>
     </div>
@@ -115,8 +116,8 @@
 
   <section id="campaigns" aria-labelledby="h-camp">
     <div class="sec-head">
-      <div><h2 id="h-camp">Campaigns and channel bids</h2><p class="muted">Select a row to change its bid by hand and see the effect before you spend anything.</p></div>
-      <div class="seg" role="group" aria-label="Channel category" id="catSeg">
+      <div><h2 id="h-camp">Campaigns and ad set bids</h2><p class="muted">Select a row to change its bid by hand and see the effect before you spend anything.</p></div>
+      <div class="seg" role="group" aria-label="Ad set category" id="catSeg">
         <button type="button" data-cat="all" aria-pressed="true">All</button>
         <button type="button" data-cat="finance">Finance</button>
         <button type="button" data-cat="tech">Tech</button>
@@ -129,7 +130,7 @@
         <table class="camps">
           <caption class="sr">Campaign list</caption>
           <thead><tr>
-            <th scope="col">Campaign</th><th scope="col">Target channel</th><th scope="col">Status</th>
+            <th scope="col">Campaign</th><th scope="col">Target ad set</th><th scope="col">Status</th>
             <th scope="col" class="n"><button type="button" data-sort="cpm">CPM</button></th>
             <th scope="col" class="n"><button type="button" data-sort="cpa">CPA</button></th>
             <th scope="col" class="n"><button type="button" data-sort="roas">ROAS</button></th>
@@ -153,9 +154,9 @@
           <h3>{{icon:plus}}Build your own rule</h3>
           <div class="sentence">
             <span>If</span>
-            <select name="metric" aria-label="Metric"><option value="cpa">CPA</option><option value="joinRate">Join rate</option><option value="ctr">CTR</option><option value="cpm">CPM</option><option value="roas">ROAS</option></select>
+            <select name="metric" aria-label="Metric"><option value="cpa">CPA</option><option value="joinRate">Sign-up rate</option><option value="ctr">CTR</option><option value="cpm">CPM</option><option value="roas">ROAS</option></select>
             <select name="op" aria-label="Condition"><option value="gt">is above</option><option value="lt">is below</option></select>
-            <input name="value" inputmode="decimal" aria-label="Value" value="0.30"><span id="unit">USD</span>
+            <input name="value" inputmode="decimal" aria-label="Value" value="1.50"><span id="unit">USD</span>
             <span>after</span><input name="views" inputmode="numeric" aria-label="Minimum views" value="500"><span>views,</span>
             <select name="action" aria-label="Action"><option value="lower">lower the CPM</option><option value="raise">raise the CPM</option><option value="budget">raise the daily budget</option><option value="pause">pause the campaign</option></select>
             <span id="amountBox"><input name="amount" inputmode="numeric" aria-label="percent" value="10"><span>percent</span></span>
@@ -165,7 +166,7 @@
       </div>
       <aside class="panel backtest">
         <header><div><h2>Backtest on the past 7 days</h2><p class="muted">Your current rules compared with manual management</p></div></header>
-        <div class="canvas small"><canvas id="backChart" role="img" aria-label="Cost per member over seven days, with the current rules and with manual management"></canvas></div>
+        <div class="canvas small"><canvas id="backChart" role="img" aria-label="Cost per sign-up over seven days, with the current rules and with manual management"></canvas></div>
         <div id="backTable"></div>
       </aside>
     </div>
@@ -176,10 +177,10 @@
       <div>
         <h2 id="h-calc">How much of your budget is wasted each month?</h2>
         <p class="muted">Enter your own numbers. The result is a simple estimate, not a promise.</p>
-        <label>Monthly budget <output id="cBudgetOut"></output><input type="range" id="cBudget" min="20" max="2000" step="10" value="300"></label>
-        <label>Current cost per member <output id="cCpaOut"></output><input type="range" id="cCpa" min="20" max="300" step="5" value="95"></label>
-        <label>Share of invalid views and clicks <output id="cBotOut"></output><input type="range" id="cBot" min="0" max="40" step="1" value="15"></label>
-        <label>Share spent between midnight and 7 AM <output id="cNightOut"></output><input type="range" id="cNight" min="0" max="40" step="1" value="12"></label>
+        <label for="cBudget">Monthly budget <output id="cBudgetOut"></output><input type="range" id="cBudget" min="20" max="2000" step="10" value="300"></label>
+        <label for="cCpa">Current cost per sign-up <output id="cCpaOut"></output><input type="range" id="cCpa" min="20" max="300" step="5" value="95"></label>
+        <label for="cBot">Share of invalid views and clicks <output id="cBotOut"></output><input type="range" id="cBot" min="0" max="40" step="1" value="15"></label>
+        <label for="cNight">Share spent between midnight and 7 AM <output id="cNightOut"></output><input type="range" id="cNight" min="0" max="40" step="1" value="12"></label>
       </div>
       <div class="calc-out" aria-live="polite">
         <p>Estimated monthly waste</p>
@@ -192,21 +193,26 @@
 </main>
 
 <footer class="foot">
-  <p>AdMetrics AI Pro is a portfolio piece. Campaign and channel names, exchange rates, IP addresses, and API paths are made up, and nothing is sent to Telegram.</p>
+  <p>AdMetrics AI Pro is a portfolio piece. Campaign and ad set names, exchange rates, IP addresses, and API paths are made up, and nothing is sent to an ad platform.</p>
   <p><a href="https://github.com/Adelehshafi/adelehshafi.github.io/tree/main/admetrics-ai-pro">Source code on GitHub</a><a href="https://adelehshafi.github.io/">More projects</a></p>
 </footer>
 
-<button class="fab" type="button" data-open="console">{{icon:square-terminal}}<span>Automation simulator, bid queue, and error log</span></button>
+<div class="dock" role="region" aria-label="Demo tools">
+  <button class="dock-main" type="button" data-open="console"><span class="prompt" aria-hidden="true">&gt;_</span><span>System &amp; Security Inspector</span></button>
+  <button type="button" id="dockCommands"><span>Commands</span> <kbd dir="ltr">Ctrl K</kbd></button>
+  <span class="dock-note">Runs in your browser. No live ad account is connected.</span>
+</div>
 
 <dialog class="console" id="console" aria-labelledby="h-console">
   <div class="dlg-head">
-    <h2 id="h-console">Bot console</h2>
-    <div class="tabs" role="tablist" aria-label="Console sections">
-      <button role="tab" type="button" id="tab-sim" aria-controls="pane-sim" aria-selected="true">Crisis simulator</button>
-      <button role="tab" type="button" id="tab-log" aria-controls="pane-log" aria-selected="false" tabindex="-1">Live log</button>
+    <h2 id="h-console">System &amp; Security Inspector</h2>
+    <div class="tabs" role="tablist" aria-label="Inspector sections">
+      <button role="tab" type="button" id="tab-log" aria-controls="pane-log" aria-selected="false" tabindex="-1">Live API trace</button>
+      <button role="tab" type="button" id="tab-sim" aria-controls="pane-sim" aria-selected="true">Failure simulator</button>
       <button role="tab" type="button" id="tab-diff" aria-controls="pane-diff" aria-selected="false" tabindex="-1">Code before and after</button>
+      <button role="tab" type="button" id="tab-audit" aria-controls="pane-audit" aria-selected="false" tabindex="-1">Live self-audit</button>
     </div>
-    <button class="icon-btn" type="button" data-close aria-label="Close console">{{icon:x}}</button>
+    <button class="icon-btn" type="button" data-close aria-label="Close inspector">{{icon:x}}</button>
   </div>
   <div class="pane sim" role="tabpanel" id="pane-sim" aria-labelledby="tab-sim">
     <div class="sim-list" id="simList"></div>
@@ -214,6 +220,13 @@
   </div>
   <div class="pane log-pane" role="tabpanel" id="pane-log" aria-labelledby="tab-log" hidden>
     <div class="log-bar">
+      <div class="seg" role="group" aria-label="Trace view" id="traceSeg">
+        <button type="button" data-trace="json" aria-pressed="true">Requests as JSON</button>
+        <button type="button" data-trace="log">Engine log</button>
+      </div>
+    </div>
+    <div class="trace-json" id="traceJson"></div>
+    <div class="log-bar" id="logBar" hidden>
       <div class="seg" role="group" aria-label="Log type" id="logSeg">
         <button type="button" data-log="all" aria-pressed="true">All</button>
         <button type="button" data-log="api">Requests</button>
@@ -225,12 +238,13 @@
       <button class="mini" type="button" id="logPause" aria-pressed="false">Pause log</button>
       <button class="mini" type="button" id="logSave">{{icon:download}}<span>Save file</span></button>
     </div>
-    <div class="log" id="log" dir="ltr" tabindex="0" role="log" aria-live="off" aria-label="Live log of the bid engine"></div>
+    <div class="log" id="log" hidden dir="ltr" tabindex="0" role="log" aria-live="off" aria-label="Live log of the bid engine"></div>
   </div>
   <div class="pane diff-pane" role="tabpanel" id="pane-diff" aria-labelledby="tab-diff" hidden>
     <div class="seg" role="group" aria-label="Topic" id="diffSeg"></div>
     <div id="diff"></div>
   </div>
+  <div class="pane diff-pane" role="tabpanel" id="pane-audit" aria-labelledby="tab-audit" hidden></div>
 </dialog>
 
 <dialog class="report" id="report" aria-labelledby="h-report">

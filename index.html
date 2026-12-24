@@ -16,7 +16,8 @@
 <meta property="og:url" content="https://adelehshafi.github.io/">
 <meta property="og:title" content="Adeleh Shafi | Full-stack web systems">
 <meta property="og:description" content="Working demos of booking, commerce, claims, and analytics systems, with the engineering behind each one.">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://adelehshafi.github.io/docs/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Adeleh Shafi | Full-stack web systems">
 <meta name="twitter:description" content="Working demos of booking, commerce, claims, and analytics systems, with the engineering behind each one.">
 <meta name="theme-color" content="#F8F7F4">
@@ -288,12 +289,12 @@ const PROJECTS = [
     url: "https://adelehshafi.github.io/admetrics-ai-pro/", urlFa: "https://adelehshafi.github.io/admetrics-ai-pro/?lang=fa",
     repo: "https://github.com/Adelehshafi/adelehshafi.github.io/tree/main/admetrics-ai-pro",
     title: { en: "AdMetrics AI Pro", fa: "ادمتریکس AI Pro" }, kind: { en: "Ad automation and guardrails console", fa: "کنسول خودکارسازی و کنترل تبلیغات" },
-    problem: { en: "Watches campaign spend, freezes budgets under fake-click attacks, and tests bidding rules on the past seven days.", fa: "هزینهٔ کمپین را زیر نظر می‌گیرد، هنگام حملهٔ کلیک جعلی بودجه را متوقف می‌کند و قوانین قیمت را روی هفت روز گذشته می‌آزماید." },
+    problem: { en: "Watches ad spend on Meta, Google, TikTok, and Telegram, freezes budgets under fake-click attacks, and tests bidding rules on the past seven days.", fa: "هزینهٔ کمپین را زیر نظر می‌گیرد، هنگام حملهٔ کلیک جعلی بودجه را متوقف می‌کند و قوانین قیمت را روی هفت روز گذشته می‌آزماید." },
     tags: { en: ["Rate limiting","Rules engine","CSV export","EN/FA"], fa: ["محدودسازی درخواست","موتور قوانین","خروجی CSV","دوزبانه"] },
     challenge: { en: "Ad accounts burn money fastest when nobody is watching: bot clicks, bid wars, and rules that looked sensible but were never tested.", fa: "حساب تبلیغاتی وقتی کسی حواسش نیست سریع‌تر پول می‌سوزاند: کلیک ربات، جنگ قیمت و قوانینی که منطقی به نظر می‌رسیدند ولی آزموده نشدند." },
     arch: { en: ["Bids are reviewed on a fixed 15-minute cycle, so every change has a reason and a timestamp.","Rules run against past data before they touch a live budget.","A token bucket keeps calls to the ad platform under its limits."], fa: ["قیمت‌ها در چرخهٔ ثابت ۱۵ دقیقه‌ای بازبینی می‌شوند؛ هر تغییر دلیل و زمان مشخص دارد.","قوانین پیش از اثر گذاشتن روی بودجهٔ واقعی، روی دادهٔ گذشته اجرا می‌شوند.","روش Token Bucket تماس با سرویس تبلیغات را زیر سقف مجاز نگه می‌دارد."] },
     edge: { en: ["403 freeze when click patterns look automated.","429 handling that waits and retries instead of losing the change."], fa: ["توقف با کد 403 وقتی الگوی کلیک‌ها خودکار به نظر برسد.","مدیریت 429 با صبر و تلاش دوباره، بدون از دست رفتن تغییر."] },
-    features: { en: ["Run a bot attack or a bid war live","Seven-day rule backtest","CSV reports"], fa: ["اجرای زندهٔ حملهٔ ربات یا جنگ قیمت","آزمایش قوانین روی هفت روز گذشته","گزارش CSV"] },
+    features: { en: ["Run a bot attack or a bid war live","Seven-day rule backtest","Request trace, code diff, and live self-audit"], fa: ["اجرای زندهٔ حملهٔ ربات یا جنگ قیمت","آزمایش قوانین روی هفت روز گذشته","ردیابی درخواست‌ها، مقایسهٔ کد و خودسنجی زنده"] },
     stack: "React, Python, Redis, PostgreSQL" },
   { id: "omnisync", domain: "commerce", estType: "b2b", languages: ["en","fa"], image: "",
     url: "https://adelehshafi.github.io/ecommerce-erp-sync-demo/", urlFa: "https://adelehshafi.github.io/ecommerce-erp-sync-demo/?lang=fa",
@@ -303,8 +304,8 @@ const PROJECTS = [
     tags: { en: ["Idempotency","Offline queue","Printable invoice","EN/FA"], fa: ["جلوگیری از ثبت تکراری","صف آفلاین","فاکتور","دوزبانه"] },
     challenge: { en: "A shop sells the last pair at the counter while a customer pays for it online. The internet drops, a webhook arrives twice, and three systems disagree about stock.", fa: "مغازه آخرین جفت را حضوری می‌فروشد و هم‌زمان مشتری دیگری همان را آنلاین می‌خرد. اینترنت قطع می‌شود، وب‌هوک دو بار می‌رسد و سه سامانه سر موجودی اختلاف دارند." },
     arch: { en: ["One stock count is the source of truth. Every channel receives changes through a queue.","The Laravel back end is in the repository. The live demo simulates the same rules in the browser.","Accounting and marketplace connectors are written behind an interface and have not been connected to real accounts."], fa: ["یک موجودی مرجع وجود دارد و همهٔ کانال‌ها تغییر را از راه صف می‌گیرند.","کد سرور Laravel در مخزن هست. دموی زنده همان قوانین را در مرورگر شبیه‌سازی می‌کند.","اتصال به حسابداری و بازارگاه پشت یک رابط مشترک نوشته شده و به حساب واقعی وصل نشده است."] },
-    edge: { en: ["Two buyers for the last item: one succeeds, the other gets a clear refusal.","Repeated webhooks are recognised and ignored.","Messages wait in the queue during an outage and go out in order."], fa: ["دو خریدار برای آخرین کالا: یکی موفق می‌شود و دیگری پاسخ روشن می‌گیرد.","وب‌هوک تکراری شناخته و نادیده گرفته می‌شود.","هنگام قطعی، پیام‌ها در صف می‌مانند و به ترتیب ارسال می‌شوند."] },
-    features: { en: ["Eight failure scenarios you can run","Printable invoices and shipping labels","Code before and after, side by side"], fa: ["هشت سناریوی خطا برای اجرا","فاکتور و برچسب پستی قابل چاپ","مقایسهٔ کد قبل و بعد"] },
+    edge: { en: ["Two buyers for the last item: one succeeds, the other gets a clear refusal.","Repeated webhooks are recognized and ignored.","Messages wait in the queue during an outage and go out in order."], fa: ["دو خریدار برای آخرین کالا: یکی موفق می‌شود و دیگری پاسخ روشن می‌گیرد.","وب‌هوک تکراری شناخته و نادیده گرفته می‌شود.","هنگام قطعی، پیام‌ها در صف می‌مانند و به ترتیب ارسال می‌شوند."] },
+    features: { en: ["Ten failure scenarios you can run","Printable invoices and shipping labels","Code before and after, side by side"], fa: ["ده سناریوی خطا برای اجرا","فاکتور و برچسب پستی قابل چاپ","مقایسهٔ کد قبل و بعد"] },
     stack: "Laravel, React, TypeScript, MySQL, Redis queues" },
   { id: "estima", domain: "insur", estType: "console", languages: ["en","fa"], image: "",
     url: "https://adelehshafi.github.io/estima-demo/", urlFa: "https://adelehshafi.github.io/estima-demo/?lang=fa",
@@ -314,8 +315,8 @@ const PROJECTS = [
     tags: { en: ["Interactive SVG","Cost engine","Print PDF","EN/FA"], fa: ["SVG تعاملی","موتور هزینه","چاپ PDF","دوزبانه"] },
     challenge: { en: "Repair estimates are slow and easy to dispute when labour overlaps are counted twice or a total loss is noticed late.", fa: "برآورد تعمیر وقتی دستمزد هم‌پوشان دو بار حساب شود یا خسارت کلی دیر دیده شود، هم کند است و هم محل اختلاف." },
     arch: { en: ["The vehicle drawing is the main input. Each part is a real, selectable element.","The cost engine is separate from the screen, so each line can be traced to a rule.","The idea is inspired by tools such as Audatex and Cogniseven, with no affiliation."], fa: ["نقشهٔ خودرو ورودی اصلی است و هر قطعه یک عنصر واقعی و قابل انتخاب است.","موتور هزینه از صفحه جداست؛ هر سطر به یک قانون برمی‌گردد.","ایده از ابزارهایی مثل Audatex و Cogniseven الهام گرفته و وابستگی به آن‌ها ندارد."] },
-    edge: { en: ["Overlapping labour is deducted once.","A total-loss threshold warns before more work is added."], fa: ["دستمزد هم‌پوشان یک بار کسر می‌شود.","پیش از افزودن کار بیشتر، آستانهٔ خسارت کلی هشدار می‌دهد."] },
-    features: { en: ["Clickable part map","Live cost mix","Printable claim sheet"], fa: ["نقشهٔ قطعات قابل کلیک","ترکیب هزینهٔ زنده","برگهٔ خسارت قابل چاپ"] },
+    edge: { en: ["Overlapping labor is deducted once.","Two adjusters editing one line: the second save gets 409 and a choice.","A total-loss threshold warns before more work is added."], fa: ["دستمزد هم‌پوشان یک بار کسر می‌شود.","ویرایش هم‌زمان یک قلم: ذخیرهٔ دوم 409 می‌گیرد و کارشناس انتخاب می‌کند کدام بماند.","پیش از افزودن کار بیشتر، آستانهٔ خسارت کلی هشدار می‌دهد."] },
+    features: { en: ["Clickable 3D vehicle and part map","Live cost mix","Printable claim sheet"], fa: ["نقشهٔ قطعات قابل کلیک","ترکیب هزینهٔ زنده","برگهٔ خسارت قابل چاپ"] },
     stack: "React, TypeScript, Laravel, PostgreSQL" },
   { id: "villa", domain: "travel", estType: "booking", languages: ["en","fa"], image: "",
     url: "https://adelehshafi.github.io/villa-booking-demo/", urlFa: "https://adelehshafi.github.io/villa-booking-demo/?lang=fa",

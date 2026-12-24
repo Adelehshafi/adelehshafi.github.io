@@ -242,7 +242,7 @@ async function wording(lang) {
 async function meta() {
   const p = await open({ lang: 'fa' });
   const m = await p.evaluate(() => ({ robots: document.querySelector('meta[name=robots]').content, ld: document.querySelector('script[type="application/ld+json"]').textContent, title: document.title, og: document.querySelector('meta[property="og:title"]').content, loc: document.querySelector('meta[property="og:locale"]').content }));
-  check('meta: still noindex, nofollow', m.robots === 'noindex, nofollow', m.robots);
+  check('meta: open to search engines', m.robots === 'index, follow', m.robots);
   check('meta: structured data claims no business, contact, or rating', !/Dentist|MedicalClinic|LocalBusiness|telephone|address|geo|openingHours|[rR]ating|medicalSpecialty/.test(m.ld) && JSON.parse(m.ld)['@type'] === 'WebPage', m.ld);
   check('meta: title says it is a concept, preview follows the language', m.title.includes('طرح مفهومی') && m.og === m.title && m.loc === 'fa_IR', m);
   await close(p);

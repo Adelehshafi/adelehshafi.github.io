@@ -182,7 +182,7 @@ pre{margin:0;direction:ltr;text-align:left;font:400 .7813rem/1.65 var(--mono);ba
 @media(max-width:767px){.nav,.ctl .hm{display:none}.menu-btn{display:inline-flex}.bar{height:58px}.cards{grid-template-columns:minmax(0,1fr)}.index{grid-template-columns:minmax(0,1fr)}.index .plate{border-inline-end:0;border-bottom:1px solid var(--border);min-height:0;aspect-ratio:400/210}.diff,.drills{grid-template-columns:minmax(0,1fr)}#ib .x{display:none}}
 @media(max-width:560px){.cols,form{grid-template-columns:minmax(0,1fr)}.cols>*,.cols>*+*{border-inline-start:0;padding-inline:0}.cols>*+*{border-top:1px solid var(--border)}html[dir="rtl"] .cols>*{padding-inline:0}.frow select.in{flex:1 1 150px}}
 @media(min-width:768px) and (max-width:860px){.mark{font-size:1.2rem}.bar{gap:2px}}
-@media(max-width:380px){html[lang="en"] .mark{font-size:1.12rem;white-space:normal;line-height:1.1}}
+@media(max-width:410px){html[lang="en"] .mark{font-size:1.12rem;white-space:normal;line-height:1.1}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
 @media print{header.top,#ib,.notice,#toast{display:none}}
 </style>
@@ -270,12 +270,24 @@ const DOMAINS = {
   health:   { en: "Healthcare & Luxury", fa: "سلامت و خدمات لوکس" },
   insur:    { en: "InsurTech & B2B", fa: "بیمه و B2B" },
   adtech:   { en: "AdTech & Analytics", fa: "تبلیغات و تحلیل داده" },
+  learning: { en: "Online Education", fa: "آموزش آنلاین" },
   travel:   { en: "Travel & Booking", fa: "سفر و رزرو" },
   logistics: { en: "Logistics & Dispatch", fa: "حمل‌ونقل و توزیع" },
   local:    { en: "Local Business", fa: "کسب‌وکار محلی" },
   media:    { en: "Media & Streaming", fa: "رسانه و پخش آنلاین" }
 };
 const PROJECTS = [
+  { id: "cadence", domain: "learning", estType: "booking", languages: ["en","fa"], image: "",
+    url: "https://adelehshafi.github.io/cadencelearn/", urlFa: "https://adelehshafi.github.io/cadencelearn/?lang=fa",
+    repo: "https://github.com/Adelehshafi/cadencelearn",
+    title: { en: "CadenceLearn", fa: "کیدنس‌لرن" }, kind: { en: "Online school with live classes", fa: "آموزشگاه آنلاین با کلاس زنده" },
+    problem: { en: "Brings booking, live classes, SMS reminders, course files, and the student wallet into one Laravel platform.", fa: "رزرو، کلاس زنده، یادآوری پیامکی، فایل دوره و کیف پول هنرجو را در یک پلتفرم لاراولی جمع می‌کند." },
+    tags: { en: ["Laravel 12","BigBlueButton","Pattern SMS","EN/FA"], fa: ["لاراول ۱۲","BigBlueButton","پیامک پترن‌دار","دوزبانه"] },
+    challenge: { en: "Many education sites stall at the same point: the calendar, online classes, and SMS are the hardest parts, and they are left until the end.", fa: "کار بسیاری از سایت‌های آموزشی در یک نقطه گیر می‌کند: تقویم، کلاس آنلاین و پیامک سخت‌ترین بخش‌ها هستند و برای آخر می‌مانند." },
+    arch: { en: ["A row lock and a unique rule protect each class time in the database.","Classes run on a separate BigBlueButton server, so a full class cannot slow down payments.","The Laravel back end and its 58 tests are in the repository. The live demo simulates the server in the browser."], fa: ["قفل ردیف و قید یکتا از هر ساعت کلاس در پایگاه داده محافظت می‌کنند.","کلاس‌ها روی سرور جدای BigBlueButton اجرا می‌شوند تا کلاس شلوغ، پرداخت را کند نکند.","کد سرور Laravel و ۵۸ آزمونش در مخزن هست. دموی زنده سرور را در مرورگر شبیه‌سازی می‌کند."] },
+    edge: { en: ["Two students, one time: the second gets 409 and is not charged.","A repeated payment notice never adds money twice.","If the SMS service is busy, the message waits and is sent again."], fa: ["دو هنرجو و یک ساعت: دومی کد 409 می‌گیرد و پولی از او کم نمی‌شود.","خبر تکراری پرداخت، موجودی را دو بار زیاد نمی‌کند.","اگر سامانهٔ پیامک شلوغ باشد، پیام منتظر می‌ماند و دوباره ارسال می‌شود."] },
+    features: { en: ["Shared student and instructor calendar","Check whether a server can hold live classes","Multi-file upload with pause and resume"], fa: ["تقویم مشترک هنرجو و مدرس","بررسی توان سرور برای کلاس زنده","بارگذاری چند فایل با توقف و ادامه"] },
+    stack: "Laravel, PHP, MySQL, Redis queues" },
   { id: "aurelia", domain: "health", estType: "clinic", languages: ["en","fa"], image: "",
     url: "https://adelehshafi.github.io/aurelia-atelier/?lang=en", urlFa: "https://adelehshafi.github.io/aurelia-atelier/?lang=fa",
     repo: "https://github.com/Adelehshafi/adelehshafi.github.io/tree/main/aurelia-atelier",
@@ -659,6 +671,7 @@ const R = (c, x, y, w, h) => html`<rect class="${c}" x="${x}" y="${y}" width="${
 const C = (c, x, y, r) => html`<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`;
 const seq = (n, f) => Array.from({ length: n }, (_, i) => f(i));
 const PLATES = {
+  cadence: () => [R("f", 40, 44, 210, 142), P("l", "M40 74H250M40 44H250"), seq(6, i => P("m", `M${70 + i * 30} 74V186`)), seq(3, r => P("m", `M40 ${102 + r * 28}H250`)), R("s", 74, 106, 22, 20), R("s", 134, 134, 22, 20), R("a", 194, 106, 22, 20), R("s", 164, 162, 22, 20), R("f", 282, 60, 84, 60), P("a", "M316 78v24l20-12z"), P("d", "M216 116H282"), P("f", "M282 142h84v32h-60l-12 12v-12h-12z"), P("m", "M294 153h58M294 163h38"), P("l", "M30 206H370")],
   aurelia: () => [seq(5, i => { const x = 50 + i * 62, y = [112, 92, 78, 92, 112][i]; return [P(i === 2 ? "s" : "f", `M${x} 186V${y}a26 26 0 0 1 52 0V186z`), P("m", `M${x + 26} ${y - 26}V186`)]; }), P("l", "M30 186H370"), P("m", "M50 206H350M50 202v8M350 202v8"), seq(5, i => C(i < 3 ? "a" : "f", 76 + i * 62, 206, 5))],
   admetrics: () => [seq(12, i => { const v = [44, 58, 52, 70, 84, 78, 98, 112, 134, 146, 60, 48][i]; return R(i === 8 || i === 9 ? "w" : i > 9 ? "s" : "f", 48 + i * 26, 196 - v, 16, v); }), P("d", "M34 76H366"), P("l", "M34 196H366M34 196V34"), P("m", "M264 62l12-18 12 18"), P("w", "M262 34h28")],
   omnisync: () => [seq(4, i => [R("f", 40, 50 + i * 36, 84, 28), C(i === 1 ? "a" : "l", 54, 64 + i * 36, 3), P("m", `M68 ${64 + i * 36}h42`), R("f", 276, 50 + i * 36, 84, 28), C(i === 1 ? "a" : "l", 290, 64 + i * 36, 3), P("m", `M304 ${64 + i * 36}h42`)]), P("l", "M124 64H276M124 172H276"), P("d", "M124 118H276"), seq(4, i => R(i === 3 ? "a" : "s", 138 + i * 22, 110, 14, 16)), P("l", "M268 58l8 6-8 6M132 166l-8 6 8 6"), P("w", "M240 106v24")],

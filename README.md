@@ -12,6 +12,7 @@ Websites and app interfaces you can click through. They open in English, and mos
 | Aurelia Atelier, aesthetic and dental clinic (concept) | [Open](https://adelehshafi.github.io/aurelia-atelier/) | [Folder](aurelia-atelier) |
 | AdMetrics AI Pro, ad bid automation for four platforms | [Open](https://adelehshafi.github.io/admetrics-ai-pro/) | [Folder](admetrics-ai-pro) |
 | Store, accounting, and marketplace stock sync (Laravel, React) | [Open](https://adelehshafi.github.io/ecommerce-erp-sync-demo/) | [Repository](https://github.com/Adelehshafi/ecommerce-erp-sync-demo) |
+| CadenceLearn, online school with live classes (Laravel) | [Open](https://adelehshafi.github.io/cadencelearn/) | [Repository](https://github.com/Adelehshafi/cadencelearn) |
 | Villa booking (Laravel, Next.js) | [Open](https://adelehshafi.github.io/villa-booking-demo/) | [Repository](https://github.com/Adelehshafi/villa-booking-demo) |
 | Music streaming platform | [Open](https://adelehshafi.github.io/music-platform-demo/) | [Repository](https://github.com/Adelehshafi/music-platform-demo) |
 | Farshid, local business guide | [Open](https://adelehshafi.github.io/farshid/) | [Repository](https://github.com/Adelehshafi/farshid) |
